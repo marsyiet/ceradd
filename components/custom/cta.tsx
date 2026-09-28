@@ -8,7 +8,7 @@ const CtaVolunteer = () => {
     return (
         <div className="bg-white px-4">
             <MaxWidthWrapper>
-                <div className="relative overflow-hidden rounded bg-primary px-8 py-16 text-center md:px-16 md:py-24">
+                <div className="relative overflow-hidden rounded bg-primary px-8 py-16 text-center md:px-16 md:pt-24">
                     <img
                         src="/images/arc.svg"
                         alt=""

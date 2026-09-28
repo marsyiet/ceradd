@@ -155,7 +155,7 @@ const Navbar = ({ className }: { className: string }) => {
                                                 </div>
                                                 <div className='min-w-0'>
                                                     <p className='text-sm text-goldd uppercase tracking-wide mb-1'>{story.category}</p>
-                                                    <p className={cn('leading-snug line-clamp-3', showWhite ? 'text-primary' : 'text-cream')}>
+                                                    <p className={cn('leading-snug line-clamp-3 text-muted-foreground text-sm', showWhite ? 'text-primary' : 'text-cream')}>
                                                         {story.title}
                                                     </p>
                                                 </div>

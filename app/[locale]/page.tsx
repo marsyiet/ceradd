@@ -14,6 +14,8 @@ import ScrollToTop from "@/components/custom/scroll-to-top";
 import SmoothScroll from "@/components/custom/smooth-scroll";
 import Stories from "@/components/custom/stories";
 import Timeline from "@/components/custom/timeline";
+import Metrics from "@/components/custom/metrics";
+import Team from "@/components/custom/team";
 
 export default function Home() {
   const footerRef = useRef<HTMLDivElement>(null);
@@ -37,12 +39,15 @@ export default function Home() {
       <main className="relative z-10 bg-white" style={{ marginBottom: footerHeight }}>
         <Navbar className="fixed z-50 top-0" />
         <Hero />
+
         <PartnersScroll />
         <About />
+        <Mission />
         <Stories />
         <Articles />
+        <Metrics />
         <Timeline />
-        <Mission />
+        <Team />
         <CtaVolunteer />
         <ProgressBar />
       </main>

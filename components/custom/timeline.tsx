@@ -1,10 +1,9 @@
 "use client"
 
-import React, { useEffect, useRef } from "react"
+import { useEffect, useRef } from "react"
 import gsap from "gsap"
 import { ScrollTrigger } from "gsap/ScrollTrigger"
 import MaxWidthWrapper from "./max-width-wrapper"
-import Counter from "./counter"
 import AnimatedText from "./animated-text"
 
 gsap.registerPlugin(ScrollTrigger)
@@ -14,12 +13,6 @@ const timelineItems = [
     { date: "Février 2025", title: "Reconnaissance légale", description: "L'association est officiellement reconnue conformément à la loi camerounaise sur la liberté d'association.", image: "/images/hero.jpg" },
     { date: "2026", title: "Lancement du Plan d'Action", description: "Six formations, six activités de vie associative et quatre projets phares voient le jour sur l'année.", image: "/images/hero.jpg" },
     { date: "Aujourd'hui", title: "Une communauté qui grandit", description: "Volontaires, étudiants, consultants académiques et acteurs de la société civile rejoignent le mouvement, où qu'ils soient dans le monde.", image: "/images/hero.jpg" },
-]
-
-const stats = [
-    { to: 2, label: "Communes accompagnées" },
-    { to: 3, label: "Publications scientifiques" },
-    { to: 6, label: "Projets phares" },
 ]
 
 const Timeline = () => {
@@ -65,7 +58,8 @@ const Timeline = () => {
     }, [])
 
     return (
-        <div ref={containerRef} className="relative overflow-hidden bg-cream">
+        <div ref={containerRef} className="relative bg-cream">
+            <div className="absolute -bottom-10 w-full h-20 bg-linear-to-b from-cream z-50 " />
             <div
                 ref={bgRef}
                 className="pointer-events-none absolute -inset-y-[15%] inset-x-0"
@@ -125,25 +119,7 @@ const Timeline = () => {
                 </div>
             </MaxWidthWrapper>
 
-            <div className="relative mt-28 w-full overflow-hidden bg-primary py-8">
-                <img
-                    src="/images/arc.svg"
-                    alt=""
-                    aria-hidden
-                    className="pointer-events-none absolute -bottom-24 -right-24 w-64 md:w-80 select-none -rotate-90"
-                />
-
-                <MaxWidthWrapper className="relative">
-                    <div className="flex flex-col items-center justify-center gap-12 text-center sm:flex-row sm:gap-20">
-                        {stats.map((stat) => (
-                            <div key={stat.label} className="flex flex-col items-center">
-                                <Counter to={stat.to} className="text-7xl font-bold text-white" />
-                                <p className="mt-2 max-w-xs text-sm text-cream">{stat.label}</p>
-                            </div>
-                        ))}
-                    </div>
-                </MaxWidthWrapper>
-            </div>
+            
         </div>
     )
 }
