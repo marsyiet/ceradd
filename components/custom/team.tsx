@@ -20,22 +20,10 @@ const team = [
         image: "/persons/1.jpg",
     },
     {
-        name: "Yannick Steve Abega Mbida",
-        role: "Directeur de la Recherche et des Partenariats Scientifiques",
-        bio: "Pilote l'orientation scientifique du centre, ses partenariats avec le monde universitaire et son offre de formation. Expert en sociologie de l'environnement, aménagement urbain et territorial, justice environnementale, mobilités actives et gestion des risques majeurs. A mené des recherches à l'Université de Yaoundé I sur les éco-gestes dans la gestion des déchets plastiques, puis en France sur l'adaptation urbanistique au risque d'inondation (métropole de Rouen) et sur les impacts du changement climatique sur les mobilités en territoire rural et périurbain au sein du Cerema.",
-        image: "/persons/3.jpg",
-    },
-    {
-        name: "Yannick Steve Abega Mbida",
-        role: "Directeur de la Recherche et des Partenariats Scientifiques",
-        bio: "Pilote l'orientation scientifique du centre, ses partenariats avec le monde universitaire et son offre de formation. Expert en sociologie de l'environnement, aménagement urbain et territorial, justice environnementale, mobilités actives et gestion des risques majeurs. A mené des recherches à l'Université de Yaoundé I sur les éco-gestes dans la gestion des déchets plastiques, puis en France sur l'adaptation urbanistique au risque d'inondation (métropole de Rouen) et sur les impacts du changement climatique sur les mobilités en territoire rural et périurbain au sein du Cerema.",
-        image: "/persons/3.jpg",
-    },
-    {
-        name: "Yannick Steve Abega Mbida",
-        role: "Directeur de la Recherche et des Partenariats Scientifiques",
-        bio: "Pilote l'orientation scientifique du centre, ses partenariats avec le monde universitaire et son offre de formation. Expert en sociologie de l'environnement, aménagement urbain et territorial, justice environnementale, mobilités actives et gestion des risques majeurs. A mené des recherches à l'Université de Yaoundé I sur les éco-gestes dans la gestion des déchets plastiques, puis en France sur l'adaptation urbanistique au risque d'inondation (métropole de Rouen) et sur les impacts du changement climatique sur les mobilités en territoire rural et périurbain au sein du Cerema.",
-        image: "/persons/3.jpg",
+        name: "Valentin Yoahn Ngandongo Ayissi",
+        role: "Coordonnateur adjoint",
+        bio: "Assiste la Coordonnatrice Générale dans la planification, la mise en œuvre et la supervision des activités scientifiques, techniques et administratives. Chercheur en sociologie urbaine (villes intelligentes, gouvernance urbaine, mobilité, aménagement des territoires), avec une seconde formation en Développement et Management des projets.",
+        image: "/persons/1.jpg",
     },
 ]
 
