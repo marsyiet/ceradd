@@ -29,9 +29,9 @@ const TeamCard = ({ name, role, bio, image }: TeamCardProps) => {
                 </div>
             </div>
 
-            <div className='absolute inset-x-0 bottom-0 bg-cream p-6 flex flex-col gap-1 transition-transform duration-500 ease-out group-hover:translate-y-full'>
-                <p className='text-sm text-goldd uppercase tracking-wide font-medium'>{role}</p>
-                <h4 className='text-primary text-xl leading-snug'>{name}</h4>
+            <div className='absolute inset-x-0 bottom-0 bg-cream p-6 h-36 flex flex-col justify-center gap-2 transition-transform duration-500 ease-out group-hover:translate-y-full'>
+                <p className='uppercase italic text-goldd font-accent'>{role}</p>
+                <h4 className='text-primary text-xl leading-snug line-clamp-2'>{name}</h4>
             </div>
         </div>
     )
