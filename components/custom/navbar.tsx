@@ -70,7 +70,7 @@ const Navbar = ({ className }: { className: string }) => {
                                 onMouseEnter={() => setActiveMenu(null)}
                                 className='cursor-pointer hover:opacity-70 transition-opacity'
                             >
-                                Communauté
+                                Actualités
                             </li>
                             {(Object.keys(megaMenuLabels) as MegaMenuKey[]).map((key) => (
                                 <li
@@ -107,16 +107,18 @@ const Navbar = ({ className }: { className: string }) => {
 
                     {/* bouton desktop + hamburger mobile */}
                     <div className='flex items-center gap-4 md:justify-end'>
-                        <Button
-                            size={"sm"}
-                            variant={showWhite ? "default" : "outline"}
-                            className={cn(
-                                'hidden sm:inline-flex transition-colors duration-300',
-                                showWhite ? "bg-primary text-primary-foreground" : "bg-transparent text-cream"
-                            )}
-                        >
-                            Devenir volontaire
-                        </Button>
+                        <a href="/volontaire">
+                            <Button
+                                size={"sm"}
+                                variant={showWhite ? "default" : "outline"}
+                                className={cn(
+                                    'hidden sm:inline-flex transition-colors duration-300',
+                                    showWhite ? "bg-primary text-primary-foreground" : "bg-transparent text-cream"
+                                )}
+                            >
+                                Devenir volontaire
+                            </Button>
+                        </a>
 
                         <button
                             onClick={() => setMobileOpen((v) => !v)}
@@ -198,9 +200,11 @@ const Navbar = ({ className }: { className: string }) => {
                                 <Link href="#communaute" className='font-medium'>Communauté</Link>
                                 <Link href="#stories" className='font-medium'>Stories</Link>
                                 <Link href="#articles" className='font-medium'>Articles</Link>
-                                <Button size={"sm"} variant={"default"} className='bg-primary text-primary-foreground w-full'>
-                                    Devenir volontaire
-                                </Button>
+                                <a href="/volontaire">
+                                    <Button size={"sm"} variant={"default"} className='bg-primary text-primary-foreground w-full'>
+                                        Devenir volontaire
+                                    </Button>
+                                </a>
                             </MaxWidthWrapper>
                         </div>
                     </div>

@@ -22,9 +22,6 @@ const About = () => {
                         <AnimatedText as="h4" className='text-white font-normal max-w-xl'>
                             Le CERADD accompagne les communautés, les collectivités territoriales et les jeunes chercheurs à travers des projets concrets — de la recherche de terrain à la publication, de la formation au financement d'idées.
                         </AnimatedText>
-                        <Button variant="outline" className="w-fit border-cream text-cream bg-transparent hover:bg-cream hover:text-primary">
-                            À propos
-                        </Button>
                     </div>
 
                     {/* colonne droite — cartes */}

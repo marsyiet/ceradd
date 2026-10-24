@@ -40,11 +40,11 @@ export default function Home() {
         <Navbar className="fixed z-50 top-0" />
         <Hero />
 
-        <PartnersScroll />
+        {/* <PartnersScroll /> */}
         <About />
         <Mission />
-        <Stories />
-        <Articles />
+        {/* <Stories /> */}
+        {/* <Articles /> */}
         <Metrics />
         <Timeline />
         <Team />

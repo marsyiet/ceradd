@@ -19,34 +19,6 @@ const stories = [
         date: "Juin 2026",
         image: "/images/hero.jpg",
     },
-    {
-        title: "Le parcours d'une jeune chercheuse formée par le CERADD",
-        excerpt: "De l'atelier de méthodologie à la publication de son premier rapport, le témoignage d'Aïcha.",
-        category: "Portrait",
-        date: "Mai 2026",
-        image: "/images/hero.jpg",
-    },
-    {
-        title: "Collectivités et données : une collaboration inédite",
-        excerpt: "Trois communes pilotes ont ouvert leurs données pour mieux comprendre leurs territoires.",
-        category: "Étude de cas",
-        date: "Avril 2026",
-        image: "/images/hero.jpg",
-    },
-    {
-        title: "Financer une idée : le parcours d'un lauréat du Prix CERADD",
-        excerpt: "De l'idée initiale au projet financé, retour sur une aventure entrepreneuriale.",
-        category: "Portrait",
-        date: "Mars 2026",
-        image: "/images/hero.jpg",
-    },
-    {
-        title: "Former les élus locaux à la donnée territoriale",
-        excerpt: "Un cycle de formations pour outiller les collectivités face aux enjeux de la donnée.",
-        category: "Formation",
-        date: "Février 2026",
-        image: "/images/hero.jpg",
-    },
 ]
 
 const Stories = () => {

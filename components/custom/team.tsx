@@ -31,7 +31,24 @@ const team = [
         bio: "Professionnelle du développement social, avec une expérience dans la gestion de projets, l’action sociale et le milieu associatif. Titulaire d’une Licence en Sociologie, elle finalise actuellement un Master en Genre et Développement. Elle a participé à plusieurs initiatives dans les domaines du handicap, de l’inclusion, du genre et de l’action sociale.\n\nActuellement Project Manager au sein du Centre d’Études et de Recherche en Action Sociale et Développement Durable (CERADD), elle participe à la conception, à la coordination et au suivi des projets.\n\nElle s’intéresse particulièrement aux questions de handicap, d’inclusion, de genre, de jeunesse et de développement durable.",
         image: "/persons/5.jpg",
     },
-];
+    {
+        name: "Annistere Mbarga",
+        role: "Directeur technique",
+        bio: "Annistere Mbarga est consultant international junior en développement. Titulaire d’un Master en sociologie, il finalise actuellement un Master en gestion des territoires et développement local à l’Université Clermont Auvergne (France).\n\nIl a contribué à plusieurs projets de développement au Cameroun, notamment avec Civipol, dans le cadre de projets financés par l’Agence française de développement (AFD) et la Banque mondiale. Il effectue actuellement une alternance en tant que Grant Manager Assistant au sein du Global Development Network (GDN), à Clermont-Ferrand (France).\n\nParallèlement, il est chargé des programmes et projets au sein du Département de développement durable et d’action sociale du Centre d’études et de recherche en action sociale et développement durable, où il participe à la conception, à la coordination et au suivi des initiatives de développement.",
+        image: "/persons/6.jpg",
+    },
+    {
+        name: "Kumo Walters",
+        role: "Public Relations Officer",
+        bio: "Kumo Walters holds a Master’s degree in Sociology, specializing in Population and Development, from the University of Yaoundé I, Cameroon. He is a researcher and community engagement practitioner with experience in communication, community mobilization, and organizational development across several community-based organizations in Cameroon. His research interests span internal displacement, refugee studies, entrepreneurship, digital health, and child protection. Drawing on his experience in community management and stakeholder engagement, Kumo is committed to advancing inclusive development and strengthening community-driven initiatives. He currently serves as the Public Relations Officer of CERADD, where he contributes to communication, visibility, and stakeholder engagement.",
+        image: "/persons/7.jpg",
+    },
+    {
+        name: "Yannick Steve ABEGA MBIDA",
+        role :"Directeur de la Recherche et des Partenariats Scientifiques",
+        bio: "Yannick Steve ABEGA MBIDA est Directeur de la Recherche et des Partenariats Scientifiques au sein du CERADD, où il pilote l'orientation scientifique du centre, ses partenariats avec le monde universitaire et son offre de formation à destination des jeunes chargés d'étude.\n\nSon expertise s'articule autour de la sociologie de l'environnement, de l'aménagement urbain et territorial, de la justice environnementale, des mobilités actives et des stratégies politiques de gestion des risques majeurs. Ses recherches menées à l'Université de Yaoundé I sur l'appropriation des éco-gestes dans la gestion durable des déchets plastiques ont donné lieu à des apports conceptuels originaux. En France, il a travaillé sur les stratégies politiques d'adaptation urbanistique face au risque d'inondation dans la métropole de Rouen. Abordant ainsi les enjeux d’action publique locale tout en intégrant la question de l’encadrement normatif étatique des politiques de prévention des risques, ainsi que le niveau supranational de coopération au sein d’un réseau de villes européennes. Puis, a approfondi son expertise en se penchant sur les impacts du changement climatique sur les mobilités actives en territoire rural et périurbain au sein du Centre d’Études et d’Expertise sur les Risques, l’Environnement, la Mobilité et l’Aménagement (Cerema), qui est l’opérateur public de référence national de l’adaptation des collectivités territoriales au changement climatique. Cette pluralité de terrains (africain et français, urbain et périurbain) nourrit aujourd'hui l'exigence scientifique et la pertinence opérationnelle des études conduites par CERADD.",
+        image: "/persons/8.jpg",
+    }];
 
 const Team = () => {
     const scrollRef = useRef<HTMLDivElement>(null)
