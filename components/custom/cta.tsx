@@ -26,7 +26,7 @@ const CtaVolunteer = () => {
                         <h5 className="mb-3 font-medium uppercase font-semibold italic text-goldd font-accent">Rejoignez-nous</h5>
                         <h2 className="mb-6 text-white">Un projet nommé vous attend</h2>
                         <p className="mb-10 text-cream">
-                            Identité CERADD, Tribune CERADD, 2 Étudiants un Territoire, Prix CERADD — chaque volontaire contribue à un résultat précis, pas à un simple cours.
+                            Chaque volontaire contribue à un résultat précis, pas à un simple cours.
                         </p>
 
                         <Button variant="outline" size="lg" className="bg-transparent text-white">

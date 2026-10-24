@@ -7,12 +7,11 @@ import { Input } from "../ui/input"
 const navLinks = [
     { label: "Stories", href: "#stories" },
     { label: "Articles", href: "#articles" },
-    { label: "Communauté", href: "#communaute" },
-    { label: "À propos", href: "#apropos" },
+    { label: "Actualités", href: "#communaute" },
 ]
 
 const socialLinks = [
-    { label: "Instagram", href: "#" },
+    { label: "Instagram", href: "CERADD" },
     { label: "LinkedIn", href: "#" },
     { label: "Facebook", href: "#" },
 ]
@@ -80,8 +79,15 @@ const Footer = () => {
                                 href="tel:+237"
                                 className="w-fit text-primary transition-colors hover:text-goldd"
                             >
-                                +237 [numéro]
+                                +237 6 96 38 64 08
                             </Link>
+                            <Link
+                                href="tel:+237"
+                                className="w-fit text-primary transition-colors hover:text-goldd"
+                            >
+                                +237 695 26 90 76
+                            </Link>
+                            
                         </div>
 
                         <div className="mt-10">

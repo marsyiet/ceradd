@@ -4,9 +4,9 @@ import Counter from './counter'
 
 const Metrics = () => {
     const stats = [
-        { to: 2, label: "Communes accompagnées" },
-        { to: 3, label: "Publications scientifiques" },
-        { to: 6, label: "Projets phares" },
+        { to: 1, label: "Communes accompagnées" },
+        { to: 0, label: "Publications scientifiques" },
+        { to: 4, label: "Projets phares" },
     ]
 
     return (

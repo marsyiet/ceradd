@@ -43,7 +43,7 @@ const About = () => {
                             style={{ backgroundImage: "url('/images/volunteer.jpg')" }}
                         >
                             <div className='absolute inset-0 bg-primary/20 rounded-2xl' />
-                            <Counter to={15} suffix="+" className='relative text-6xl font-bold' />
+                            <Counter to={5} suffix="+" className='relative text-6xl font-bold' />
                             <p className='relative text-lg mt-4'>Volontaires engagés</p>
                         </div>
                     </div>
