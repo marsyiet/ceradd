@@ -43,7 +43,7 @@ const Hero = () => {
                                 Découvrir nos projets
                             </Button>
                         </a>
-                        <a href="/articles">
+                        <a href="#">
                             <Button variant="outline" className={"w-full md:w-fit bg-transparent text-white"}>
                                 Lire nos articles
                             </Button>
