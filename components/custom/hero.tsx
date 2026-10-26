@@ -33,7 +33,7 @@ const Hero = () => {
                     style={{ y: textY, opacity: textOpacity }}
                     className='relative flex flex-col gap-8 p-4 justify-center min-h-screen'
                 >
-                    <h4 className='text-cream font-accent uppercase italic tracking-widest '>Acting first</h4>
+                    <h4 className='text-cream tracking-widest font-brown-rosemary'>Acting first</h4>
                     <AnimatedText as="h1" trigger="load" className='max-w-4xl text-cream'>
                         Recherche appliquée et action sociale, partout dans le monde
                     </AnimatedText>

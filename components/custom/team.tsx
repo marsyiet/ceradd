@@ -1,7 +1,7 @@
 "use client"
 
-import React, { useRef } from 'react'
-import { ArrowLeft, ArrowRight } from 'lucide-react'
+import React from 'react'
+import { motion } from 'framer-motion'
 import MaxWidthWrapper from './max-width-wrapper'
 import TeamCard from './team-card'
 import AnimatedText from './animated-text'
@@ -45,60 +45,41 @@ const team = [
     },
     {
         name: "Yannick Steve ABEGA MBIDA",
-        role :"Directeur de la Recherche et des Partenariats Scientifiques",
+        role: "Directeur de la Recherche et des Partenariats Scientifiques",
         bio: "Yannick Steve ABEGA MBIDA est Directeur de la Recherche et des Partenariats Scientifiques au sein du CERADD, où il pilote l'orientation scientifique du centre, ses partenariats avec le monde universitaire et son offre de formation à destination des jeunes chargés d'étude.\n\nSon expertise s'articule autour de la sociologie de l'environnement, de l'aménagement urbain et territorial, de la justice environnementale, des mobilités actives et des stratégies politiques de gestion des risques majeurs. Ses recherches menées à l'Université de Yaoundé I sur l'appropriation des éco-gestes dans la gestion durable des déchets plastiques ont donné lieu à des apports conceptuels originaux. En France, il a travaillé sur les stratégies politiques d'adaptation urbanistique face au risque d'inondation dans la métropole de Rouen. Abordant ainsi les enjeux d’action publique locale tout en intégrant la question de l’encadrement normatif étatique des politiques de prévention des risques, ainsi que le niveau supranational de coopération au sein d’un réseau de villes européennes. Puis, a approfondi son expertise en se penchant sur les impacts du changement climatique sur les mobilités actives en territoire rural et périurbain au sein du Centre d’Études et d’Expertise sur les Risques, l’Environnement, la Mobilité et l’Aménagement (Cerema), qui est l’opérateur public de référence national de l’adaptation des collectivités territoriales au changement climatique. Cette pluralité de terrains (africain et français, urbain et périurbain) nourrit aujourd'hui l'exigence scientifique et la pertinence opérationnelle des études conduites par CERADD.",
         image: "/persons/8.jpg",
-    }];
+    },
+]
+
+// Décalage vertical par colonne (grand écran, 4 colonnes)
+const offsets = ["lg:mt-0", "lg:mt-16", "lg:mt-6", "lg:mt-24"]
 
 const Team = () => {
-    const scrollRef = useRef<HTMLDivElement>(null)
-
-    const scroll = (direction: "left" | "right") => {
-        if (!scrollRef.current) return
-        const amount = scrollRef.current.clientWidth * 0.9
-        scrollRef.current.scrollBy({ left: direction === "left" ? -amount : amount, behavior: "smooth" })
-    }
-
     return (
         <div className='bg-white px-4'>
             <MaxWidthWrapper>
-                <div className='grid grid-cols-1 md:grid-cols-3 items-end gap-6 mb-12 pt-20'>
-                    <div className='hidden md:block' />
+                <div className='text-center pt-20 mb-8'>
+                    <h5 className='mb-3 text-goldd font-brown-rosemary font-semibold'>L'équipe</h5>
+                    <AnimatedText as="h2" className='text-primary max-w-sm mx-auto'>
+                        Les personnes derrière le CERADD
+                    </AnimatedText>
+                </div>
 
-                    <div className='text-center'>
-                        <h5 className='mb-3 font-medium uppercase italic text-goldd font-accent'>L'équipe</h5>
-                        <AnimatedText as="h2" className='text-primary mx-auto'>
-                            Les personnes derrière le CERADD
-                        </AnimatedText>
-                    </div>
-
-                    <div className='flex items-center justify-center md:justify-end gap-4'>
-                        <button
-                            onClick={() => scroll("left")}
-                            className='size-12 flex items-center justify-center rounded-full border border-primary/15 text-primary hover:bg-primary hover:text-white hover:border-primary transition-colors'
-                            aria-label='Précédent'
+                <div className='grid grid-cols-1 items-start gap-6 pb-32 sm:grid-cols-2 lg:grid-cols-4'>
+                    {team.map((member, i) => (
+                        <motion.div
+                            key={member.name}
+                            className={offsets[i % 4]}
+                            initial={{ opacity: 0, y: 30 }}
+                            whileInView={{ opacity: 1, y: 0 }}
+                            viewport={{ once: true, margin: "-80px" }}
+                            transition={{ duration: 0.8, delay: (i % 4) * 0.12, ease: [0.22, 1, 0.36, 1] }}
                         >
-                            <ArrowLeft size={18} />
-                        </button>
-                        <button
-                            onClick={() => scroll("right")}
-                            className='size-12 flex items-center justify-center rounded-full border border-primary/15 text-primary hover:bg-primary hover:text-white hover:border-primary transition-colors'
-                            aria-label='Suivant'
-                        >
-                            <ArrowRight size={18} />
-                        </button>
-                    </div>
+                            <TeamCard {...member} />
+                        </motion.div>
+                    ))}
                 </div>
             </MaxWidthWrapper>
-
-            <div
-                ref={scrollRef}
-                className='flex gap-8 overflow-x-auto snap-x snap-mandatory scroll-smooth pb-20 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden px-8 md:px-8'
-            >
-                {team.map((member) => (
-                    <TeamCard key={member.name} {...member} />
-                ))}
-            </div>
         </div>
     )
 }

@@ -11,9 +11,9 @@ const navLinks = [
 ]
 
 const socialLinks = [
-    { label: "Instagram", href: "CERADD" },
-    { label: "LinkedIn", href: "#" },
-    { label: "Facebook", href: "#" },
+    { label: "Instagram", href: "https://www.instagram.com/CERADD/" },
+    { label: "LinkedIn", href: "https://www.linkedin.com/company/ceradd/" },
+    { label: "Facebook", href: "https://www.facebook.com/CERADD/" },
 ]
 
 const Footer = () => {
@@ -37,7 +37,7 @@ const Footer = () => {
 
                     {/* Navigation */}
                     <div>
-                        <h5 className="mb-6 font-semibold uppercase font-accent italic text-goldd">
+                        <h5 className="mb-6 font-semibold font-brown-rosemary text-goldd">
                             Navigation
                         </h5>
 
@@ -63,7 +63,7 @@ const Footer = () => {
 
                     {/* Contact + newsletter */}
                     <div>
-                        <h5 className="mb-6 font-semibold uppercase font-accent italic text-goldd">
+                        <h5 className="mb-6 font-semibold font-brown-rosemary text-goldd">
                             Contact
                         </h5>
 

@@ -45,14 +45,14 @@ const Navbar = ({ className }: { className: string }) => {
     const showWhite = scrolled || activeMenu !== null || mobileOpen
 
     return (
-        <nav className={cn('w-full px-2 md:px-0', className)}>
+        <nav className={cn('w-full px-2 md:px-0 z-100', className)}>
             <div
                 onMouseLeave={() => setActiveMenu(null)}
-                className='relative mx-4 mt-2 md:mx-12 md:mt-4 rounded'
+                className='relative px-10 w-full'
             >
                 <div
                     className={cn(
-                        'absolute inset-0 rounded bg-white border shadow-sm transition-opacity duration-300 -z-10',
+                        'absolute inset-0 bg-white w-full border shadow-sm transition-opacity duration-300 -z-10',
                         showWhite ? 'opacity-100' : 'opacity-0'
                     )}
                 />

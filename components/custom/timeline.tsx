@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect, useRef } from "react"
+import { useEffect, useRef, useState } from "react"
 import gsap from "gsap"
 import { ScrollTrigger } from "gsap/ScrollTrigger"
 import MaxWidthWrapper from "./max-width-wrapper"
@@ -18,11 +18,9 @@ const timelineItems = [
 const Timeline = () => {
     const containerRef = useRef<HTMLDivElement>(null)
     const bgRef = useRef<HTMLDivElement>(null)
-    const trackRef = useRef<HTMLDivElement>(null)
+    const scrollRef = useRef<HTMLDivElement>(null)
     const fillRef = useRef<HTMLDivElement>(null)
-    const itemRefs = useRef<Array<HTMLDivElement | null>>([])
-    const dotRefs = useRef<Array<HTMLDivElement | null>>([])
-    const imgRefs = useRef<Array<HTMLDivElement | null>>([])
+    const [active, setActive] = useState(0)
 
     useEffect(() => {
         const ctx = gsap.context(() => {
@@ -41,17 +39,17 @@ const Timeline = () => {
                 }
             )
 
-            gsap.fromTo(fillRef.current, { scaleY: 0 }, {
-                scaleY: 1, ease: "none",
-                scrollTrigger: { trigger: trackRef.current, start: "top 60%", end: "bottom 65%", scrub: 0.8 },
-            })
+            gsap.set(fillRef.current, { scaleY: 0, transformOrigin: "top" })
 
-            itemRefs.current.forEach((item, i) => {
-                if (!item) return
-                const trigger = { trigger: item, start: "top 82%", toggleActions: "play none none reverse" }
-                gsap.fromTo(item, { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.8, ease: "power3.out", scrollTrigger: trigger })
-                gsap.fromTo(dotRefs.current[i], { scale: 0 }, { scale: 1, duration: 0.5, delay: 0.1, ease: "back.out(2)", scrollTrigger: trigger })
-                gsap.fromTo(imgRefs.current[i], { opacity: 0, scale: 1.15 }, { opacity: 1, scale: 1, duration: 1, ease: "power3.out", scrollTrigger: trigger })
+            ScrollTrigger.create({
+                trigger: scrollRef.current,
+                start: "top top",
+                end: "bottom bottom",
+                onUpdate: (self) => {
+                    const n = timelineItems.length
+                    setActive(Math.min(n - 1, Math.floor(self.progress * n)))
+                    gsap.to(fillRef.current, { scaleY: self.progress, duration: 0.3, ease: "none", overwrite: true })
+                },
             })
         }, containerRef)
         return () => ctx.revert()
@@ -59,7 +57,6 @@ const Timeline = () => {
 
     return (
         <div ref={containerRef} className="relative bg-cream">
-            <div className="absolute -bottom-10 w-full h-20 bg-linear-to-b from-cream z-50 " />
             <div
                 ref={bgRef}
                 className="pointer-events-none absolute -inset-y-[15%] inset-x-0"
@@ -68,58 +65,70 @@ const Timeline = () => {
             <div className="pointer-events-none absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-white to-transparent" />
 
             <MaxWidthWrapper className="relative px-8!">
-                <h5 className="mb-3 font-medium font-accent italic text-center uppercase text-goldd">Communauté & Histoire</h5>
-                <div className="mb-24 text-center text-primary">
+                <h5 className="mb-3 font-brown-rosemary text-center font-semibold text-goldd">Communauté & Histoire</h5>
+                <div className="text-center text-primary">
                     <AnimatedText as="h2" className="inline-block">D'où l'on vient,</AnimatedText>
                     <br />
                     <AnimatedText as="h2" className="inline-block">où l'on va.</AnimatedText>
                 </div>
 
-                <div ref={trackRef} className="relative mx-auto max-w-5xl">
-                    <div className="absolute left-1/2 top-0 bottom-0 hidden w-px -translate-x-1/2 bg-primary/10 md:block" />
-                    <div ref={fillRef} className="absolute left-1/2 top-0 bottom-0 hidden w-[2px] origin-top -translate-x-1/2 bg-primary md:block" />
+                <div
+                    ref={scrollRef}
+                    className="relative"
+                    style={{ height: `${timelineItems.length * 70}vh` }}
+                >
+                    <div className="sticky top-0 flex h-screen items-center">
+                        <div className="mx-auto grid w-full max-w-6xl items-center gap-8 md:grid-cols-2 md:gap-16">
+                            <div className="relative order-last pl-6 md:order-first md:pl-8">
+                                <div className="absolute bottom-0 left-0 top-0 w-px bg-primary/10" />
+                                <div ref={fillRef} className="absolute bottom-0 left-0 top-0 w-[2px] -translate-x-[0.5px] bg-primary" />
 
-                    <div className="flex flex-col gap-16 md:gap-28">
-                        {timelineItems.map((item, i) => {
-                            const isLeft = i % 2 === 0
+                                <div className="flex flex-col">
+                                    {timelineItems.map((item, i) => {
+                                        const isActive = active === i
 
-                            const content = (
-                                <>
-                                    <div ref={(el) => { imgRefs.current[i] = el }} className="h-60 max-w-sm overflow-hidden rounded">
-                                        <img src={item.image} alt={item.title} className="h-full w-full object-center" />
-                                    </div>
-                                    <p className="text-xs font-semibold uppercase tracking-[0.2em] text-goldd">{item.date}</p>
-                                    <h4 className="text-primary">{item.title}</h4>
-                                    <p className={`max-w-md ${isLeft ? "md:ml-auto" : ""}`}>{item.description}</p>
-                                </>
-                            )
+                                        return (
+                                            <div key={item.title} className="py-4 md:py-6">
+                                                <h3
+                                                    className={`text-xl font-semibold leading-tight text-primary transition-opacity duration-500 md:text-3xl ${
+                                                        isActive ? "opacity-100" : "opacity-30"
+                                                    }`}
+                                                >
+                                                    {item.title}
+                                                </h3>
 
-                            return (
-                                <div
-                                    key={item.title}
-                                    ref={(el) => { itemRefs.current[i] = el }}
-                                    className="relative flex flex-col gap-4 md:grid md:grid-cols-[1fr_5rem_1fr] md:gap-0"
-                                >
-                                    <div className={`hidden md:flex md:flex-col md:gap-4 ${isLeft ? "items-end pr-12 text-right" : ""}`}>
-                                        {isLeft && content}
-                                    </div>
-
-                                    <div className="relative hidden md:flex md:justify-center">
-                                        <div ref={(el) => { dotRefs.current[i] = el }} className="relative z-10 mt-2 size-3 shrink-0 rounded-full bg-primary ring-4 ring-white" />
-                                        <div className={`absolute top-3 h-px w-12 bg-primary/20 ${isLeft ? "right-0" : "left-0"}`} />
-                                    </div>
-
-                                    <div className={`flex flex-col gap-4 md:col-start-3 ${!isLeft ? "md:pl-12" : "md:hidden"}`}>
-                                        {content}
-                                    </div>
+                                                <div
+                                                    className={`grid transition-all duration-500 ease-out ${
+                                                        isActive ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
+                                                    }`}
+                                                >
+                                                    <div className="overflow-hidden">
+                                                        <p className="pt-3 font-brown-rosemary text-lg text-goldd md:text-xl">{item.date}</p>
+                                                        <p className="max-w-md pt-2 pb-2 text-base md:text-lg">{item.description}</p>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        )
+                                    })}
                                 </div>
-                            )
-                        })}
+                            </div>
+
+                            <div className="relative h-56 overflow-hidden rounded md:h-[60vh] md:max-h-[520px]">
+                                {timelineItems.map((item, i) => (
+                                    <img
+                                        key={item.title}
+                                        src={item.image}
+                                        alt={item.title}
+                                        className={`absolute inset-0 h-full w-full object-cover object-center transition-all duration-700 ease-out ${
+                                            active === i ? "scale-100 opacity-100" : "scale-110 opacity-0"
+                                        }`}
+                                    />
+                                ))}
+                            </div>
+                        </div>
                     </div>
                 </div>
             </MaxWidthWrapper>
-
-            
         </div>
     )
 }

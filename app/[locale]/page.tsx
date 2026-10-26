@@ -36,7 +36,7 @@ export default function Home() {
         <Footer />
       </div>
 
-      <main className="relative z-10 bg-white" style={{ marginBottom: footerHeight }}>
+      <main className="relative z-10 bg-white bg-red-500" style={{ marginBottom: footerHeight }}>
         <Navbar className="fixed z-50 top-0" />
         <Hero />
 
