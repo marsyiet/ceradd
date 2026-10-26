@@ -11,8 +11,8 @@ gsap.registerPlugin(ScrollTrigger)
 const timelineItems = [
     { date: "Juin 2024", title: "Création du CERADD", description: "Une poignée de chercheurs et d'acteurs sociaux décide de structurer son engagement autour de la recherche appliquée.", image: "/logos/ceradd.jpg" },
     { date: "Février 2025", title: "Reconnaissance légale", description: "L'association est officiellement reconnue conformément à la loi camerounaise sur la liberté d'association.", image: "/images/droit.jpg" },
-    { date: "2026", title: "Lancement du Plan d'Action", description: "Six formations, six activités de vie associative et quatre projets phares voient le jour sur l'année.", image: "/images/hero.jpg" },
-    { date: "Aujourd'hui", title: "Une communauté qui grandit", description: "Volontaires, étudiants, consultants académiques et acteurs de la société civile rejoignent le mouvement, où qu'ils soient dans le monde.", image: "/images/hero.jpg" },
+    { date: "2026", title: "Lancement du Plan d'Action", description: "Six formations, six activités de vie associative et quatre projets phares voient le jour sur l'année.", image: "/images/plan-action.jpg" },
+    { date: "Aujourd'hui", title: "Une communauté qui grandit", description: "Volontaires, étudiants, consultants académiques et acteurs de la société civile rejoignent le mouvement, où qu'ils soient dans le monde.", image: "/images/communaute.jpg" },
 ]
 
 const Timeline = () => {
@@ -113,7 +113,7 @@ const Timeline = () => {
                                 </div>
                             </div>
 
-                            <div className="relative h-56 overflow-hidden rounded md:h-[60vh] md:max-h-[520px]">
+                            <div className="relative w-full aspect-square overflow-hidden rounded-xl">
                                 {timelineItems.map((item, i) => (
                                     <img
                                         key={item.title}

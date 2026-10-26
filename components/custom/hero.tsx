@@ -24,7 +24,7 @@ const Hero = () => {
         <div ref={containerRef} className='relative min-h-dvh w-full overflow-hidden'>
             <motion.div
                 className='absolute inset-0 bg-cover bg-center'
-                style={{ backgroundImage: "url('/images/hero.jpg')", y: bgY }}
+                style={{ backgroundImage: "url('/images/communaute.jpg')", y: bgY }}
             />
             <div className='absolute inset-0 bg-primary/50' />
 
