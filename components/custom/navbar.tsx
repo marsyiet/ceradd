@@ -45,19 +45,19 @@ const Navbar = ({ className }: { className: string }) => {
     const showWhite = scrolled || activeMenu !== null || mobileOpen
 
     return (
-        <nav className={cn('w-full px-2 md:px-0 z-100', className)}>
+        <nav className={cn('w-full z-100', className)}>
             <div
                 onMouseLeave={() => setActiveMenu(null)}
-                className='relative px-10 w-full'
+                className='relative w-full'
             >
                 <div
                     className={cn(
-                        'absolute inset-0 bg-white w-full border shadow-sm transition-opacity duration-300 -z-10',
+                        'absolute inset-0 bg-white w-full border transition-opacity duration-300 -z-10',
                         showWhite ? 'opacity-100' : 'opacity-0'
                     )}
                 />
 
-                <MaxWidthWrapper className='flex items-center justify-between md:grid md:grid-cols-3 gap-4 p-2!'>
+                <MaxWidthWrapper className='flex items-center justify-between md:grid md:grid-cols-3 gap-4 py-2!'>
                     {/* liens desktop uniquement */}
                     <div
                         className={cn(
@@ -112,7 +112,7 @@ const Navbar = ({ className }: { className: string }) => {
                                 size={"sm"}
                                 variant={showWhite ? "default" : "outline"}
                                 className={cn(
-                                    'hidden sm:inline-flex transition-colors duration-300',
+                                    'hidden sm:inline-flex transition-colors duration-300 rounded-sm',
                                     showWhite ? "bg-primary text-primary-foreground" : "bg-transparent text-cream"
                                 )}
                             >

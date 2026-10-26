@@ -56,7 +56,7 @@ const Timeline = () => {
     }, [])
 
     return (
-        <div ref={containerRef} className="relative bg-cream">
+        <div ref={containerRef} className="relative bg-cream/50">
             <div
                 ref={bgRef}
                 className="pointer-events-none absolute -inset-y-[15%] inset-x-0"
@@ -64,7 +64,7 @@ const Timeline = () => {
             />
             <div className="pointer-events-none absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-white to-transparent" />
 
-            <MaxWidthWrapper className="relative px-8!">
+            <MaxWidthWrapper className="relative">
                 <h5 className="mb-3 font-brown-rosemary text-center font-semibold text-goldd">Communauté & Histoire</h5>
                 <div className="text-center text-primary">
                     <AnimatedText as="h2" className="inline-block">D'où l'on vient,</AnimatedText>
@@ -78,7 +78,7 @@ const Timeline = () => {
                     style={{ height: `${timelineItems.length * 70}vh` }}
                 >
                     <div className="sticky top-0 flex h-screen items-center">
-                        <div className="mx-auto grid w-full max-w-6xl items-center gap-8 md:grid-cols-2 md:gap-16">
+                        <div className="mx-auto grid w-full items-center gap-8 md:grid-cols-2 md:gap-16">
                             <div className="relative order-last pl-6 md:order-first md:pl-8">
                                 <div className="absolute bottom-0 left-0 top-0 w-px bg-primary/10" />
                                 <div ref={fillRef} className="absolute bottom-0 left-0 top-0 w-[2px] -translate-x-[0.5px] bg-primary" />

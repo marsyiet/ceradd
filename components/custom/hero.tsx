@@ -31,7 +31,7 @@ const Hero = () => {
             <MaxWidthWrapper>
                 <motion.div
                     style={{ y: textY, opacity: textOpacity }}
-                    className='relative flex flex-col gap-8 p-4 justify-center min-h-screen'
+                    className='relative flex flex-col gap-8 justify-center min-h-screen'
                 >
                     <h4 className='text-cream tracking-widest font-brown-rosemary'>Acting first</h4>
                     <AnimatedText as="h1" trigger="load" className='max-w-4xl text-cream'>

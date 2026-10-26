@@ -13,7 +13,7 @@ const CtaVolunteer = () => {
                         src="/images/tree-cream.svg"
                         alt=""
                         aria-hidden
-                        className="pointer-events-none absolute -bottom-10 -right-4 opacity-40 w-72 select-none  md:w-96"
+                        className="pointer-events-none absolute -bottom-10 -right-4 opacity-20 w-72 select-none  md:w-96"
                     />
                     {/* 
                     <img

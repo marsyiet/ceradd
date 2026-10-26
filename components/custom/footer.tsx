@@ -1,5 +1,6 @@
 import React from "react"
 import Link from "next/link"
+import { FaInstagram, FaLinkedinIn, FaFacebookF } from "react-icons/fa"
 import MaxWidthWrapper from "./max-width-wrapper"
 import { Button } from "../ui/button"
 import { Input } from "../ui/input"
@@ -11,9 +12,9 @@ const navLinks = [
 ]
 
 const socialLinks = [
-    { label: "Instagram", href: "https://www.instagram.com/CERADD/" },
-    { label: "LinkedIn", href: "https://www.linkedin.com/company/ceradd/" },
-    { label: "Facebook", href: "https://www.facebook.com/CERADD/" },
+    { label: "Instagram", href: "https://www.instagram.com/CERADD/", icon: FaInstagram },
+    { label: "LinkedIn", href: "https://www.linkedin.com/company/ceradd/", icon: FaLinkedinIn },
+    { label: "Facebook", href: "https://www.facebook.com/CERADD/", icon: FaFacebookF },
 ]
 
 const Footer = () => {
@@ -76,18 +77,17 @@ const Footer = () => {
                             </Link>
 
                             <Link
-                                href="tel:+237"
+                                href="tel:+237696386408"
                                 className="w-fit text-primary transition-colors hover:text-goldd"
                             >
                                 +237 6 96 38 64 08
                             </Link>
                             <Link
-                                href="tel:+237"
+                                href="tel:+237695269076"
                                 className="w-fit text-primary transition-colors hover:text-goldd"
                             >
                                 +237 695 26 90 76
                             </Link>
-                            
                         </div>
 
                         <div className="mt-10">
@@ -128,6 +128,32 @@ const Footer = () => {
                     </div>
                 </div>
 
+                {/* Socials */}
+                <div className="flex items-center justify-center gap-4 pb-10">
+                    {socialLinks.map((social) => {
+                        const Icon = social.icon
+                        return (
+                            <Link
+                                key={social.label}
+                                href={social.href}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                aria-label={social.label}
+                                className="
+                                    flex h-11 w-11 items-center justify-center
+                                    rounded-full
+                                    border border-border
+                                    text-primary
+                                    transition-colors duration-300
+                                    hover:border-goldd hover:text-goldd
+                                "
+                            >
+                                <Icon className="h-4 w-4" />
+                            </Link>
+                        )
+                    })}
+                </div>
+
                 {/* Bottom */}
                 <div className="
                     flex flex-col gap-6
@@ -143,21 +169,6 @@ const Footer = () => {
                         © {new Date().getFullYear()} CERADD.
                         Tous droits réservés.
                     </p>
-
-                    <div className="flex items-center gap-6">
-                        {socialLinks.map((social) => (
-                            <Link
-                                key={social.label}
-                                href={social.href}
-                                className="
-                                    transition-colors
-                                    hover:text-primary
-                                "
-                            >
-                                {social.label}
-                            </Link>
-                        ))}
-                    </div>
 
                     <div className="flex gap-6">
                         <Link

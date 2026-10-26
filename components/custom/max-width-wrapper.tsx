@@ -7,7 +7,7 @@ type MaxWidthWrapperProps = {
 
 const MaxWidthWrapper = ({ children, className = "" }: MaxWidthWrapperProps) => {
   return (
-    <div className={`mx-auto w-full max-w-8xl p-2 md:p-8 ${className}`}>
+    <div className={`mx-auto w-full max-w-7xl p-2 md:p-8 ${className}`}>
       {children}
     </div>
   );

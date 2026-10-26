@@ -14,7 +14,7 @@ const TeamCard = ({ name, role, bio, image }: TeamCardProps) => {
             <img
                 src={image}
                 alt={name}
-                className='absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ease-out'
+                className='absolute inset-0 w-full h-full object-cover transition-transform duration-500 ease-out'
             />
 
             <div className='absolute inset-0 bg-primary/0 group-hover:bg-primary/85 transition-colors duration-500' />
