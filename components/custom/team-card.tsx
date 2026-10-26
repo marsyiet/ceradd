@@ -1,16 +1,21 @@
 import React from 'react'
+import Link from 'next/link'
 import { ArrowUpRight } from 'lucide-react'
 
 type TeamCardProps = {
+    slug: string
     name: string
     role: string
     bio: string
     image: string
 }
 
-const TeamCard = ({ name, role, bio, image }: TeamCardProps) => {
+const TeamCard = ({ slug, name, role, bio, image }: TeamCardProps) => {
     return (
-        <div className='group relative shrink-0 block rounded overflow-hidden aspect-[3/5] w-72 sm:w-72 snap-start border border-border'>
+        <Link
+            href={`/team/${slug}`}
+            className='group relative shrink-0 block rounded-lg overflow-hidden aspect-[3/5] snap-start border border-border'
+        >
             <img
                 src={image}
                 alt={name}
@@ -33,7 +38,7 @@ const TeamCard = ({ name, role, bio, image }: TeamCardProps) => {
                 <p className='uppercase font-mediumc text-goldd font-brown-rosemary'>{role}</p>
                 <h4 className='text-primary text-xl leading-snug'>{name}</h4>
             </div>
-        </div>
+        </Link>
     )
 }
 

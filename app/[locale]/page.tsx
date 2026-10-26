@@ -36,8 +36,8 @@ export default function Home() {
         <Footer />
       </div>
 
-      <main className="relative z-10 bg-white bg-red-500" style={{ marginBottom: footerHeight }}>
-        <Navbar className="fixed z-50 top-0" />
+      <main className="relative z-10 bg-transparent" style={{ marginBottom: footerHeight }}>
+        <Navbar className="fixed z-50 top-0" effect />
         <Hero />
 
         {/* <PartnersScroll /> */}

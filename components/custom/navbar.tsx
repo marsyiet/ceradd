@@ -6,6 +6,7 @@ import { Button } from '../ui/button'
 import MaxWidthWrapper from './max-width-wrapper'
 import { cn } from '@/lib/utils'
 import { Menu, X, ChevronDown } from 'lucide-react'
+import { useRouter } from 'next/navigation'
 
 type MegaMenuKey = "articles" | "stories"
 
@@ -26,10 +27,19 @@ const megaMenuLabels: Record<MegaMenuKey, string> = {
     stories: "Stories",
 }
 
-const Navbar = ({ className }: { className: string }) => {
+type NavbarProps = {
+    className: string
+    // true : navbar transparente, texte et logo blancs, fond blanc au scroll
+    // false (défaut) : navbar blanche, texte et logo sombres dès le départ
+    effect?: boolean
+}
+
+const Navbar = ({ className, effect = false }: NavbarProps) => {
     const [scrolled, setScrolled] = useState(false)
     const [activeMenu, setActiveMenu] = useState<MegaMenuKey | null>(null)
     const [mobileOpen, setMobileOpen] = useState(false)
+
+    const router = useRouter()
 
     useEffect(() => {
         const handleScroll = () => {
@@ -42,7 +52,7 @@ const Navbar = ({ className }: { className: string }) => {
         return () => window.removeEventListener('scroll', handleScroll)
     }, [])
 
-    const showWhite = scrolled || activeMenu !== null || mobileOpen
+    const showWhite = !effect || scrolled || activeMenu !== null || mobileOpen
 
     return (
         <nav className={cn('w-full z-100', className)}>
@@ -69,6 +79,7 @@ const Navbar = ({ className }: { className: string }) => {
                             <li
                                 onMouseEnter={() => setActiveMenu(null)}
                                 className='cursor-pointer hover:opacity-70 transition-opacity'
+                                onClick={()=> router.push("/articles")}
                             >
                                 Actualités
                             </li>
@@ -88,22 +99,24 @@ const Navbar = ({ className }: { className: string }) => {
                         </ul>
                     </div>
 
-                    {/* logo + texte — toujours visible, couleur adaptée au fond */}
-                    <div className='flex items-center gap-2 md:justify-center md:w-full'>
-                        <img
-                            src={showWhite ? '/logos/ceradd.svg' : '/logos/ceradd-blanc.svg'}
-                            alt='Logo CERADD'
-                            className='h-8 w-auto'
-                        />
-                        <p
-                            className={cn(
-                                'font-bold text-lg whitespace-nowrap transition-colors duration-300',
-                                showWhite ? 'text-primary' : 'text-white'
-                            )}
-                        >
-                            CERADD
-                        </p>
-                    </div>
+                    {/* logo + texte, toujours visible, couleur adaptée au fond */}
+                    <a href="/">
+                        <div className='flex items-center gap-2 md:justify-center md:w-full'>
+                            <img
+                                src={showWhite ? '/logos/ceradd.svg' : '/logos/ceradd-blanc.svg'}
+                                alt='Logo CERADD'
+                                className='h-8 w-auto'
+                            />
+                            <p
+                                className={cn(
+                                    'font-bold text-lg whitespace-nowrap transition-colors duration-300',
+                                    showWhite ? 'text-primary' : 'text-white'
+                                )}
+                            >
+                                CERADD
+                            </p>
+                        </div>
+                    </a>
 
                     {/* bouton desktop + hamburger mobile */}
                     <div className='flex items-center gap-4 md:justify-end'>

@@ -19,7 +19,7 @@ const Metrics = () => {
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true, amount: 0.3 }}
-            className="relative mb-8 w-full overflow-hidden py-8"
+            className="relative w-full overflow-hidden py-8"
         >
             <motion.div
                 variants={{ hidden: { scaleX: 0 }, visible: { scaleX: 1 } }}

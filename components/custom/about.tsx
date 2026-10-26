@@ -27,19 +27,19 @@ const About = () => {
                     {/* colonne droite — cartes */}
                     <div className='flex flex-col gap-6'>
                         <div className='grid grid-cols-1 md:grid-cols-2 gap-6'>
-                            <div className='bg-[#414b2d] text-cream rounded p-4 flex flex-col justify-between'>
+                            <div className='bg-[#414b2d] text-cream rounded-lg  p-4 flex flex-col justify-between'>
                                 <Counter to={4} className='text-6xl font-bold' />
                                 <p className='text-lg mt-2'>Programmes actifs</p>
                             </div>
 
-                            <div className='bg-[#414b2d] text-cream rounded p-4 flex flex-col justify-between'>
+                            <div className='bg-[#414b2d] text-cream rounded-lg p-4 flex flex-col justify-between'>
                                 <Counter to={6} className='text-7xl font-bold' />
                                 <p className='text-lg mt-2'>Formations par an</p>
                             </div>
                         </div>
 
                         <div
-                            className='relative text-cream rounded p-4 flex flex-col justify-between h-96 bg-cover bg-center'
+                            className='relative text-cream rounded-lg p-4 flex flex-col justify-between h-96 bg-cover bg-center'
                             style={{ backgroundImage: "url('/images/volunteer.jpg')" }}
                         >
                             <div className='absolute inset-0 bg-primary/20 rounded-2xl' />

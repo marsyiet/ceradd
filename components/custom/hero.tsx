@@ -38,7 +38,7 @@ const Hero = () => {
                         Recherche appliquée et action sociale, partout dans le monde
                     </AnimatedText>
                     <div className='flex flex-col md:flex-row items-start gap-4'>
-                        <a href="/projets">
+                        <a href="#">
                             <Button variant="fill" className={"w-full md:w-fit"}>
                                 Découvrir nos projets
                             </Button>

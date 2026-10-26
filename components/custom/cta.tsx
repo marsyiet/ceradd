@@ -7,8 +7,8 @@ import { Button } from "../ui/button"
 const CtaVolunteer = () => {
     return (
         <div className="bg-transparent px-4">
-            <MaxWidthWrapper className="bg-transparent">
-                <div className="relative overflow-hidden rounded bg-primary px-8 py-16 text-center md:px-16 md:pt-24">
+            <MaxWidthWrapper className="p-0!">
+                <div className="relative overflow-hidden rounded-xl bg-primary px-8 py-16 text-center md:px-16 md:pt-24">
                     <img
                         src="/images/tree-cream.svg"
                         alt=""

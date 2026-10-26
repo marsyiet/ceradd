@@ -56,7 +56,7 @@ const Timeline = () => {
     }, [])
 
     return (
-        <div ref={containerRef} className="relative bg-cream/50">
+        <div ref={containerRef} className="relative bg-cream">
             <div
                 ref={bgRef}
                 className="pointer-events-none absolute -inset-y-[15%] inset-x-0"
@@ -89,13 +89,13 @@ const Timeline = () => {
 
                                         return (
                                             <div key={item.title} className="py-4 md:py-6">
-                                                <h3
+                                                <h4
                                                     className={`text-xl font-semibold leading-tight text-primary transition-opacity duration-500 md:text-3xl ${
                                                         isActive ? "opacity-100" : "opacity-30"
                                                     }`}
                                                 >
                                                     {item.title}
-                                                </h3>
+                                                </h4>
 
                                                 <div
                                                     className={`grid transition-all duration-500 ease-out ${
