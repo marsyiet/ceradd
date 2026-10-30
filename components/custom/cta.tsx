@@ -6,12 +6,12 @@ import { Button } from "../ui/button"
 
 const CtaVolunteer = () => {
     return (
-        <div className="bg-transparent pb-12">
+        <div className="bg-transparent py-12">
             <MaxWidthWrapper className="">
                 <div className="relative grid overflow-hidden rounded-xl bg-muted md:grid-cols-5">
                     {/* texte */}
                     <div className="relative order-2 flex flex-col items-start justify-center md:col-span-3 px-8 py-12 text-left md:order-1 md:px-14 md:py-20">
-                        <h5 className="mb-3 font-brown-rosemary font-semibold text-goldd">Rejoignez-nous</h5>
+                        <p className="mb-3 font-brown-rosemary font-bold text-goldd">Rejoignez-nous</p>
                         <h1 className="mb-6 font-medium max-w-lg text-neutral-700">Un projet nommé vous attend</h1>
                         <p className="mb-10 max-w-md text-xl text-muted-foreground">
                             Chaque volontaire contribue à un résultat précis, pas à un simple cours.

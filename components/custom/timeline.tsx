@@ -51,7 +51,7 @@ const Timeline = () => {
                     className="relative"
                     style={{ height: `${timelineItems.length * 70}vh` }}
                 >
-                    <div className="sticky top-0 flex h-screen items-center">
+                    <div className="md:sticky top-0 flex h-screen items-center">
                         <div className="mx-auto grid w-full items-center gap-8 md:grid-cols-2 md:gap-16">
                             {/* étapes */}
                             <div className="order-last flex flex-col gap-6 md:order-first md:gap-8">

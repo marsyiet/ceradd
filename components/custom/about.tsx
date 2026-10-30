@@ -20,8 +20,8 @@ const About = () => {
                             A propos de nous
                         </h5>
                     </span>
-                    <h3 className="max-w-xl text-xl font-normal leading-relaxed text-muted-foreground">
-                        Le CERADD accompagne les communautés, les collectivités territoriales et les jeunes chercheurs à travers des projets <span className="text-goldd">concrets</span> : de la recherche de terrain à la publication, de la formation au financement d'idées.
+                    <h3 className="max-w-xl text-xl font-normal leading-relaxed text-neutral-700">
+                        Le CERADD accompagne les communautés, les collectivités territoriales et les jeunes chercheurs à travers des projets concrets: de la recherche de terrain à la publication, de la formation au financement d'idées.
                     </h3>
                 </div>
 

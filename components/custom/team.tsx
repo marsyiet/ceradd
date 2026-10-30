@@ -52,9 +52,9 @@ const Team = () => {
         'flex size-16 cursor-pointer items-center justify-center rounded-full border border-primary/30 text-primary transition hover:bg-primary hover:text-white disabled:cursor-not-allowed disabled:opacity-30 disabled:hover:bg-transparent disabled:hover:text-primary'
 
     return (
-        <div id='equipe' className='bg-white py-24'>
+        <div id='equipe' className='bg-linear-to-b from-muted'>
             <MaxWidthWrapper>
-                <div className='text-center mb-16'>
+                <div className='text-center'>
                     <h5 className='mb-3 text-goldd font-brown-rosemary font-semibold'>L'équipe</h5>
                     <AnimatedText as="h2" className='text-neutral-700 max-w-sm font-semibold mx-auto'>
                         Les personnes derrière le CERADD

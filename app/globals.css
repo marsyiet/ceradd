@@ -44,6 +44,7 @@
   --color-rust: var(--rust);
   --color-goldd: var(--goldd);
   --color-cream: var(--cream);
+  --color-marron: var(--marron);
 
   --radius-sm: calc(var(--radius) * 0.6);
   --radius-md: var(--radius);
@@ -94,6 +95,7 @@
   --rust: #b4531d;
   --goldd: #cf8824;
   --cream: #f4f1ea;
+  --marron: #2a1f1b;
 }
 
 .dark {
@@ -132,6 +134,7 @@
   --rust: #b4531d;
   --goldd: #cf8824;
   --cream: #f4f1ea;
+  --marron: #51352b;
 }
 
 @keyframes marquee {

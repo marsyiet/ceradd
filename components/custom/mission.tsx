@@ -105,13 +105,13 @@ const Mission = () => {
     }, [])
 
     return (
-        <div ref={rootRef} className="relative overflow-hidden bg-primary">
+        <div ref={rootRef} className="relative overflow-hidden bg-marron">
             {/* élément décoratif */}
             <img
                 src="/images/tree-cream.svg"
                 alt=""
                 aria-hidden
-                className="m-tree pointer-events-none absolute bottom-24 -left-24 w-1/2 max-w-xl select-none opacity-20"
+                className="m-tree pointer-events-none absolute bottom-24 left-10 w-1/2 max-w-xl select-none opacity-10"
             />
 
             {/* missions */}
@@ -124,8 +124,8 @@ const Mission = () => {
                                 Nos missions
                             </AnimatedText>
 
-                            <p className="m-text max-w-xl text-xl leading-relaxed text-cream/80">
-                                Le CERADD (Centre d'Étude et de Recherche en Action Sociale et Développement Durable) promeut la recherche appliquée et l'action sociale au service de la transformation durable des territoires et des communautés, dans le monde.
+                            <p className="m-text max-w-lg text-xl leading-relaxed text-cream/80">
+                                Le CERADD promeut la recherche appliquée et l'action sociale au service de la transformation durable des territoires et des communautés, dans le monde.
                             </p>
                         </div>
 
