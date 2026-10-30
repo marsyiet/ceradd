@@ -210,7 +210,7 @@ const Timeline = () => {
                                         <p className={`mb-1 font-brown-rosemary text-lg ${active === i ? "text-goldd" : "text-primary"}`}>
                                             {item.date}
                                         </p>
-                                        <h4 className="text-3xl font-semibold leading-tight text-neutral-700">
+                                        <h4 className="font-semibold leading-tight text-neutral-700">
                                             {item.title}
                                         </h4>
                                     </div>
