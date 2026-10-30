@@ -43,7 +43,7 @@ const Footer = () => {
                     src="/images/tree-cream.svg"
                     alt=""
                     aria-hidden
-                    className="pointer-events-none absolute -right-24 -bottom-16 w-80 select-none opacity-[0.06] md:w-[28rem]"
+                    className="pointer-events-none absolute -right-24 -bottom-16 w-80 select-none brightness-120 md:w-[28rem]"
                 />
 
                 <MaxWidthWrapper className="relative">
