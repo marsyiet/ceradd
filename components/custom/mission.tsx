@@ -165,7 +165,7 @@ const Mission = () => {
                                             d={`M 50,50 m -${RADIUS},0 a ${RADIUS},${RADIUS} 0 1,1 ${RADIUS * 2},0 a ${RADIUS},${RADIUS} 0 1,1 -${RADIUS * 2},0`}
                                         />
                                     </defs>
-                                    <text className="fill-goldd font-semibold" style={{ fontSize: 14 }}>
+                                    <text className="fill-goldd font-semibold" style={{ fontSize: 16 }}>
                                         <textPath
                                             href="#mission-acting-first"
                                             textLength={CIRCUMFERENCE}
