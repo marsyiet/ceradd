@@ -22,7 +22,7 @@ const stats = [
 
 // rayon du cercle de texte et circonférence correspondante
 const RADIUS = 30
-const CIRCUMFERENCE = 5 * Math.PI * RADIUS
+const CIRCUMFERENCE = 2 * Math.PI * RADIUS
 
 // deux répétitions, avec une espace insécable finale pour un raccord régulier
 const BADGE_TEXT = "ACTING FIRST • ACTING FIRST •\u00A0"

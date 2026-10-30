@@ -105,7 +105,7 @@ const page = async ({ params }: { params: Promise<{ slug: string }> }) => {
                                             {/* date, titre, flèche dans un cercle */}
                                             <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 p-5">
                                                 <div className="min-w-0">
-                                                    <p className="mb-1.5 font-brown-rosemary text-sm text-goldd">
+                                                    <p className="mb-1.5 font-brown-rosemary text-sm text-white">
                                                         {article.date}
                                                     </p>
                                                     <h3 className="line-clamp-3 text-lg font-semibold leading-snug text-white">
