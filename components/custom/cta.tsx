@@ -8,7 +8,7 @@ const CtaVolunteer = () => {
     return (
         <div className="bg-transparent pb-12">
             <MaxWidthWrapper className="">
-                <div className="relative grid overflow-hidden rounded-xl bg-cream md:grid-cols-5">
+                <div className="relative grid overflow-hidden rounded-xl bg-muted md:grid-cols-5">
                     {/* texte */}
                     <div className="relative order-2 flex flex-col items-start justify-center md:col-span-3 px-8 py-12 text-left md:order-1 md:px-14 md:py-20">
                         <h5 className="mb-3 font-brown-rosemary font-semibold text-goldd">Rejoignez-nous</h5>

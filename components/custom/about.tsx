@@ -4,7 +4,7 @@ import MaxWidthWrapper from './max-width-wrapper'
 import Counter from './counter'
 import AnimatedText from './animated-text'
 
-const smallNumber = "text-5xl md:text-6xl font-bold leading-none text-primary"
+const smallNumber = "text-5xl md:text-6xl font-medium leading-none text-neutral-700"
 const bigNumber = "text-8xl md:text-9xl font-bold leading-none text-cream"
 
 const About = () => {

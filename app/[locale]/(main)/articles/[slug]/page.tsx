@@ -49,7 +49,7 @@ const page = async ({ params }: { params: Promise<{ slug: string }> }) => {
                 <div className="pointer-events-none absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-black/60 via-black/20 to-transparent" />
 
                 <MaxWidthWrapper className="relative px-6 pb-8 pt-36 md:pb-12">
-                    <p className="mb-2 font-brown-rosemary text-base text-goldd md:text-lg">{current.date}</p>
+                    <p className="mb-2 font-brown-rosemary text-base text-cream md:text-lg">{current.date}</p>
                     <h1 className="max-w-3xl text-2xl font-semibold leading-snug text-white md:text-4xl">
                         {current.title}
                     </h1>
@@ -68,7 +68,7 @@ const page = async ({ params }: { params: Promise<{ slug: string }> }) => {
                     </Link>
 
                     <div className="mt-10 grid gap-14 lg:grid-cols-[1fr_22rem] lg:gap-20">
-                        <article className="flex max-w-3xl flex-col gap-6 text-lg leading-relaxed text-neutral-700 md:text-xl md:leading-relaxed">
+                        <article className="flex max-w-3xl flex-col gap-6 text-lg leading-relaxed text-neutral-700 text-justify md:leading-relaxed">
                             {current.content.map((paragraph, i) => (
                                 <p key={i}>{paragraph}</p>
                             ))}

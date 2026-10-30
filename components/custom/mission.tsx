@@ -27,7 +27,7 @@ const CIRCUMFERENCE = 2 * Math.PI * RADIUS
 // deux répétitions, avec une espace insécable finale pour un raccord régulier
 const BADGE_TEXT = "ACTING FIRST • ACTING FIRST •\u00A0"
 
-const numberClass = "text-5xl font-bold leading-none text-primary sm:text-7xl"
+const numberClass = "text-5xl font-medium leading-none text-neutral-700 sm:text-7xl"
 
 const Mission = () => {
     const rootRef = useRef<HTMLDivElement>(null)
@@ -191,7 +191,7 @@ const Mission = () => {
 
             {/* bandeau de chiffres */}
             <div className="m-strip relative w-full overflow-hidden py-10">
-                <div className="m-bar absolute inset-0 origin-left bg-cream" />
+                <div className="m-bar absolute inset-0 origin-left bg-muted" />
 
                 <MaxWidthWrapper className="relative">
                     <div className="grid grid-cols-3 divide-x divide-primary/15 text-center">

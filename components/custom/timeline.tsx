@@ -38,8 +38,8 @@ const Timeline = () => {
         <div className="relative bg-background">
             <MaxWidthWrapper className="relative">
                 <div className="pt-24 text-center">
-                    <h5 className="mb-3 font-brown-rosemary font-semibold text-goldd">Communauté & Histoire</h5>
-                    <div className="text-primary">
+                    <h5 className="mb-3 font-brown-rosemary font-semibold text-goldd text-center">Communauté & Histoire</h5>
+                    <div className="text-neutral-700 font-semibold flex items-center justify-center flex-col">
                         <AnimatedText as="h2" className="inline-block">D'où l'on vient,</AnimatedText>
                         <br />
                         <AnimatedText as="h2" className="inline-block">où l'on va.</AnimatedText>
