@@ -73,7 +73,7 @@ const Timeline = () => {
                                                 {item.date}
                                             </p>
 
-                                            <h4 className="text-2xl font-semibold leading-tight text-primary">
+                                            <h4 className="text-2xl font-semibold leading-tight text-neutral-700">
                                                 {item.title}
                                             </h4>
 
