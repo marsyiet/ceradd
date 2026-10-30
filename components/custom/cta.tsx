@@ -6,36 +6,32 @@ import { Button } from "../ui/button"
 
 const CtaVolunteer = () => {
     return (
-        <div className="bg-transparent px-4">
-            <MaxWidthWrapper className="p-0!">
-                <div className="relative overflow-hidden rounded-xl bg-primary px-8 py-16 text-center md:px-16 md:pt-24">
-                    <img
-                        src="/images/tree-cream.svg"
-                        alt=""
-                        aria-hidden
-                        className="pointer-events-none absolute -bottom-10 -right-4 opacity-20 w-72 select-none  md:w-96"
-                    />
-                    {/* 
-                    <img
-                        src="/images/tree-cream.svg"
-                        alt=""
-                        aria-hidden
-                        className="pointer-events-none absolute -top-16 -left-16 w-72 scale-x-[-1] select-none rotate-180 md:w-96"
-                    />
-                    */}
-
-                    <div className="relative mx-auto max-w-2xl">
-                        <h5 className="mb-3 font-semibold text-goldd font-brown-rosemary">Rejoignez-nous</h5>
-                        <h2 className="mb-6 text-white">Un projet nommé vous attend</h2>
-                        <p className="mb-10 text-cream">
+        <div className="bg-transparent pb-12">
+            <MaxWidthWrapper className="">
+                <div className="relative grid overflow-hidden rounded-xl bg-cream md:grid-cols-5">
+                    {/* texte */}
+                    <div className="relative order-2 flex flex-col items-start justify-center md:col-span-3 px-8 py-12 text-left md:order-1 md:px-14 md:py-20">
+                        <h5 className="mb-3 font-brown-rosemary font-semibold text-goldd">Rejoignez-nous</h5>
+                        <h1 className="mb-6 font-medium max-w-lg text-neutral-700">Un projet nommé vous attend</h1>
+                        <p className="mb-10 max-w-md text-xl text-muted-foreground">
                             Chaque volontaire contribue à un résultat précis, pas à un simple cours.
                         </p>
 
-                        <Button variant="outline" size="lg" className="bg-transparent text-white">
-                            <Link href="/volontaire">
+                        <Button className="">
+                            <Link href="/volontaire" className="flex items-center gap-2">
                                 Devenir volontaire
+                                <ArrowRight className="size-4" />
                             </Link>
                         </Button>
+                    </div>
+
+                    {/* image nette */}
+                    <div className="relative order-1 min-h-64 md:order-2 md:col-span-2">
+                        <img
+                            src="/images/3.jpg"
+                            alt=""
+                            className="absolute inset-0 h-full w-full object-cover object-center"
+                        />
                     </div>
                 </div>
             </MaxWidthWrapper>

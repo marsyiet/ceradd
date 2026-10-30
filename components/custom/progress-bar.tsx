@@ -8,7 +8,7 @@ const ProgressBar = () => {
 
     return (
         <motion.div
-            className='fixed bottom-0 left-0 right-0 h-1 bg-goldd origin-left z-[60]'
+            className='fixed top-0 left-0 right-0 h-0.5 bg-goldd origin-left z-[60]'
             style={{ scaleX: scrollYProgress }}
         />
     )

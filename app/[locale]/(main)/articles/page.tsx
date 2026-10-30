@@ -1,105 +1,100 @@
 import MaxWidthWrapper from '@/components/custom/max-width-wrapper'
 import Link from 'next/link'
+import { ArrowUpRight } from 'lucide-react'
+import { getArticles } from '@/lib/strapi'
 
-type Article = {
-    slug: string
-    date: string
-    title: string
-    image: string
-    content: string[]
-}
+const fadeMask = 'linear-gradient(to top, black 40%, transparent 100%)'
 
-const articles: Article[] = [
-    {
-        slug: "lancement-plan-action-2026",
-        date: "12 mars 2026",
-        title: "Lancement du Plan d'Action 2026",
-        image: "/images/hero.jpg",
-        content: [
-            "Le CERADD a officiellement lancé son Plan d'Action 2026, qui structure l'engagement de l'association autour de la formation, de la vie associative et de projets phares à fort impact social.",
-            "Six formations, six activités de vie associative et quatre projets phares sont programmés sur l'année, avec l'ambition de renforcer la recherche appliquée et l'accompagnement des communes partenaires.",
-            "Volontaires, étudiants et acteurs de la société civile sont invités à rejoindre les différentes initiatives, où qu'ils soient dans le monde.",
-        ],
-    },
-    {
-        slug: "reconnaissance-legale",
-        date: "20 février 2025",
-        title: "Une reconnaissance légale pour le CERADD",
-        image: "/images/droit.jpg",
-        content: [
-            "L'association est officiellement reconnue conformément à la loi camerounaise sur la liberté d'association, une étape clé dans sa structuration.",
-            "Cette reconnaissance ouvre la voie à de nouveaux partenariats institutionnels et à une présence renforcée auprès des collectivités et des organisations de la société civile.",
-        ],
-    },
-    {
-        slug: "creation-du-ceradd",
-        date: "3 juin 2024",
-        title: "Création du CERADD : les débuts d'un engagement",
-        image: "/logos/ceradd.jpg",
-        content: [
-            "Une poignée de chercheurs et d'acteurs sociaux décide de structurer son engagement autour de la recherche appliquée et de l'action sociale.",
-            "Dès ses premiers mois, le centre pose les bases de son fonctionnement et de ses axes de travail : genre et inclusion, développement durable, gouvernance locale.",
-        ],
-    },
-]
+const page = async () => {
+    const articles = await getArticles()
 
-const page = async ({ searchParams }: { searchParams: Promise<{ a?: string }> }) => {
-    const { a } = await searchParams
-    const current = articles.find((article) => article.slug === a) ?? articles[0]
-    const others = articles.filter((article) => article.slug !== current.slug)
+    return (
+        <div className="bg-white">
+            {/* hero */}
+            <div className="relative flex h-[42vh] min-h-[22rem] max-h-[30rem] items-end overflow-hidden">
+                <img
+                    src="/images/hero1.jpg"
+                    alt=""
+                    className="absolute inset-0 h-full w-full object-cover object-center"
+                />
+                <div className="absolute inset-0 bg-black/30" />
 
-    return (  
-        <div className="bg-white pb-24 pt-32">
-            <MaxWidthWrapper className="px-6">
-                <p className="mb-3 text-center font-brown-rosemary text-lg font-semibold text-goldd">Actualités</p>
+                {/* flou progressif en bas pour lire le titre */}
+                <div
+                    className="pointer-events-none absolute inset-x-0 bottom-0 h-3/4 backdrop-blur-lg"
+                    style={{ maskImage: fadeMask, WebkitMaskImage: fadeMask }}
+                />
+                <div className="pointer-events-none absolute inset-x-0 bottom-0 h-3/4 bg-gradient-to-t from-black/70 via-black/30 to-transparent" />
 
-                <div className="mt-10 grid gap-12 lg:grid-cols-[1fr_20rem] lg:gap-16">
-                    <article>
-                        <p className="font-brown-rosemary text-xl text-goldd">{current.date}</p>
-                        <h1 className="mt-2 text-3xl font-semibold leading-tight text-primary md:text-5xl">{current.title}</h1>
+                <MaxWidthWrapper className="relative px-6 pb-10 pt-32 md:pb-14">
+                    <h1 className="text-5xl font-semibold text-white md:text-7xl">Actualités</h1>
+                </MaxWidthWrapper>
+            </div>
 
-                        <div className="mt-8 aspect-video w-full overflow-hidden rounded">
-                            <img src={current.image} alt={current.title} className="h-full w-full object-cover object-center" />
-                        </div>
-
-                        <div className="mt-8 flex flex-col gap-5 text-base leading-relaxed md:text-lg">
-                            {current.content.map((paragraph, i) => (
-                                <p key={i}>{paragraph}</p>
-                            ))}
-                        </div>
-                    </article>
-
-                    <aside className="lg:sticky lg:top-28 lg:self-start">
-                        <h2 className="mb-6 border-b border-primary/10 pb-3 text-xl font-semibold text-primary">
-                            À voir aussi
-                        </h2>
-
-                        <div className="flex flex-col gap-6">
-                            {others.map((article) => (
+            {/* liste */}
+            <div className="">
+                <MaxWidthWrapper className="px-6">
+                    {articles.length === 0 ? (
+                        <p className="rounded-xl bg-primary/5 p-10 text-center text-primary/60">
+                            Aucune actualité pour le moment.
+                        </p>
+                    ) : (
+                        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                            {articles.map((article) => (
                                 <Link
                                     key={article.slug}
-                                    href={`/actualites?a=${article.slug}`}
-                                    className="group flex flex-col gap-3"
+                                    href={`/articles/${article.slug}`}
+                                    className="group relative block aspect-[4/5] overflow-hidden rounded-xl bg-primary/10"
                                 >
-                                    <div className="aspect-[16/10] w-full overflow-hidden rounded">
+                                    {article.image && (
                                         <img
                                             src={article.image}
                                             alt={article.title}
-                                            className="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
+                                            className="absolute inset-0 h-full w-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
                                         />
-                                    </div>
-                                    <div>
-                                        <p className="font-brown-rosemary text-lg text-goldd">{article.date}</p>
-                                        <h3 className="text-lg font-semibold leading-snug text-primary transition-colors group-hover:text-goldd">
-                                            {article.title}
-                                        </h3>
+                                    )}
+
+                                    {/* flou progressif en bas, qui monte au survol pour la description */}
+                                    <div
+                                        className="pointer-events-none absolute inset-x-0 bottom-0 h-3/5 backdrop-blur-lg transition-[height] duration-500 ease-out group-hover:h-4/5"
+                                        style={{ maskImage: fadeMask, WebkitMaskImage: fadeMask }}
+                                    />
+
+                                    {/* assombrissement pour la lisibilité */}
+                                    <div className="pointer-events-none absolute inset-x-0 bottom-0 h-3/5 bg-gradient-to-t from-black/80 via-black/40 to-transparent transition-[height] duration-500 ease-out group-hover:h-4/5" />
+
+                                    {/* date, titre, description au survol, flèche */}
+                                    <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-6">
+                                        <div className="min-w-0">
+                                            <p className="mb-2 font-brown-rosemary text-base text-goldd">
+                                                {article.date}
+                                            </p>
+
+                                            <h2 className="line-clamp-3 text-xl font-semibold leading-snug text-white">
+                                                {article.title}
+                                            </h2>
+
+                                            {article.content[0] && (
+                                                <div className="grid grid-rows-[0fr] opacity-0 transition-all duration-500 ease-out group-hover:grid-rows-[1fr] group-hover:opacity-100">
+                                                    <div className="overflow-hidden">
+                                                        <p className="line-clamp-3 pt-3 text-base leading-relaxed text-white/85">
+                                                            {article.content[0]}
+                                                        </p>
+                                                    </div>
+                                                </div>
+                                            )}
+                                        </div>
+
+                                        <span className="flex size-12 shrink-0 translate-y-2 items-center justify-center rounded-full border border-white/70 text-white opacity-0 transition-all duration-300 ease-out group-hover:translate-y-0 group-hover:bg-white group-hover:text-primary group-hover:opacity-100 [@media(hover:none)]:translate-y-0 [@media(hover:none)]:opacity-100">
+                                            <ArrowUpRight className="size-5" />
+                                        </span>
                                     </div>
                                 </Link>
                             ))}
                         </div>
-                    </aside>
-                </div>
-            </MaxWidthWrapper>
+                    )}
+                </MaxWidthWrapper>
+            </div>
         </div>
     )
 }

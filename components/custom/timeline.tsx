@@ -1,8 +1,8 @@
 "use client"
 
 import { useEffect, useRef, useState } from "react"
-import gsap from "gsap"
 import { ScrollTrigger } from "gsap/ScrollTrigger"
+import gsap from "gsap"
 import MaxWidthWrapper from "./max-width-wrapper"
 import AnimatedText from "./animated-text"
 
@@ -16,31 +16,11 @@ const timelineItems = [
 ]
 
 const Timeline = () => {
-    const containerRef = useRef<HTMLDivElement>(null)
-    const bgRef = useRef<HTMLDivElement>(null)
     const scrollRef = useRef<HTMLDivElement>(null)
-    const fillRef = useRef<HTMLDivElement>(null)
     const [active, setActive] = useState(0)
 
     useEffect(() => {
         const ctx = gsap.context(() => {
-            gsap.fromTo(
-                bgRef.current,
-                { y: "-12%" },
-                {
-                    y: "12%",
-                    ease: "none",
-                    scrollTrigger: {
-                        trigger: containerRef.current,
-                        start: "top bottom",
-                        end: "bottom top",
-                        scrub: true,
-                    },
-                }
-            )
-
-            gsap.set(fillRef.current, { scaleY: 0, transformOrigin: "top" })
-
             ScrollTrigger.create({
                 trigger: scrollRef.current,
                 start: "top top",
@@ -48,28 +28,22 @@ const Timeline = () => {
                 onUpdate: (self) => {
                     const n = timelineItems.length
                     setActive(Math.min(n - 1, Math.floor(self.progress * n)))
-                    gsap.to(fillRef.current, { scaleY: self.progress, duration: 0.3, ease: "none", overwrite: true })
                 },
             })
-        }, containerRef)
+        }, scrollRef)
         return () => ctx.revert()
     }, [])
 
     return (
-        <div ref={containerRef} className="relative bg-cream">
-            <div
-                ref={bgRef}
-                className="pointer-events-none absolute -inset-y-[15%] inset-x-0"
-                style={{ backgroundImage: "url('/images/topography.svg')", backgroundSize: "cover", backgroundPosition: "center", opacity: 0.01 }}
-            />
-            <div className="pointer-events-none absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-white to-transparent" />
-
+        <div className="relative bg-background">
             <MaxWidthWrapper className="relative">
-                <h5 className="mb-3 font-brown-rosemary text-center font-semibold text-goldd">Communauté & Histoire</h5>
-                <div className="text-center text-primary">
-                    <AnimatedText as="h2" className="inline-block">D'où l'on vient,</AnimatedText>
-                    <br />
-                    <AnimatedText as="h2" className="inline-block">où l'on va.</AnimatedText>
+                <div className="pt-24 text-center">
+                    <h5 className="mb-3 font-brown-rosemary font-semibold text-goldd">Communauté & Histoire</h5>
+                    <div className="text-primary">
+                        <AnimatedText as="h2" className="inline-block">D'où l'on vient,</AnimatedText>
+                        <br />
+                        <AnimatedText as="h2" className="inline-block">où l'on va.</AnimatedText>
+                    </div>
                 </div>
 
                 <div
@@ -79,41 +53,48 @@ const Timeline = () => {
                 >
                     <div className="sticky top-0 flex h-screen items-center">
                         <div className="mx-auto grid w-full items-center gap-8 md:grid-cols-2 md:gap-16">
-                            <div className="relative order-last pl-6 md:order-first md:pl-8">
-                                <div className="absolute bottom-0 left-0 top-0 w-px bg-primary/10" />
-                                <div ref={fillRef} className="absolute bottom-0 left-0 top-0 w-[2px] -translate-x-[0.5px] bg-primary" />
+                            {/* étapes */}
+                            <div className="order-last flex flex-col gap-6 md:order-first md:gap-8">
+                                {timelineItems.map((item, i) => {
+                                    const isActive = active === i
 
-                                <div className="flex flex-col">
-                                    {timelineItems.map((item, i) => {
-                                        const isActive = active === i
+                                    return (
+                                        <div
+                                            key={item.title}
+                                            className={`transition-opacity duration-500 ${
+                                                isActive ? "opacity-100" : "opacity-25"
+                                            }`}
+                                        >
+                                            <p
+                                                className={`mb-1 font-brown-rosemary text-base transition-colors duration-500 md:text-lg ${
+                                                    isActive ? "text-goldd" : "text-primary"
+                                                }`}
+                                            >
+                                                {item.date}
+                                            </p>
 
-                                        return (
-                                            <div key={item.title} className="py-4 md:py-6">
-                                                <h4
-                                                    className={`text-xl font-semibold leading-tight text-primary transition-opacity duration-500 md:text-3xl ${
-                                                        isActive ? "opacity-100" : "opacity-30"
-                                                    }`}
-                                                >
-                                                    {item.title}
-                                                </h4>
+                                            <h4 className="text-2xl font-semibold leading-tight text-primary">
+                                                {item.title}
+                                            </h4>
 
-                                                <div
-                                                    className={`grid transition-all duration-500 ease-out ${
-                                                        isActive ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
-                                                    }`}
-                                                >
-                                                    <div className="overflow-hidden">
-                                                        <p className="pt-3 font-brown-rosemary text-lg text-goldd md:text-xl">{item.date}</p>
-                                                        <p className="max-w-md pt-2 pb-2 text-base md:text-lg">{item.description}</p>
-                                                    </div>
+                                            <div
+                                                className={`grid transition-all duration-500 ease-out ${
+                                                    isActive ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
+                                                }`}
+                                            >
+                                                <div className="overflow-hidden">
+                                                    <p className="max-w-md pt-3 text-base text-muted-foreground md:text-lg">
+                                                        {item.description}
+                                                    </p>
                                                 </div>
                                             </div>
-                                        )
-                                    })}
-                                </div>
+                                        </div>
+                                    )
+                                })}
                             </div>
 
-                            <div className="relative w-full aspect-square overflow-hidden rounded-xl">
+                            {/* image */}
+                            <div className="relative aspect-square w-full overflow-hidden rounded-xl">
                                 {timelineItems.map((item, i) => (
                                     <img
                                         key={item.title}

@@ -6,26 +6,25 @@ import { Button } from '../ui/button'
 import MaxWidthWrapper from './max-width-wrapper'
 import { cn } from '@/lib/utils'
 import { Menu, X, ChevronDown } from 'lucide-react'
-import { useRouter } from 'next/navigation'
 
-type MegaMenuKey = "articles" | "stories"
+const STRAPI_URL = process.env.NEXT_PUBLIC_STRAPI_URL ?? 'http://localhost:1337'
 
-const storiesPreview = [
-    { title: "À Ngaoundéré, une coopérative agricole change de visage", category: "Terrain", image: "/images/hero.jpg" },
-    { title: "Le parcours d'une jeune chercheuse formée par le CERADD", category: "Portrait", image: "/images/hero.jpg" },
-    { title: "Collectivités et données : une collaboration inédite", category: "Étude de cas", image: "/images/hero.jpg" },
-]
-
-const articlesPreview = [
-    { title: "Genre et sécurisation foncière dans le Noun : dynamiques d'exclusion et stratégies d'accès des femmes rurales", category: "2 étudiants, un territoire" },
-    { title: "Mutations agraires et dynamiques de genre en milieu rural", category: "Recherche appliquée" },
-    { title: "Rapport d'activité du CERADD — juin à décembre 2026", category: "Rapport semestriel" },
-]
-
-const megaMenuLabels: Record<MegaMenuKey, string> = {
-    articles: "Articles",
-    stories: "Stories",
+type Actualite = {
+    id: string
+    slug: string
+    title: string
+    date: string
+    image: string
 }
+
+// les médias Strapi sont relatifs en local, absolus avec Cloudinary ou S3
+const mediaUrl = (url?: string) => {
+    if (!url) return ""
+    return url.startsWith('http') ? url : `${STRAPI_URL}${url}`
+}
+
+const formatDate = (iso: string) =>
+    new Date(iso).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })
 
 type NavbarProps = {
     className: string
@@ -36,15 +35,15 @@ type NavbarProps = {
 
 const Navbar = ({ className, effect = false }: NavbarProps) => {
     const [scrolled, setScrolled] = useState(false)
-    const [activeMenu, setActiveMenu] = useState<MegaMenuKey | null>(null)
+    const [menuOpen, setMenuOpen] = useState(false)
     const [mobileOpen, setMobileOpen] = useState(false)
-
-    const router = useRouter()
+    // null : chargement en cours, tableau vide : rien à afficher ou erreur
+    const [actualites, setActualites] = useState<Actualite[] | null>(null)
 
     useEffect(() => {
         const handleScroll = () => {
             setScrolled(window.scrollY > 50)
-            setActiveMenu(null)
+            setMenuOpen(false)
             setMobileOpen(false)
         }
         handleScroll()
@@ -52,23 +51,53 @@ const Navbar = ({ className, effect = false }: NavbarProps) => {
         return () => window.removeEventListener('scroll', handleScroll)
     }, [])
 
-    const showWhite = !effect || scrolled || activeMenu !== null || mobileOpen
+    // les 3 dernières actualités depuis Strapi
+    useEffect(() => {
+        const controller = new AbortController()
+
+        const load = async () => {
+            try {
+                const res = await fetch(
+                    `${STRAPI_URL}/api/articles?populate[cover]=true&sort=publishedAt:desc&pagination[limit]=3`,
+                    { signal: controller.signal }
+                )
+                if (!res.ok) throw new Error(String(res.status))
+                const json = await res.json()
+                setActualites(
+                    (json.data ?? []).map((item: any) => ({
+                        id: item.documentId ?? String(item.id),
+                        slug: item.slug,
+                        title: item.title,
+                        date: formatDate(item.publishedAt),
+                        image: mediaUrl(item.cover?.url),
+                    }))
+                )
+            } catch {
+                if (!controller.signal.aborted) setActualites([])
+            }
+        }
+
+        load()
+        return () => controller.abort()
+    }, [])
+
+    const showWhite = !effect || scrolled || menuOpen || mobileOpen
 
     return (
         <nav className={cn('w-full z-100', className)}>
             <div
-                onMouseLeave={() => setActiveMenu(null)}
+                onMouseLeave={() => setMenuOpen(false)}
                 className='relative w-full'
             >
                 <div
                     className={cn(
-                        'absolute inset-0 bg-white w-full border transition-opacity duration-300 -z-10',
+                        'absolute inset-0 bg-white w-full border transition-opacity -z-10',
                         showWhite ? 'opacity-100' : 'opacity-0'
                     )}
                 />
 
                 <MaxWidthWrapper className='flex items-center justify-between md:grid md:grid-cols-3 gap-4 py-2!'>
-                    {/* liens desktop uniquement */}
+                    {/* lien desktop uniquement */}
                     <div
                         className={cn(
                             'hidden md:flex items-center gap-8 transition-colors duration-300',
@@ -77,25 +106,15 @@ const Navbar = ({ className, effect = false }: NavbarProps) => {
                     >
                         <ul className='flex items-center gap-8'>
                             <li
-                                onMouseEnter={() => setActiveMenu(null)}
-                                className='cursor-pointer hover:opacity-70 transition-opacity'
-                                onClick={()=> router.push("/articles")}
+                                onMouseEnter={() => setMenuOpen(true)}
+                                className='flex items-center gap-1 cursor-pointer hover:opacity-70 transition-opacity'
                             >
-                                Actualités
+                                <Link href="/articles">Actualités</Link>
+                                <ChevronDown
+                                    size={14}
+                                    className={cn('transition-transform duration-200', menuOpen && 'rotate-180')}
+                                />
                             </li>
-                            {(Object.keys(megaMenuLabels) as MegaMenuKey[]).map((key) => (
-                                <li
-                                    key={key}
-                                    onMouseEnter={() => setActiveMenu(key)}
-                                    className='flex items-center gap-1 cursor-pointer hover:opacity-70 transition-opacity'
-                                >
-                                    {megaMenuLabels[key]}
-                                    <ChevronDown
-                                        size={14}
-                                        className={cn('transition-transform duration-200', activeMenu === key && 'rotate-180')}
-                                    />
-                                </li>
-                            ))}
                         </ul>
                     </div>
 
@@ -125,7 +144,7 @@ const Navbar = ({ className, effect = false }: NavbarProps) => {
                                 size={"sm"}
                                 variant={showWhite ? "default" : "outline"}
                                 className={cn(
-                                    'hidden sm:inline-flex transition-colors duration-300 rounded-sm',
+                                    'hidden sm:inline-flex transition-colors duration-300',
                                     showWhite ? "bg-primary text-primary-foreground" : "bg-transparent text-cream"
                                 )}
                             >
@@ -147,54 +166,68 @@ const Navbar = ({ className, effect = false }: NavbarProps) => {
                 <div
                     className={cn(
                         'relative hidden md:grid transition-all duration-300 ease-out',
-                        activeMenu ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'
+                        menuOpen ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'
                     )}
                 >
                     <div className='overflow-hidden'>
-                        <div className={cn('border-t', showWhite ? 'border-primary/10' : 'border-cream/10')}>
+                        <div className='border-t border-primary/10'>
                             <MaxWidthWrapper className='py-6'>
-                                {activeMenu === "stories" && (
-                                    <div className='grid grid-cols-3 gap-4'>
-                                        {storiesPreview.map((story) => (
-                                            <Link
-                                                key={story.title}
-                                                href="#stories"
-                                                className='group flex items-center gap-4 rounded overflow-hidden p-2 hover:bg-accent transition-colors'
-                                            >
-                                                <div className='w-40 h-40 shrink-0 overflow-hidden rounded'>
-                                                    <img
-                                                        src={story.image}
-                                                        alt={story.title}
-                                                        className='h-full w-full object-cover group-hover:scale-105 transition-transform duration-500'
-                                                    />
+                                <div className='flex flex-col gap-6'>
+                                    {actualites === null && (
+                                        <div className='grid grid-cols-3 gap-4'>
+                                            {[0, 1, 2].map((i) => (
+                                                <div key={i} className='flex items-center gap-4 p-2'>
+                                                    <div className='size-28 shrink-0 animate-pulse rounded-lg bg-primary/10' />
+                                                    <div className='flex-1 space-y-2'>
+                                                        <div className='h-3 w-1/3 animate-pulse rounded-lg bg-primary/10' />
+                                                        <div className='h-4 w-full animate-pulse rounded-lg bg-primary/10' />
+                                                        <div className='h-4 w-2/3 animate-pulse rounded-lg bg-primary/10' />
+                                                    </div>
                                                 </div>
-                                                <div className='min-w-0'>
-                                                    <p className='text-sm text-goldd uppercase tracking-wide mb-1'>{story.category}</p>
-                                                    <p className={cn('leading-snug line-clamp-3 text-muted-foreground text-sm', showWhite ? 'text-primary' : 'text-cream')}>
-                                                        {story.title}
-                                                    </p>
-                                                </div>
-                                            </Link>
-                                        ))}
-                                    </div>
-                                )}
+                                            ))}
+                                        </div>
+                                    )}
 
-                                {activeMenu === "articles" && (
-                                    <div className='grid grid-cols-3 gap-4'>
-                                        {articlesPreview.map((article) => (
-                                            <Link
-                                                key={article.title}
-                                                href="#articles"
-                                                className='rounded p-3 hover:bg-accent transition-colors'
-                                            >
-                                                <p className='text-sm text-rust uppercase tracking-wide mb-1.5'>{article.category}</p>
-                                                <p className={cn('leading-snug line-clamp-2', showWhite ? 'text-primary' : 'text-cream')}>
-                                                    {article.title}
-                                                </p>
-                                            </Link>
-                                        ))}
-                                    </div>
-                                )}
+                                    {actualites && actualites.length > 0 && (
+                                        <div className='grid grid-cols-3 gap-4'>
+                                            {actualites.map((actu) => (
+                                                <Link
+                                                    key={actu.id}
+                                                    href={`/articles/${actu.slug}`}
+                                                    className='group flex items-center gap-4 rounded-xl overflow-hidden p-4 hover:bg-cream transition-colors'
+                                                >
+                                                    {actu.image && (
+                                                        <div className='size-28 shrink-0 overflow-hidden rounded-lg'>
+                                                            <img
+                                                                src={actu.image}
+                                                                alt={actu.title}
+                                                                className='h-full w-full object-cover'
+                                                            />
+                                                        </div>
+                                                    )}
+                                                    <div className='min-w-0'>
+                                                        <p className='text-sm text-goldd mb-1'>{actu.date}</p>
+                                                        <p className='leading-snug line-clamp-3 text-sm text-primary'>
+                                                            {actu.title}
+                                                        </p>
+                                                    </div>
+                                                </Link>
+                                            ))}
+                                        </div>
+                                    )}
+
+                                    {actualites && actualites.length === 0 && (
+                                        <p className='text-sm text-primary/60'>
+                                            Aucune actualité à afficher pour le moment.
+                                        </p>
+                                    )}
+
+                                    <Link href="/articles" className='w-fit'>
+                                        <Button size={"sm"} variant={"default"} className='bg-primary text-primary-foreground'>
+                                            Voir plus
+                                        </Button>
+                                    </Link>
+                                </div>
                             </MaxWidthWrapper>
                         </div>
                     </div>
@@ -208,11 +241,9 @@ const Navbar = ({ className, effect = false }: NavbarProps) => {
                     )}
                 >
                     <div className='overflow-hidden'>
-                        <div className={cn('border-t', showWhite ? 'border-primary/10 text-primary' : 'border-cream/10 text-cream')}>
+                        <div className='border-t border-primary/10 text-primary'>
                             <MaxWidthWrapper className='py-6 flex flex-col gap-6'>
-                                <Link href="#communaute" className='font-medium'>Communauté</Link>
-                                <Link href="#stories" className='font-medium'>Stories</Link>
-                                <Link href="#articles" className='font-medium'>Articles</Link>
+                                <Link href="/articles" className='font-medium'>Actualités</Link>
                                 <a href="/volontaire">
                                     <Button size={"sm"} variant={"default"} className='bg-primary text-primary-foreground w-full'>
                                         Devenir volontaire
