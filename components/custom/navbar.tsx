@@ -6,6 +6,8 @@ import { Button } from '../ui/button'
 import MaxWidthWrapper from './max-width-wrapper'
 import { cn } from '@/lib/utils'
 import { Menu, X, ChevronDown } from 'lucide-react'
+import LanguageSwitcher from './Language-swither'
+import { useTranslations } from 'next-intl'
 
 const STRAPI_URL = process.env.NEXT_PUBLIC_STRAPI_URL ?? 'http://localhost:1337'
 
@@ -34,6 +36,7 @@ type NavbarProps = {
 }
 
 const Navbar = ({ className, effect = false }: NavbarProps) => {
+    const t = useTranslations('Navbar')
     const [scrolled, setScrolled] = useState(false)
     const [menuOpen, setMenuOpen] = useState(false)
     const [mobileOpen, setMobileOpen] = useState(false)
@@ -109,7 +112,7 @@ const Navbar = ({ className, effect = false }: NavbarProps) => {
                                 onMouseEnter={() => setMenuOpen(true)}
                                 className='flex items-center gap-1 cursor-pointer hover:opacity-70 transition-opacity'
                             >
-                                <Link href="/articles">Actualités</Link>
+                                <Link href="/articles">{t('news')}</Link>
                                 <ChevronDown
                                     size={14}
                                     className={cn('transition-transform duration-200', menuOpen && 'rotate-180')}
@@ -137,8 +140,12 @@ const Navbar = ({ className, effect = false }: NavbarProps) => {
                         </div>
                     </a>
 
-                    {/* bouton desktop + hamburger mobile */}
+                    {/* langue + bouton desktop + hamburger mobile */}
                     <div className='flex items-center gap-4 md:justify-end'>
+                        <LanguageSwitcher
+                            className={cn('transition-colors duration-300', showWhite ? 'text-primary' : 'text-cream')}
+                        />
+
                         <a href="/volontaire">
                             <Button
                                 size={"sm"}
@@ -148,14 +155,14 @@ const Navbar = ({ className, effect = false }: NavbarProps) => {
                                     showWhite ? "bg-primary text-primary-foreground" : "bg-transparent text-cream"
                                 )}
                             >
-                                Devenir volontaire
+                                {t('becomeVolunteer')}
                             </Button>
                         </a>
 
                         <button
                             onClick={() => setMobileOpen((v) => !v)}
                             className={cn('md:hidden transition-colors duration-300', showWhite ? 'text-primary' : 'text-cream')}
-                            aria-label='Menu'
+                            aria-label={t('menuAria')}
                         >
                             {mobileOpen ? <X size={22} /> : <Menu size={22} />}
                         </button>
@@ -218,13 +225,13 @@ const Navbar = ({ className, effect = false }: NavbarProps) => {
 
                                     {actualites && actualites.length === 0 && (
                                         <p className='text-sm text-primary/60'>
-                                            Aucune actualité à afficher pour le moment.
+                                            {t('noNews')}
                                         </p>
                                     )}
 
                                     <Link href="/articles" className='w-fit'>
                                         <Button size={"sm"} variant={"default"} className='bg-primary text-primary-foreground'>
-                                            Voir plus
+                                            {t('viewMore')}
                                         </Button>
                                     </Link>
                                 </div>
@@ -243,10 +250,10 @@ const Navbar = ({ className, effect = false }: NavbarProps) => {
                     <div className='overflow-hidden'>
                         <div className='border-t border-primary/10 text-primary'>
                             <MaxWidthWrapper className='py-6 flex flex-col gap-6'>
-                                <Link href="/articles" className='font-medium'>Actualités</Link>
+                                <Link href="/articles" className='font-medium'>{t('news')}</Link>
                                 <a href="/volontaire">
                                     <Button size={"sm"} variant={"default"} className='bg-primary text-primary-foreground w-full'>
-                                        Devenir volontaire
+                                        {t('becomeVolunteer')}
                                     </Button>
                                 </a>
                             </MaxWidthWrapper>

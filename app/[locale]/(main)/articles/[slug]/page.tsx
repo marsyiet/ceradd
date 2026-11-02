@@ -3,8 +3,8 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { ArrowLeft, ArrowUpRight } from 'lucide-react'
 import { getArticleBySlug, getArticles } from '@/lib/strapi'
+import { getTranslations } from 'next-intl/server' // <-- Import serveur
 
-// masque court : le flou ne couvre que le bas de l'image
 const heroMask = 'linear-gradient(to top, black 30%, transparent 100%)'
 const cardMask = 'linear-gradient(to top, black 40%, transparent 100%)'
 
@@ -18,19 +18,18 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     }
 }
 
-const page = async ({ params }: { params: Promise<{ slug: string }> }) => {
+const ArticleDetailPage = async ({ params }: { params: Promise<{ slug: string }> }) => {
     const { slug } = await params
+    const t = await getTranslations('ArticleDetail') // <-- Attente des traductions serveur
 
     const [current, all] = await Promise.all([getArticleBySlug(slug), getArticles()])
 
     if (!current) notFound()
 
-    // les 3 plus récents, sans l'article courant
     const recent = all.filter((article) => article.slug !== current.slug).slice(0, 3)
 
     return (
         <div className="bg-white">
-            {/* hero : l'image reste nette, seul le bas est traité pour lire le titre */}
             <div className="relative flex min-h-[30rem] items-end overflow-hidden md:min-h-[32rem]">
                 <img
                     src={current.image || '/images/hero1.jpg'}
@@ -38,10 +37,8 @@ const page = async ({ params }: { params: Promise<{ slug: string }> }) => {
                     className="absolute inset-0 h-full w-full object-cover object-center"
                 />
 
-                {/* léger voile en haut, uniquement pour la navbar */}
                 <div className="pointer-events-none absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-black/35 to-transparent" />
 
-                {/* flou léger, limité au bas de l'image */}
                 <div
                     className="pointer-events-none absolute inset-x-0 bottom-0 h-2/5 backdrop-blur-md"
                     style={{ maskImage: heroMask, WebkitMaskImage: heroMask }}
@@ -56,7 +53,6 @@ const page = async ({ params }: { params: Promise<{ slug: string }> }) => {
                 </MaxWidthWrapper>
             </div>
 
-            {/* contenu */}
             <div className="pb-24 pt-10 md:pt-12">
                 <MaxWidthWrapper className="px-6">
                     <Link
@@ -64,7 +60,7 @@ const page = async ({ params }: { params: Promise<{ slug: string }> }) => {
                         className="inline-flex items-center gap-2 text-primary transition-colors hover:text-goldd"
                     >
                         <ArrowLeft size={18} />
-                        Toutes les actualités
+                        {t('backToArticles')}
                     </Link>
 
                     <div className="mt-10 grid gap-14 lg:grid-cols-[1fr_22rem] lg:gap-20">
@@ -77,7 +73,7 @@ const page = async ({ params }: { params: Promise<{ slug: string }> }) => {
                         {recent.length > 0 && (
                             <aside className="lg:sticky lg:top-28 lg:self-start">
                                 <h2 className="mb-6 font-brown-rosemary text-lg font-semibold text-goldd">
-                                    Les plus récents
+                                    {t('recentTitle')}
                                 </h2>
 
                                 <div className="flex flex-col gap-5">
@@ -95,14 +91,12 @@ const page = async ({ params }: { params: Promise<{ slug: string }> }) => {
                                                 />
                                             )}
 
-                                            {/* flou progressif en bas */}
                                             <div
                                                 className="pointer-events-none absolute inset-x-0 bottom-0 h-3/5 backdrop-blur-lg"
                                                 style={{ maskImage: cardMask, WebkitMaskImage: cardMask }}
                                             />
                                             <div className="pointer-events-none absolute inset-x-0 bottom-0 h-3/5 bg-gradient-to-t from-black/80 via-black/40 to-transparent" />
 
-                                            {/* date, titre, flèche dans un cercle */}
                                             <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 p-5">
                                                 <div className="min-w-0">
                                                     <p className="mb-1.5 font-brown-rosemary text-sm text-white">
@@ -129,4 +123,4 @@ const page = async ({ params }: { params: Promise<{ slug: string }> }) => {
     )
 }
 
-export default page
+export default ArticleDetailPage

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Allura, Bricolage_Grotesque, Instrument_Serif } from "next/font/google";
 import "../globals.css";
 import { routing } from "@/i18n/routing";
-import { hasLocale } from "next-intl";
+import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { notFound } from "next/navigation";
 
 type Props = {
@@ -39,7 +39,11 @@ export default async function RootLayout({ children, params }: Props) {
       lang={locale}
       className={`${bricolage.variable} ${fraunces.variable} font-sans h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col">
+        <NextIntlClientProvider>
+          {children}
+        </NextIntlClientProvider>
+      </body>
     </html>
   );
 }

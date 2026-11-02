@@ -1,5 +1,110 @@
 {
-  "HomePage": {
-    "title": "Hello world!"
+  "Navbar": {
+    "news": "Actualités",
+    "becomeVolunteer": "Devenir volontaire",
+    "noNews": "Aucune actualité à afficher pour le moment.",
+    "viewMore": "Voir plus",
+    "menuAria": "Menu"
+  },
+  "Hero": {
+    "title": "Recherche appliquée et action sociale, partout dans le monde",
+    "discoverProjects": "Découvrir nos projets",
+    "readArticles": "Lire nos articles",
+    "badgeText": "ACTING FIRST • ACTING FIRST • "
+  },
+  "About": {
+    "tag": "A propos de nous",
+    "introText": "Le CERADD accompagne les communautés, les collectivités territoriales et les jeunes chercheurs à travers des projets concrets: de la recherche de terrain à la publication, de la formation au financement d'idées.",
+    "volunteers": "Volontaires engagés",
+    "programs": "Programmes actifs",
+    "trainings": "Formations par an"
+  },
+  "Mission": {
+    "title": "Nos missions",
+    "description": "Le CERADD promeut la recherche appliquée et l'action sociale au service de la transformation durable des territoires et des communautés, dans le monde.",
+    "cardText": "Une association se juge à ses résultats concrets : un article publié, un rapport rédigé, un projet financé, une commune mieux outillée.",
+    "badgeText": "ACTING FIRST • ACTING FIRST • ",
+    "stats": {
+      "municipalities": "Communes accompagnées",
+      "publications": "Publications scientifiques",
+      "flagshipProjects": "Projets phares"
+    }
+  },
+  "Timeline": {
+    "tag": "Communauté & Histoire",
+    "titleLine1": "D'où l'on vient,",
+    "titleLine2": "où l'on va.",
+    "items": {
+      "creation": {
+        "date": "Juin 2024",
+        "title": "Création du CERADD",
+        "description": "Une poignée de chercheurs et d'acteurs sociaux décide de structurer son engagement autour de la recherche appliquée."
+      },
+      "legal": {
+        "date": "Février 2025",
+        "title": "Reconnaissance légale",
+        "description": "L'association est officiellement reconnue conformément à la loi camerounaise sur la liberté d'association."
+      },
+      "plan": {
+        "date": "2026",
+        "title": "Lancement du Plan d'Action",
+        "description": "Six formations, six activités de vie associative et quatre projets phares voient le jour sur l'année."
+      },
+      "community": {
+        "date": "Aujourd'hui",
+        "title": "Une communauté qui grandit",
+        "description": "Volontaires, étudiants, consultants académiques et acteurs de la société civile rejoignent le mouvement, où qu'ils soient dans le monde."
+      }
+    }
+  },
+  "Team": {
+    "tag": "L'équipe",
+    "titleLine1": "Les personnes derrière",
+    "titleLine2": "le CERADD",
+    "prevAria": "Membre précédent",
+    "nextAria": "Membre suivant"
+  },
+  "CtaVolunteer": {
+    "tag": "Rejoignez-nous",
+    "title": "Un projet nommé vous attend",
+    "description": "Chaque volontaire contribue à un résultat précis, pas à un simple cours.",
+    "button": "Devenir volontaire"
+  },
+  "Footer": {
+    "description": "Centre d'Etude et de Recherche en Action Sociale et Développement Durable.",
+    "navigation": "Navigation",
+    "contact": "Contact",
+    "followUs": "Suivez-nous",
+    "rights": "Tous droits réservés.",
+    "legal": "Mentions légales",
+    "privacy": "Confidentialité",
+    "links": {
+      "news": "Actualités",
+      "team": "L'équipe",
+      "volunteer": "Devenir volontaire"
+    }
+  },
+  "TeamCard": {
+    "readMore": "Lire plus"
+  },
+  "TeamMemberPage": {
+    "backToTeam": "Retour à l'équipe"
+  },
+  "ApplyForm": {
+    "tag": "Rejoignez-nous",
+    "title": "Devenir volontaire",
+    "namePlaceholder": "Nom",
+    "firstNamePlaceholder": "Prénom",
+    "emailPlaceholder": "Adresse email",
+    "uploadButton": "Importer mon CV",
+    "submitButton": "Postuler"
+  },
+  "ArticlesList": {
+    "title": "Actualités",
+    "noArticles": "Aucune actualité pour le moment."
+  },
+  "ArticleDetail": {
+    "backToArticles": "Toutes les actualités",
+    "recentTitle": "Les plus récents"
   }
 }

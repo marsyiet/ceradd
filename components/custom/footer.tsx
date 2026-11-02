@@ -3,34 +3,36 @@ import Link from "next/link"
 import { FaInstagram, FaLinkedinIn, FaFacebookF } from "react-icons/fa"
 import { ArrowUpRight, Mail, Phone } from "lucide-react"
 import MaxWidthWrapper from "./max-width-wrapper"
+import { useTranslations } from "next-intl"
 
 const GREEN = "#323d25"
 
-const navLinks = [
-    { label: "Actualités", href: "/articles" },
-    { label: "L'équipe", href: "/#equipe" },
-    { label: "Devenir volontaire", href: "/volontaire" },
-]
-
-const socialLinks = [
-    { label: "Instagram", href: "https://www.instagram.com/CERADD/", icon: FaInstagram },
-    { label: "LinkedIn", href: "https://www.linkedin.com/company/ceradd/", icon: FaLinkedinIn },
-    { label: "Facebook", href: "https://www.facebook.com/CERADD/", icon: FaFacebookF },
-]
-
-const contactLinks = [
-    { label: "contact@ceradd.org", href: "mailto:contact@ceradd.org", icon: Mail },
-    { label: "+237 6 96 38 64 08", href: "tel:+237696386408", icon: Phone },
-    { label: "+237 695 26 90 76", href: "tel:+237695269076", icon: Phone },
-]
-
 const Footer = () => {
+    const t = useTranslations('Footer')
+
+    const navLinks = [
+        { label: t('links.news'), href: "/articles" },
+        { label: t('links.team'), href: "/#equipe" },
+        { label: t('links.volunteer'), href: "/volontaire" },
+    ]
+
+    const socialLinks = [
+        { label: "Instagram", href: "https://www.instagram.com/CERADD/", icon: FaInstagram },
+        { label: "LinkedIn", href: "https://www.linkedin.com/company/ceradd/", icon: FaLinkedinIn },
+        { label: "Facebook", href: "https://www.facebook.com/CERADD/", icon: FaFacebookF },
+    ]
+
+    const contactLinks = [
+        { label: "contact@ceradd.org", href: "mailto:contact@ceradd.org", icon: Mail },
+        { label: "+237 6 96 38 64 08", href: "tel:+237696386408", icon: Phone },
+        { label: "+237 695 26 90 76", href: "tel:+237695269076", icon: Phone },
+    ]
+
     return (
         <footer className="bg-white">
             <div
                 className="relative mx-auto w-full max-w-[96rem] overflow-hidden bg-cream "
             >
-                {/* fond : halo doré et arbre en filigrane adaptés au ton crème */}
                 <div
                     aria-hidden
                     className="pointer-events-none absolute inset-0"
@@ -59,7 +61,7 @@ const Footer = () => {
                                 <span className="text-2xl font-bold" style={{ color: GREEN }}>CERADD</span>
                             </Link>
                             <p className="mt-5 max-w-md text-lg leading-relaxed text-[#323d25]/80">
-                                Centre d'Etude et de Recherche en Action Sociale et Développement Durable.
+                                {t('description')}
                             </p>
                         </div>
                     </div>
@@ -67,7 +69,7 @@ const Footer = () => {
                     {/* milieu : navigation, contact, réseaux */}
                     <div className="grid grid-cols-1 gap-10 pb-14 sm:grid-cols-3">
                         <div>
-                            <p className="mb-5 font-brown-rosemary font-semibold text-goldd">Navigation</p>
+                            <p className="mb-5 font-brown-rosemary font-semibold text-goldd">{t('navigation')}</p>
                             <ul className="flex flex-col gap-3">
                                 {navLinks.map((link) => (
                                     <li key={link.label}>
@@ -84,7 +86,7 @@ const Footer = () => {
                         </div>
 
                         <div>
-                            <p className="mb-5 font-brown-rosemary font-semibold text-goldd">Contact</p>
+                            <p className="mb-5 font-brown-rosemary font-semibold text-goldd">{t('contact')}</p>
                             <div className="flex flex-col gap-3">
                                 {contactLinks.map(({ label, href, icon: Icon }) => (
                                     <Link
@@ -100,7 +102,7 @@ const Footer = () => {
                         </div>
 
                         <div>
-                            <p className="mb-5 font-brown-rosemary font-semibold text-goldd">Suivez-nous</p>
+                            <p className="mb-5 font-brown-rosemary font-semibold text-goldd">{t('followUs')}</p>
                             <div className="flex gap-4">
                                 {socialLinks.map((social) => {
                                     const Icon = social.icon
@@ -122,14 +124,14 @@ const Footer = () => {
 
                     {/* bas */}
                     <div className="flex flex-col gap-4 border-t border-[#323d25]/10 py-6 text-sm text-[#323d25]/70 md:flex-row md:items-center md:justify-between">
-                        <p>© {new Date().getFullYear()} CERADD. Tous droits réservés.</p>
+                        <p>© {new Date().getFullYear()} CERADD. {t('rights')}</p>
 
                         <div className="flex gap-6">
                             <Link href="#" className="transition-colors hover:text-[#323d25]">
-                                Mentions légales
+                                {t('legal')}
                             </Link>
                             <Link href="#" className="transition-colors hover:text-[#323d25]">
-                                Confidentialité
+                                {t('privacy')}
                             </Link>
                         </div>
                     </div>

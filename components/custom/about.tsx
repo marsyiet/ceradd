@@ -1,13 +1,17 @@
+"use client"
+
 import React from 'react'
 import { Users, Layers, GraduationCap } from 'lucide-react'
 import MaxWidthWrapper from './max-width-wrapper'
 import Counter from './counter'
-import AnimatedText from './animated-text'
+import { useTranslations } from 'next-intl'
 
 const smallNumber = "text-5xl md:text-6xl font-medium leading-none text-neutral-700"
 const bigNumber = "text-8xl md:text-9xl font-bold leading-none text-cream"
 
 const About = () => {
+    const t = useTranslations('About')
+
     return (
         <div className="relative bg-muted overflow-hidden">
 
@@ -15,13 +19,12 @@ const About = () => {
                 {/* intro */}
                 <div className="flex flex-col gap-6">
                     <span className="inline-flex w-fit items-center gap-2.5">
-                        <span className="size-2 shrink-0 animate-pulse rounded-full bg-primary" />
                         <h5 className="mb-0 font-brown-rosemary font-semibold leading-none text-goldd">
-                            A propos de nous
+                            {t('tag')}
                         </h5>
                     </span>
                     <h3 className="max-w-xl text-xl font-normal leading-relaxed text-neutral-700">
-                        Le CERADD accompagne les communautés, les collectivités territoriales et les jeunes chercheurs à travers des projets concrets: de la recherche de terrain à la publication, de la formation au financement d'idées.
+                        {t('introText')}
                     </h3>
                 </div>
 
@@ -42,7 +45,7 @@ const About = () => {
                                 <div className="flex items-baseline">
                                     <Counter to={5} suffix="+" className={bigNumber} />
                                 </div>
-                                <p className="mt-3 text-lg text-cream/90">Volontaires engagés</p>
+                                <p className="mt-3 text-lg text-cream/90">{t('volunteers')}</p>
                             </div>
                         </div>
                     </div>
@@ -57,7 +60,7 @@ const About = () => {
                                 <span className={smallNumber}>0</span>
                                 <Counter to={4} className={smallNumber} />
                             </div>
-                            <p className="mt-2 text-base text-neutral-600">Programmes actifs</p>
+                            <p className="mt-2 text-base text-neutral-600">{t('programs')}</p>
                         </div>
                     </div>
 
@@ -70,7 +73,7 @@ const About = () => {
                                 <span className={smallNumber}>0</span>
                                 <Counter to={6} className={smallNumber} />
                             </div>
-                            <p className="mt-2 text-base text-neutral-600">Formations par an</p>
+                            <p className="mt-2 text-base text-neutral-600">{t('trainings')}</p>
                         </div>
                     </div>
                 </div>

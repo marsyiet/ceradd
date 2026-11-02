@@ -6,7 +6,8 @@ import { ChevronLeft, ChevronRight } from 'lucide-react'
 import MaxWidthWrapper from './max-width-wrapper'
 import TeamCard from './team-card'
 import AnimatedText from './animated-text'
-import { team } from '@/data/team'
+import { getTeam } from '@/data/team'
+import { useLocale, useTranslations } from 'next-intl'
 
 const GAP = 24 // gap-6
 
@@ -24,6 +25,10 @@ const cardVariants = {
 }
 
 const Team = () => {
+    const t = useTranslations('Team')
+    const locale = useLocale()
+    const teamMembers = getTeam(locale)
+
     const trackRef = useRef<HTMLDivElement>(null)
     const [canPrev, setCanPrev] = useState(false)
     const [canNext, setCanNext] = useState(true)
@@ -54,11 +59,12 @@ const Team = () => {
     return (
         <div id='equipe' className='bg-linear-to-b from-muted'>
             <MaxWidthWrapper>
-                <div className='text-center'>
-                    <h5 className='mb-3 text-goldd font-brown-rosemary font-semibold'>L'équipe</h5>
-                    <AnimatedText as="h2" className='text-neutral-700 max-w-sm font-semibold mx-auto'>
-                        Les personnes derrière le CERADD
-                    </AnimatedText>
+                <div className=''>
+                    <h5 className='mb-3 text-goldd font-brown-rosemary font-semibold'>{t('tag')}</h5>
+                    <div className="flex flex-col items-start justify-center font-semibold text-neutral-700">
+                        <AnimatedText as="h2" className="inline-block">{t('titleLine1')}</AnimatedText>
+                        <AnimatedText as="h2" className="inline-block font-bold text-goldd">{t('titleLine2')}</AnimatedText>
+                    </div>
                 </div>
             </MaxWidthWrapper>
 
@@ -72,7 +78,7 @@ const Team = () => {
                     viewport={{ once: true, amount: 0.2 }}
                     className='flex snap-x snap-mandatory gap-6 overflow-x-auto scroll-smooth pb-4 scroll-pl-[max(1rem,calc((100vw-80rem)/2+1rem))] pl-[max(1rem,calc((100vw-80rem)/2+1rem))] pr-6 md:scroll-pl-[max(2rem,calc((100vw-80rem)/2+2rem))] md:pl-[max(2rem,calc((100vw-80rem)/2+2rem))] lg:scroll-pl-[max(4rem,calc((100vw-80rem)/2+4rem))] lg:pl-[max(4rem,calc((100vw-80rem)/2+4rem))] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden'
                 >
-                    {team.map((member, i) => (
+                    {teamMembers.map((member, i) => (
                         <motion.div
                             key={member.slug}
                             custom={i}
@@ -96,7 +102,7 @@ const Team = () => {
                     type='button'
                     onClick={() => scrollByCard(-1)}
                     disabled={!canPrev}
-                    aria-label='Membre précédent'
+                    aria-label={t('prevAria')}
                     className={buttonClass}
                 >
                     <ChevronLeft className='size-7' />
@@ -105,7 +111,7 @@ const Team = () => {
                     type='button'
                     onClick={() => scrollByCard(1)}
                     disabled={!canNext}
-                    aria-label='Membre suivant'
+                    aria-label={t('nextAria')}
                     className={buttonClass}
                 >
                     <ChevronRight className='size-7' />

@@ -7,6 +7,7 @@ import { ArrowUpRight, Target } from "lucide-react"
 import MaxWidthWrapper from "./max-width-wrapper"
 import AnimatedText from "./animated-text"
 import Counter from "./counter"
+import { useTranslations } from "next-intl"
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -14,24 +15,24 @@ const useIsoLayoutEffect = typeof window !== "undefined" ? useLayoutEffect : use
 
 const GREEN = "#323d25"
 
-const stats = [
-    { to: 1, label: "Communes accompagnées" },
-    { to: 0, label: "Publications scientifiques" },
-    { to: 4, label: "Projets phares" },
-]
-
 // rayon du cercle de texte et circonférence correspondante
 const RADIUS = 30
 const CIRCUMFERENCE = 2 * Math.PI * RADIUS
 
-// deux répétitions, avec une espace insécable finale pour un raccord régulier
-const BADGE_TEXT = "ACTING FIRST • ACTING FIRST •\u00A0"
-
 const numberClass = "text-5xl font-medium leading-none text-neutral-700 sm:text-7xl"
 
 const Mission = () => {
+    const t= useTranslations('Mission')
     const rootRef = useRef<HTMLDivElement>(null)
     const [ready, setReady] = useState(false)
+
+    const stats = [
+        { to: 1, label: t('stats.municipalities') },
+        { to: 0, label: t('stats.publications') },
+        { to: 4, label: t('stats.flagshipProjects') },
+    ]
+
+    const BADGE_TEXT = t('badgeText')
 
     useIsoLayoutEffect(() => {
         const ctx = gsap.context(() => {
@@ -121,11 +122,11 @@ const Mission = () => {
                         {/* texte */}
                         <div>
                             <AnimatedText as="h2" className="mb-8 max-w-md text-cream">
-                                Nos missions
+                                {t('title')}
                             </AnimatedText>
 
                             <p className="m-text max-w-lg text-xl leading-relaxed text-cream/80">
-                                Le CERADD promeut la recherche appliquée et l'action sociale au service de la transformation durable des territoires et des communautés, dans le monde.
+                                {t('description')}
                             </p>
                         </div>
 
@@ -143,7 +144,7 @@ const Mission = () => {
                                         <Target className="size-6" />
                                     </div>
                                     <p className="text-lg leading-relaxed text-neutral-800">
-                                        Une association se juge à ses résultats concrets : un article publié, un rapport rédigé, un projet financé, une commune mieux outillée.
+                                        {t('cardText')}
                                     </p>
                                 </div>
                             </div>

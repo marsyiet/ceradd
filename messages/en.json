@@ -1,5 +1,110 @@
 {
-  "HomePage": {
-    "title": "Hello world!"
+  "Navbar": {
+    "news": "News",
+    "becomeVolunteer": "Become a volunteer",
+    "noNews": "No news to display at the moment.",
+    "viewMore": "View more",
+    "menuAria": "Menu"
+  },
+  "Hero": {
+    "title": "Applied research and social action, everywhere in the world",
+    "discoverProjects": "Discover our projects",
+    "readArticles": "Read our articles",
+    "badgeText": "ACTING FIRST • ACTING FIRST • "
+  },
+  "About": {
+    "tag": "About us",
+    "introText": "CERADD supports communities, local authorities, and young researchers through concrete projects: from fieldwork to publication, from training to funding ideas.",
+    "volunteers": "Engaged volunteers",
+    "programs": "Active programs",
+    "trainings": "Trainings per year"
+  },
+  "Mission": {
+    "title": "Our missions",
+    "description": "CERADD promotes applied research and social action for the sustainable transformation of territories and communities worldwide.",
+    "cardText": "An association is judged by its concrete results: a published article, a drafted report, a funded project, a better-equipped municipality.",
+    "badgeText": "ACTING FIRST • ACTING FIRST • ",
+    "stats": {
+      "municipalities": "Supported municipalities",
+      "publications": "Scientific publications",
+      "flagshipProjects": "Flagship projects"
+    }
+  },
+  "Timeline": {
+    "tag": "Community & History",
+    "titleLine1": "Where we come from,",
+    "titleLine2": "where we are going.",
+    "items": {
+      "creation": {
+        "date": "June 2024",
+        "title": "Creation of CERADD",
+        "description": "A handful of researchers and social actors decide to structure their commitment around applied research."
+      },
+      "legal": {
+        "date": "February 2025",
+        "title": "Legal Recognition",
+        "description": "The association is officially recognized in accordance with Cameroonian law on freedom of association."
+      },
+      "plan": {
+        "date": "2026",
+        "title": "Launch of the Action Plan",
+        "description": "Six training sessions, six community life activities, and four flagship projects are launched over the year."
+      },
+      "community": {
+        "date": "Today",
+        "title": "A growing community",
+        "description": "Volunteers, students, academic consultants, and civil society actors join the movement, wherever they are in the world."
+      }
+    }
+  },
+  "Team": {
+    "tag": "The Team",
+    "titleLine1": "The people behind",
+    "titleLine2": "CERADD",
+    "prevAria": "Previous member",
+    "nextAria": "Next member"
+  },
+  "CtaVolunteer": {
+    "tag": "Join Us",
+    "title": "A specific project awaits you",
+    "description": "Every volunteer contributes to a precise result, not just a simple class.",
+    "button": "Become a volunteer"
+  },
+  "Footer": {
+    "description": "Center for Study and Research in Social Action and Sustainable Development.",
+    "navigation": "Navigation",
+    "contact": "Contact",
+    "followUs": "Follow Us",
+    "rights": "All rights reserved.",
+    "legal": "Legal Notice",
+    "privacy": "Privacy Policy",
+    "links": {
+      "news": "News",
+      "team": "The Team",
+      "volunteer": "Become a volunteer"
+    }
+  },
+  "TeamCard": {
+    "readMore": "Learn more"
+  },
+  "TeamMemberPage": {
+    "backToTeam": "Back to the team"
+  },
+  "ApplyForm": {
+    "tag": "Join Us",
+    "title": "Become a volunteer",
+    "namePlaceholder": "Last name",
+    "firstNamePlaceholder": "First name",
+    "emailPlaceholder": "Email address",
+    "uploadButton": "Upload my CV",
+    "submitButton": "Apply"
+  },
+  "ArticlesList": {
+    "title": "News",
+    "noArticles": "No news at the moment."
+  },
+  "ArticleDetail": {
+    "backToArticles": "All news",
+    "recentTitle": "Most recent"
   }
 }

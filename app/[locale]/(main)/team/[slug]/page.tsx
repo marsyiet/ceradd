@@ -4,6 +4,7 @@ import { notFound } from "next/navigation"
 import { ArrowLeft } from "lucide-react"
 import { team, getMemberBySlug } from "@/data/team"
 import MaxWidthWrapper from "@/components/custom/max-width-wrapper"
+import { getTranslations } from "next-intl/server" // <-- Import serveur
 
 export function generateStaticParams() {
     return team.map((member) => ({ slug: member.slug }))
@@ -12,10 +13,10 @@ export function generateStaticParams() {
 export async function generateMetadata({
     params,
 }: {
-    params: Promise<{ slug: string }>
+    params: Promise<{ slug: string; locale: string }>
 }) {
-    const { slug } = await params
-    const member = getMemberBySlug(slug)
+    const { slug, locale } = await params
+    const member = getMemberBySlug(slug, locale)
     if (!member) return {}
     return {
         title: `${member.name} | CERADD`,
@@ -26,10 +27,11 @@ export async function generateMetadata({
 export default async function TeamMemberPage({
     params,
 }: {
-    params: Promise<{ slug: string }>
+    params: Promise<{ slug: string; locale: string }>
 }) {
-    const { slug } = await params
-    const member = getMemberBySlug(slug)
+    const { slug, locale } = await params
+    const member = getMemberBySlug(slug, locale)
+    const t = await getTranslations('TeamMemberPage') // <-- Attente des traductions serveur
 
     if (!member) notFound()
 
@@ -40,11 +42,11 @@ export default async function TeamMemberPage({
             <MaxWidthWrapper>
                 <div className="pt-16 ">
                     <Link
-                        href="/#equipe"
-                        className="mb-12 inline-flex items-center gap-2 text-sm text-primary transition-colors hover:text-goldd"
+                        href={`/${locale}#equipe`}
+                        className="mb-12 inline-flex items-center gap-2 text-lg text-primary transition-colors hover:text-goldd"
                     >
                         <ArrowLeft size={16} />
-                        Retour à l'équipe
+                        {t('backToTeam')}
                     </Link>
 
                     <div className="grid grid-cols-1 gap-12 md:grid-cols-[0.8fr_1.2fr] md:gap-16">
@@ -60,13 +62,13 @@ export default async function TeamMemberPage({
 
                         <div className="flex flex-col gap-8">
                             <div className="flex flex-col gap-3">
-                                <p className="font-brown-rosemary font-semibold uppercase tracking-widest text-goldd">
+                                <h5 className="font-brown-rosemary font-semibold uppercase text-goldd">
                                     {member.role}
-                                </p>
+                                </h5>
                                 <h1 className="text-primary">{member.name}</h1>
                             </div>
 
-                            <div className="flex flex-col gap-5 leading-relaxed text-primary/80">
+                            <div className="flex flex-col gap-5 leading-relaxed text-justify text-primary/80">
                                 {paragraphs.map((paragraph, i) => (
                                     <p key={i} className="text-lg">{paragraph}</p>
                                 ))}

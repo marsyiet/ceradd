@@ -1,4 +1,3 @@
-
 "use client"
 
 import React, { useRef } from 'react'
@@ -7,8 +6,10 @@ import MaxWidthWrapper from './max-width-wrapper'
 import { Button } from '../ui/button'
 import AnimatedText from './animated-text'
 import { ArrowUpRight } from 'lucide-react'
+import { useTranslations } from 'next-intl'
 
 const Hero = () => {
+    const t = useTranslations('Hero')
     const containerRef = useRef<HTMLDivElement>(null)
 
     const GREEN = "#00000000"
@@ -26,7 +27,7 @@ const Hero = () => {
 
     const RADIUS = 30
     const CIRCUMFERENCE = 5 * Math.PI * RADIUS
-    const BADGE_TEXT = "ACTING FIRST • ACTING FIRST •\u00A0"
+    const BADGE_TEXT = t('badgeText')
 
     return (
         <div ref={containerRef} className='relative h-dvh w-full overflow-hidden'>
@@ -50,19 +51,19 @@ const Hero = () => {
                     className='relative flex flex-col gap-8 justify-center h-dvh'
                 >
                     <AnimatedText as="h1" trigger="load" className='max-w-4xl text-cream'>
-                        Recherche appliquée et action sociale, partout dans le monde
+                        {t('title')}
                     </AnimatedText>
 
                     <div className='flex flex-col md:flex-row items-start gap-4'>
                         <a href="#">
                             <Button className={"w-full md:w-fit"}>
-                                Découvrir nos projets
+                                {t('discoverProjects')}
                             </Button>
                         </a>
 
                         <a href="#">
                             <Button variant="outline" className={"w-full md:w-fit bg-transparent text-white"}>
-                                Lire nos articles
+                                {t('readArticles')}
                             </Button>
                         </a>
 

@@ -1,72 +1,38 @@
 "use client"
 
 import { useEffect, useRef, useState } from "react"
-import { ScrollTrigger } from "gsap/ScrollTrigger"
 import gsap from "gsap"
-import { ArrowUpRight, Rocket, Scale, Sprout, Users } from "lucide-react"
+import { Rocket, Scale, Sprout, Users } from "lucide-react"
 import MaxWidthWrapper from "./max-width-wrapper"
 import AnimatedText from "./animated-text"
+import { useTranslations } from "next-intl"
 
-gsap.registerPlugin(ScrollTrigger)
-
-const timelineItems = [
-    { icon: Sprout, date: "Juin 2024", title: "Création du CERADD", description: "Une poignée de chercheurs et d'acteurs sociaux décide de structurer son engagement autour de la recherche appliquée.", image: "/logos/ceradd.jpg" },
-    { icon: Scale, date: "Février 2025", title: "Reconnaissance légale", description: "L'association est officiellement reconnue conformément à la loi camerounaise sur la liberté d'association.", image: "/images/droit.jpg" },
-    { icon: Rocket, date: "2026", title: "Lancement du Plan d'Action", description: "Six formations, six activités de vie associative et quatre projets phares voient le jour sur l'année.", image: "/images/plan-action.jpg" },
-    { icon: Users, date: "Aujourd'hui", title: "Une communauté qui grandit", description: "Volontaires, étudiants, consultants académiques et acteurs de la société civile rejoignent le mouvement, où qu'ils soient dans le monde.", image: "/images/communaute.jpg" },
-]
-
-const N = timelineItems.length
+const N = 4
+const DELAY = 5000
 
 const Timeline = () => {
-    const pinRef = useRef<HTMLDivElement>(null)
-    const triggerRef = useRef<ScrollTrigger | null>(null)
+    const t = useTranslations('Timeline')
+    const rootRef = useRef<HTMLDivElement>(null)
     const activeRef = useRef(0)
     const firstRun = useRef(true)
-    const lockRef = useRef<number | null>(null)
-    const lockTimer = useRef<number | undefined>(undefined)
     const [active, setActive] = useState(0)
 
-    // épinglage desktop uniquement
+    const timelineItems = [
+        { icon: Sprout, key: "creation", image: "/logos/ceradd.jpg" },
+        { icon: Scale, key: "legal", image: "/images/droit.jpg" },
+        { icon: Rocket, key: "plan", image: "/images/plan-action.jpg" },
+        { icon: Users, key: "community", image: "/images/communaute.jpg" },
+    ]
+
     useEffect(() => {
-        const mm = gsap.matchMedia()
+        const timer = window.setTimeout(() => {
+            setActive((a) => (a + 1) % N)
+        }, DELAY)
+        return () => window.clearTimeout(timer)
+    }, [active])
 
-        mm.add("(min-width: 768px)", () => {
-            const trigger = ScrollTrigger.create({
-                trigger: pinRef.current,
-                start: "top top",
-                end: `+=${N * 70}%`,
-                pin: true,
-                anticipatePin: 1,
-                onUpdate: (self) => {
-                    const idx = Math.min(N - 1, Math.floor(self.progress * N))
-
-                    // pendant un saut par clic, on ignore les étapes traversées
-                    if (lockRef.current !== null) {
-                        if (idx !== lockRef.current) return
-                        lockRef.current = null
-                    }
-                    setActive(idx)
-                },
-            })
-
-            triggerRef.current = trigger
-
-            return () => {
-                trigger.kill()
-                triggerRef.current = null
-            }
-        })
-
-        return () => {
-            mm.revert()
-            window.clearTimeout(lockTimer.current)
-        }
-    }, [])
-
-    // changement d'étape : image, card, icône, liste
     useEffect(() => {
-        const root = pinRef.current
+        const root = rootRef.current
         if (!root) return
 
         const first = firstRun.current
@@ -109,147 +75,116 @@ const Timeline = () => {
             gsap.to(el, { opacity: i === active ? 1 : 0.3, duration: 0.4, overwrite: "auto" })
         })
 
+        root.querySelectorAll<HTMLElement>(".t-bar").forEach((el, i) => {
+            gsap.to(el, { opacity: i === active ? 1 : 0, duration: 0.4, overwrite: "auto" })
+        })
+
         firstRun.current = false
     }, [active])
 
-    // clic : on affiche l'étape et on place le scroll au bon endroit pour rester synchronisé
-    const goTo = (i: number) => {
-        const st = triggerRef.current
-        if (!st) return
-
-        lockRef.current = i
-        window.clearTimeout(lockTimer.current)
-        lockTimer.current = window.setTimeout(() => {
-            lockRef.current = null
-        }, 1500)
-
-        setActive(i)
-        window.scrollTo({
-            top: st.start + ((i + 0.5) / N) * (st.end - st.start),
-            behavior: "smooth",
-        })
-    }
-
     const onEnter = (e: React.MouseEvent<HTMLButtonElement>) => {
         const el = e.currentTarget
-        gsap.to(el.querySelector(".t-bg"), { opacity: 1, duration: 0.3, ease: "power2.out", overwrite: "auto" })
-        gsap.to(el.querySelector(".t-text"), { opacity: 1, x: 6, duration: 0.4, ease: "power3.out", overwrite: "auto" })
-        gsap.fromTo(
-            el.querySelector(".t-arrow"),
-            { scale: 0, rotate: -90, autoAlpha: 1 },
-            { scale: 1, rotate: 0, duration: 0.5, ease: "back.out(2)", overwrite: "auto" }
-        )
+        gsap.to(el.querySelector(".t-bar"), { opacity: el.getAttribute("aria-current") === "true" ? 1 : 0.35, duration: 0.3, overwrite: "auto" })
     }
 
     const onLeave = (e: React.MouseEvent<HTMLButtonElement>, i: number) => {
         const el = e.currentTarget
-        gsap.to(el.querySelector(".t-bg"), { opacity: 0, duration: 0.3, ease: "power2.out", overwrite: "auto" })
-        gsap.to(el.querySelector(".t-text"), {
-            opacity: activeRef.current === i ? 1 : 0.3,
-            x: 0,
-            duration: 0.4,
-            ease: "power3.out",
-            overwrite: "auto",
-        })
-        gsap.to(el.querySelector(".t-arrow"), { scale: 0, rotate: 90, duration: 0.3, ease: "power2.in", overwrite: "auto" })
+        gsap.to(el.querySelector(".t-bar"), { opacity: activeRef.current === i ? 1 : 0, duration: 0.3, overwrite: "auto" })
     }
 
     return (
         <div className="relative bg-background">
             <MaxWidthWrapper className="relative">
-                <div className="pt-24 text-center">
-                    <h5 className="mb-3 text-center font-brown-rosemary font-semibold text-goldd">Communauté & Histoire</h5>
-                    <div className="flex flex-col items-center justify-center font-semibold text-neutral-700">
-                        <AnimatedText as="h2" className="inline-block">D'où l'on vient,</AnimatedText>
-                        <AnimatedText as="h2" className="inline-block">où l'on va.</AnimatedText>
+                <div className="pt-24 text-left">
+                    <h5 className="mb-3 font-brown-rosemary font-semibold text-goldd">{t('tag')}</h5>
+                    <div className="flex flex-col items-start justify-center font-semibold text-neutral-700">
+                        <AnimatedText as="h2" className="inline-block">{t('titleLine1')}</AnimatedText>
+                        <AnimatedText as="h2" className="inline-block">{t('titleLine2')}</AnimatedText>
                     </div>
                 </div>
 
-                {/* mobile : une carte image par étape, sans effet */}
+                {/* mobile */}
                 <div className="flex flex-col gap-6 pb-20 pt-12 md:hidden">
-                    {timelineItems.map(({ icon: Icon, ...item }) => (
-                        <div key={item.title} className="relative aspect-[4/5] w-full overflow-hidden rounded-xl">
-                            <img
-                                src={item.image}
-                                alt={item.title}
-                                className="absolute inset-0 h-full w-full object-cover object-center"
-                            />
+                    {timelineItems.map(({ icon: Icon, key, image }) => {
+                        const title = t(`items.${key}.title`)
+                        return (
+                            <div key={key} className="relative aspect-[4/5] w-full overflow-hidden rounded-xl">
+                                <img
+                                    src={image}
+                                    alt={title}
+                                    className="absolute inset-0 h-full w-full object-cover object-center"
+                                />
 
-                            <div className="absolute inset-x-3 bottom-3 rounded-xl bg-white p-5 shadow-xl">
-                                <div className="mb-4 flex size-11 items-center justify-center rounded-lg bg-primary/10 text-primary">
-                                    <Icon className="size-5" />
+                                <div className="absolute inset-x-3 bottom-3 rounded-xl bg-white p-5 shadow-xl">
+                                    <div className="mb-4 flex size-11 items-center justify-center rounded-lg bg-primary/10 text-primary">
+                                        <Icon className="size-5" />
+                                    </div>
+                                    <p className="mb-1.5 font-brown-rosemary text-base text-goldd">{t(`items.${key}.date`)}</p>
+                                    <h4 className="mb-2 text-xl font-semibold leading-snug text-neutral-800">
+                                        {title}
+                                    </h4>
+                                    <p className="text-base leading-relaxed text-neutral-600">{t(`items.${key}.description`)}</p>
                                 </div>
-                                <p className="mb-1.5 font-brown-rosemary text-base text-goldd">{item.date}</p>
-                                <h4 className="mb-2 text-xl font-semibold leading-snug text-neutral-800">
-                                    {item.title}
-                                </h4>
-                                <p className="text-base leading-relaxed text-neutral-600">{item.description}</p>
                             </div>
-                        </div>
-                    ))}
+                        )
+                    })}
                 </div>
 
-                {/* desktop : section épinglée par GSAP */}
-                <div ref={pinRef} className="hidden h-screen items-center md:flex">
-                    <div className="mx-auto grid w-full items-center gap-16 md:grid-cols-2">
-                        {/* étapes cliquables */}
-                        <div className="-ml-6 flex flex-col gap-2">
-                            {timelineItems.map((item, i) => (
+                {/* desktop */}
+                <div ref={rootRef} className="mx-auto hidden w-full items-center gap-16 pb-24 pt-12 md:grid md:grid-cols-2">
+                    <div className="-ml-6 flex flex-col gap-2">
+                        {timelineItems.map((item, i) => {
+                            const key = item.key
+                            return (
                                 <button
-                                    key={item.title}
+                                    key={key}
                                     type="button"
-                                    onClick={() => goTo(i)}
+                                    onClick={() => setActive(i)}
                                     onMouseEnter={onEnter}
                                     onMouseLeave={(e) => onLeave(e, i)}
                                     aria-current={active === i}
                                     className="relative flex w-full cursor-pointer items-center justify-between gap-6 rounded-xl px-6 py-5 text-left"
                                 >
-                                    <div className="t-bg absolute inset-0 rounded-xl bg-accent opacity-0" />
+                                    <span className={`t-bar absolute bottom-4 left-0 top-4 w-[3px] rounded-full bg-primary ${i === 0 ? "" : "opacity-0"}`} />
 
                                     <div className="t-text relative opacity-100">
                                         <p className={`mb-1 font-brown-rosemary text-lg ${active === i ? "text-goldd" : "text-primary"}`}>
-                                            {item.date}
+                                            {t(`items.${key}.date`)}
                                         </p>
                                         <h4 className="font-semibold leading-tight text-neutral-700">
-                                            {item.title}
+                                            {t(`items.${key}.title`)}
                                         </h4>
                                     </div>
-
-                                    <span className="t-arrow relative flex size-12 shrink-0 scale-0 items-center justify-center rounded-full bg-primary text-white">
-                                        <ArrowUpRight className="size-5" />
-                                    </span>
                                 </button>
-                            ))}
-                        </div>
+                            )
+                        })}
+                    </div>
 
-                        {/* image + card blanche */}
-                        <div className="relative aspect-square w-full overflow-hidden rounded-xl">
-                            {timelineItems.map((item, i) => (
-                                <img
-                                    key={item.title}
-                                    src={item.image}
-                                    alt={item.title}
-                                    className={`t-img absolute inset-0 h-full w-full object-cover object-center ${i === 0 ? "" : "invisible opacity-0"}`}
-                                />
-                            ))}
+                    <div className="relative aspect-square w-full overflow-hidden rounded-xl">
+                        {timelineItems.map((item, i) => (
+                            <img
+                                key={item.key}
+                                src={item.image}
+                                alt={t(`items.${item.key}.title`)}
+                                className={`t-img absolute inset-0 h-full w-full object-cover object-center ${i === 0 ? "" : "invisible opacity-0"}`}
+                            />
+                        ))}
 
-                            {/* les cards sont empilées dans la même cellule, seule l'active est visible */}
-                            <div className="absolute bottom-6 left-6 grid w-72 rounded-xl bg-white shadow-xl">
-                                {timelineItems.map(({ icon: Icon, ...item }, i) => (
-                                    <div
-                                        key={item.title}
-                                        aria-hidden={active !== i}
-                                        className={`t-card col-start-1 row-start-1 p-5 ${i === 0 ? "" : "invisible opacity-0"}`}
-                                    >
-                                        <div className="t-icon mb-4 flex size-11 items-center justify-center rounded-lg bg-primary/10 text-primary">
-                                            <Icon className="size-5" />
-                                        </div>
-                                        <p className="text-base leading-relaxed text-neutral-700">
-                                            {item.description}
-                                        </p>
+                        <div className="absolute bottom-6 left-6 grid w-72 rounded-xl bg-white shadow-xl">
+                            {timelineItems.map(({ icon: Icon, key }, i) => (
+                                <div
+                                    key={key}
+                                    aria-hidden={active !== i}
+                                    className={`t-card col-start-1 row-start-1 p-5 ${i === 0 ? "" : "invisible opacity-0"}`}
+                                >
+                                    <div className="t-icon mb-4 flex size-11 items-center justify-center rounded-lg bg-primary/10 text-primary">
+                                        <Icon className="size-5" />
                                     </div>
-                                ))}
-                            </div>
+                                    <p className="text-base leading-relaxed text-neutral-700">
+                                        {t(`items.${key}.description`)}
+                                    </p>
+                                </div>
+                            ))}
                         </div>
                     </div>
                 </div>

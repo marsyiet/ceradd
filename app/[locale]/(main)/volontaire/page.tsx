@@ -5,8 +5,10 @@ import { ArrowRight, Upload } from 'lucide-react'
 import MaxWidthWrapper from '@/components/custom/max-width-wrapper'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
+import { useTranslations } from 'next-intl'
 
 const ApplyForm = () => {
+    const t = useTranslations('ApplyForm')
     const fileInputRef = useRef<HTMLInputElement>(null)
     const [fileName, setFileName] = useState<string | null>(null)
 
@@ -31,22 +33,22 @@ const ApplyForm = () => {
                         className='flex w-full max-w-lg flex-col gap-6 rounded-lg bg-cream p-8 md:p-10'
                     >
                         <div className='flex flex-col gap-2'>
-                            <p className='text-goldd tracking-widest font-brown-rosemary'>Rejoignez-nous</p>
-                            <h3 className='text-primary'>Devenir volontaire</h3>
+                            <h5 className='text-goldd font-semibold font-brown-rosemary'>{t('tag')}</h5>
+                            <h3 className='text-neutral-700'>{t('title')}</h3>
                         </div>
 
                         <div className='grid grid-cols-1 gap-4 sm:grid-cols-2'>
                             <Input
                                 name='nom'
                                 type='text'
-                                placeholder='Nom'
+                                placeholder={t('namePlaceholder')}
                                 required
                                 className='h-11 rounded-md border-border bg-white text-sm shadow-none focus-visible:ring-1 focus-visible:ring-primary'
                             />
                             <Input
                                 name='prenom'
                                 type='text'
-                                placeholder='Prénom'
+                                placeholder={t('firstNamePlaceholder')}
                                 required
                                 className='h-11 rounded-md border-border bg-white text-sm shadow-none focus-visible:ring-1 focus-visible:ring-primary'
                             />
@@ -55,7 +57,7 @@ const ApplyForm = () => {
                         <Input
                             name='email'
                             type='email'
-                            placeholder='Adresse email'
+                            placeholder={t('emailPlaceholder')}
                             required
                             className='h-11 rounded-md border-border bg-white text-sm shadow-none focus-visible:ring-1 focus-visible:ring-primary'
                         />
@@ -77,12 +79,12 @@ const ApplyForm = () => {
                                 onClick={() => fileInputRef.current?.click()}
                             >
                                 <Upload size={16} />
-                                <span className='truncate'>{fileName ?? 'Importer mon CV'}</span>
+                                <span className='truncate'>{fileName ?? t('uploadButton')}</span>
                             </Button>
                         </div>
 
                         <Button type='submit' variant='fill' className='h-11 w-full rounded-md'>
-                            Postuler
+                            {t('submitButton')}
                             <ArrowRight className='ml-2 h-4 w-4' />
                         </Button>
                     </form>

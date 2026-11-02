@@ -2,10 +2,12 @@ import MaxWidthWrapper from '@/components/custom/max-width-wrapper'
 import Link from 'next/link'
 import { ArrowUpRight } from 'lucide-react'
 import { getArticles } from '@/lib/strapi'
+import { getTranslations } from 'next-intl/server' // <-- Import serveur
 
 const fadeMask = 'linear-gradient(to top, black 40%, transparent 100%)'
 
-const page = async () => {
+const ArticlesListPage = async () => {
+    const t = await getTranslations('ArticlesList') // <-- Attente des traductions serveur
     const articles = await getArticles()
 
     return (
@@ -19,7 +21,6 @@ const page = async () => {
                 />
                 <div className="absolute inset-0 bg-black/30" />
 
-                {/* flou progressif en bas pour lire le titre */}
                 <div
                     className="pointer-events-none absolute inset-x-0 bottom-0 h-3/4 backdrop-blur-lg"
                     style={{ maskImage: fadeMask, WebkitMaskImage: fadeMask }}
@@ -27,16 +28,16 @@ const page = async () => {
                 <div className="pointer-events-none absolute inset-x-0 bottom-0 h-3/4 bg-gradient-to-t from-black/70 via-black/30 to-transparent" />
 
                 <MaxWidthWrapper className="relative px-6 pb-10 pt-32 md:pb-14">
-                    <h1 className="text-5xl font-semibold text-white md:text-7xl">Actualités</h1>
+                    <h1 className="text-5xl font-semibold text-white md:text-7xl">{t('title')}</h1>
                 </MaxWidthWrapper>
             </div>
 
             {/* liste */}
             <div className="">
-                <MaxWidthWrapper className="px-6">
+                <MaxWidthWrapper className="px-6 py-16">
                     {articles.length === 0 ? (
                         <p className="rounded-xl bg-primary/5 p-10 text-center text-primary/60">
-                            Aucune actualité pour le moment.
+                            {t('noArticles')}
                         </p>
                     ) : (
                         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -54,16 +55,12 @@ const page = async () => {
                                         />
                                     )}
 
-                                    {/* flou progressif en bas, qui monte au survol pour la description */}
                                     <div
                                         className="pointer-events-none absolute inset-x-0 bottom-0 h-3/5 backdrop-blur-lg transition-[height] duration-500 ease-out group-hover:h-4/5"
                                         style={{ maskImage: fadeMask, WebkitMaskImage: fadeMask }}
                                     />
-
-                                    {/* assombrissement pour la lisibilité */}
                                     <div className="pointer-events-none absolute inset-x-0 bottom-0 h-3/5 bg-gradient-to-t from-black/80 via-black/40 to-transparent transition-[height] duration-500 ease-out group-hover:h-4/5" />
 
-                                    {/* date, titre, description au survol, flèche */}
                                     <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-6">
                                         <div className="min-w-0">
                                             <p className="mb-2 font-brown-rosemary text-base text-goldd">
@@ -99,4 +96,4 @@ const page = async () => {
     )
 }
 
-export default page
+export default ArticlesListPage
