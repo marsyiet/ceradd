@@ -86,7 +86,8 @@ const toArticle = (item: any, locale: string = "fr"): Article => {
     }
 }
 
-const POPULATE = "populate[cover]=true&populate[authors][populate][avatar]=true"
+// On retire temporairement le populate des auteurs pour que les articles s'affichent à nouveau sans erreur 400
+const POPULATE = "populate[cover]=true"
 
 // Récupère tous les articles
 export async function getArticles(locale: string = "fr"): Promise<Article[]> {
