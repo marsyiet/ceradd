@@ -16,6 +16,8 @@ export default async function ArticlesListPage({
     const t = await getTranslations({ locale, namespace: 'ArticlesList' })
     const articles = await getArticles(locale)
 
+    console.log(articles)
+
     return (
         <div className="bg-white">
             <div className="relative flex h-[30vh]  items-end overflow-hidden">
