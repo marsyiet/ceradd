@@ -17,9 +17,8 @@ const Footer = () => {
     ]
 
     const socialLinks = [
-        { label: "Instagram", href: "https://www.instagram.com/CERADD/", icon: FaInstagram },
-        { label: "LinkedIn", href: "https://www.linkedin.com/company/ceradd/", icon: FaLinkedinIn },
-        { label: "Facebook", href: "https://www.facebook.com/CERADD/", icon: FaFacebookF },
+        { label: "Instagram", href: "https://www.instagram.com/centre_detude_et_de_recherche?mdxt=MTM2aW8zYThuYWI2aA==", icon: FaInstagram },
+        { label: "Facebook", href: "https://www.facebook.com/share/1E1cfMN1UN/?mibextid=wwXIfr", icon: FaFacebookF },
     ]
 
     const contactLinks = [
@@ -69,7 +68,7 @@ const Footer = () => {
                     {/* milieu : navigation, contact, réseaux */}
                     <div className="grid grid-cols-1 gap-10 pb-14 sm:grid-cols-3">
                         <div>
-                            <p className="mb-5 font-brown-rosemary font-semibold text-goldd">{t('navigation')}</p>
+                            <h5 className="mb-5 font-brown-rosemary font-semibold text-goldd">{t('navigation')}</h5>
                             <ul className="flex flex-col gap-3">
                                 {navLinks.map((link) => (
                                     <li key={link.label}>
@@ -86,7 +85,7 @@ const Footer = () => {
                         </div>
 
                         <div>
-                            <p className="mb-5 font-brown-rosemary font-semibold text-goldd">{t('contact')}</p>
+                            <h5 className="mb-5 font-brown-rosemary font-semibold text-goldd">{t('contact')}</h5>
                             <div className="flex flex-col gap-3">
                                 {contactLinks.map(({ label, href, icon: Icon }) => (
                                     <Link
@@ -102,7 +101,7 @@ const Footer = () => {
                         </div>
 
                         <div>
-                            <p className="mb-5 font-brown-rosemary font-semibold text-goldd">{t('followUs')}</p>
+                            <h5 className="mb-5 font-brown-rosemary font-semibold text-goldd">{t('followUs')}</h5>
                             <div className="flex gap-4">
                                 {socialLinks.map((social) => {
                                     const Icon = social.icon
