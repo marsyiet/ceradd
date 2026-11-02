@@ -2,6 +2,7 @@
 
 import React, { useEffect, useState } from 'react'
 import Link from 'next/link'
+import { usePathname } from 'next/navigation'
 import { Button } from '../ui/button'
 import MaxWidthWrapper from './max-width-wrapper'
 import { cn } from '@/lib/utils'
@@ -21,6 +22,10 @@ const Navbar = ({ className, effect = false }: NavbarProps) => {
     const [scrolled, setScrolled] = useState(false)
     const [mobileOpen, setMobileOpen] = useState(false)
     const locale = useLocale()
+    const pathname = usePathname()
+
+    // Vérifie si on est sur une page de détail d'article (ex: /fr/articles/mon-slug)
+    const isArticleDetailPage = pathname.includes('/articles/') && pathname.split('/').length > 3
 
     useEffect(() => {
         const handleScroll = () => {
@@ -80,9 +85,12 @@ const Navbar = ({ className, effect = false }: NavbarProps) => {
 
                     {/* langue + bouton desktop + hamburger mobile */}
                     <div className='flex items-center gap-4 md:justify-end'>
-                        <LanguageSwitcher
-                            className={cn('transition-colors duration-300', showWhite ? 'text-primary' : 'text-cream')}
-                        />
+                        {/* Masqué sur la page de détail d'article */}
+                        {!isArticleDetailPage && (
+                            <LanguageSwitcher
+                                className={cn('transition-colors duration-300', showWhite ? 'text-primary' : 'text-cream')}
+                            />
+                        )}
 
                         <a href="/volontaire">
                             <Button
