@@ -50,7 +50,7 @@ export default async function TeamMemberPage({
                 <div className="pt-16">
                     <Link
                         href={`/${locale}/#equipe`}
-                        className="mb-12 inline-flex items-center gap-2 text-sm text-primary transition-colors hover:text-goldd"
+                        className="mb-12 inline-flex items-center gap-2 text-lg text-primary transition-colors hover:text-goldd"
                     >
                         <ArrowLeft size={16} />
                         {t('backToTeam')}
@@ -69,13 +69,13 @@ export default async function TeamMemberPage({
 
                         <div className="flex flex-col gap-8">
                             <div className="flex flex-col gap-3">
-                                <p className="font-brown-rosemary font-semibold uppercase tracking-widest text-goldd">
+                                <h5 className="font-brown-rosemary font-semibold uppercase tracking-widest text-goldd">
                                     {member.role}
-                                </p>
+                                </h5>
                                 <h1 className="text-primary">{member.name}</h1>
                             </div>
 
-                            <div className="flex flex-col gap-5 leading-relaxed text-primary/80">
+                            <div className="flex flex-col gap-5 leading-relaxed text-justify text-primary/80">
                                 {paragraphs.map((paragraph, i) => (
                                     <p key={i} className="text-lg">{paragraph}</p>
                                 ))}
