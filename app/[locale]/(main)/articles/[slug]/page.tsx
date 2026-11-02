@@ -3,14 +3,18 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { ArrowLeft, ArrowUpRight } from 'lucide-react'
 import { getArticleBySlug, getArticles } from '@/lib/strapi'
-import { getTranslations } from 'next-intl/server' // <-- Import serveur
+import { getTranslations } from 'next-intl/server'
 
 const heroMask = 'linear-gradient(to top, black 30%, transparent 100%)'
 const cardMask = 'linear-gradient(to top, black 40%, transparent 100%)'
 
-export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
-    const { slug } = await params
-    const article = await getArticleBySlug(slug)
+export async function generateMetadata({
+    params,
+}: {
+    params: Promise<{ locale: string; slug: string }>
+}) {
+    const { slug, locale } = await params
+    const article = await getArticleBySlug(slug, locale)
     if (!article) return {}
     return {
         title: `${article.title} | CERADD`,
@@ -18,11 +22,18 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     }
 }
 
-const ArticleDetailPage = async ({ params }: { params: Promise<{ slug: string }> }) => {
-    const { slug } = await params
-    const t = await getTranslations('ArticleDetail') // <-- Attente des traductions serveur
+export default async function ArticleDetailPage({
+    params,
+}: {
+    params: Promise<{ locale: string; slug: string }>
+}) {
+    const { slug, locale } = await params
+    const t = await getTranslations({ locale, namespace: 'ArticleDetail' })
 
-    const [current, all] = await Promise.all([getArticleBySlug(slug), getArticles()])
+    const [current, all] = await Promise.all([
+        getArticleBySlug(slug, locale),
+        getArticles(locale),
+    ])
 
     if (!current) notFound()
 
@@ -56,7 +67,7 @@ const ArticleDetailPage = async ({ params }: { params: Promise<{ slug: string }>
             <div className="pb-24 pt-10 md:pt-12">
                 <MaxWidthWrapper className="px-6">
                     <Link
-                        href="/articles"
+                        href={`/${locale}/articles`}
                         className="inline-flex items-center gap-2 text-primary transition-colors hover:text-goldd"
                     >
                         <ArrowLeft size={18} />
@@ -80,7 +91,7 @@ const ArticleDetailPage = async ({ params }: { params: Promise<{ slug: string }>
                                     {recent.map((article) => (
                                         <Link
                                             key={article.slug}
-                                            href={`/articles/${article.slug}`}
+                                            href={`/${locale}/articles/${article.slug}`}
                                             className="group relative block aspect-[4/3] overflow-hidden rounded-xl bg-primary/10"
                                         >
                                             {article.image && (
@@ -122,5 +133,3 @@ const ArticleDetailPage = async ({ params }: { params: Promise<{ slug: string }>
         </div>
     )
 }
-
-export default ArticleDetailPage

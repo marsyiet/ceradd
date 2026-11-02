@@ -2,13 +2,18 @@ import MaxWidthWrapper from '@/components/custom/max-width-wrapper'
 import Link from 'next/link'
 import { ArrowUpRight } from 'lucide-react'
 import { getArticles } from '@/lib/strapi'
-import { getTranslations } from 'next-intl/server' // <-- Import serveur
+import { getTranslations } from 'next-intl/server'
 
 const fadeMask = 'linear-gradient(to top, black 40%, transparent 100%)'
 
-const ArticlesListPage = async () => {
-    const t = await getTranslations('ArticlesList') // <-- Attente des traductions serveur
-    const articles = await getArticles()
+export default async function ArticlesListPage({
+    params,
+}: {
+    params: Promise<{ locale: string }>
+}) {
+    const { locale } = await params
+    const t = await getTranslations({ locale, namespace: 'ArticlesList' })
+    const articles = await getArticles(locale) // <-- On passe bien la locale ici
 
     return (
         <div className="bg-white">
@@ -44,7 +49,7 @@ const ArticlesListPage = async () => {
                             {articles.map((article) => (
                                 <Link
                                     key={article.slug}
-                                    href={`/articles/${article.slug}`}
+                                    href={`/${locale}/articles/${article.slug}`}
                                     className="group relative block aspect-[4/5] overflow-hidden rounded-xl bg-primary/10"
                                 >
                                     {article.image && (
@@ -95,5 +100,3 @@ const ArticlesListPage = async () => {
         </div>
     )
 }
-
-export default ArticlesListPage
