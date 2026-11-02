@@ -1,17 +1,11 @@
 const STRAPI_URL = process.env.NEXT_PUBLIC_STRAPI_URL ?? process.env.STRAPI_URL ?? "http://localhost:1337"
 
-export type Author = {
-    name: string
-    avatar: string
-}
-
 export type Article = {
     slug: string
     date: string
     title: string
     image: string
     content: string[]
-    authors: Author[]
 }
 
 export function strapiMedia(url?: string) {
@@ -53,30 +47,15 @@ const toParagraphs = (content: any): string[] => {
     return []
 }
 
-const toArticle = (item: any, locale: string = "fr"): Article => {
-    const rawAuthors = item.authors ?? item.attributes?.authors?.data ?? []
-    const authors: Author[] = Array.isArray(rawAuthors)
-        ? rawAuthors.map((author: any) => {
-              const attr = author.attributes ?? author
-              return {
-                  name: attr.name ?? "",
-                  avatar: strapiMedia(attr.avatar?.url ?? attr.avatar?.data?.attributes?.url),
-              }
-          })
-        : []
+const toArticle = (item: any, locale: string = "fr"): Article => ({
+    slug: item.slug ?? item.attributes?.slug ?? "",
+    date: formatDate(item.publishedAt ?? item.attributes?.publishedAt, locale),
+    title: item.title ?? item.attributes?.title ?? "",
+    image: strapiMedia(item.cover?.url ?? item.attributes?.cover?.data?.attributes?.url ?? item.attributes?.cover?.url),
+    content: toParagraphs(item.content ?? item.attributes?.content),
+})
 
-    return {
-        slug: item.slug ?? item.attributes?.slug ?? "",
-        date: formatDate(item.publishedAt ?? item.attributes?.publishedAt, locale),
-        title: item.title ?? item.attributes?.title ?? "",
-        image: strapiMedia(item.cover?.url ?? item.attributes?.cover?.data?.attributes?.url ?? item.attributes?.cover?.url),
-        content: toParagraphs(item.content ?? item.attributes?.content),
-        authors,
-    }
-}
-
-// On peuple la couverture ET les auteurs (avec leur avatar)
-const POPULATE = "populate[cover]=true&populate[authors][populate][avatar]=true"
+const POPULATE = "populate[cover]=true"
 
 // Tous les articles pour une locale
 export async function getArticles(locale: string = "fr"): Promise<Article[]> {
@@ -125,7 +104,7 @@ export async function getArticleBySlug(slug: string, locale: string = "fr"): Pro
         // Récupération du documentId (spécifique à Strapi v5)
         const documentId = baseItem.documentId ?? baseItem.id
 
-        // 3. On interroge Strapi pour obtenir la version de cet article dans la bonne locale avec les auteurs
+        // 3. On interroge Strapi pour obtenir la version de cet article dans la bonne locale
         const targetRes = await fetch(
             `${STRAPI_URL}/api/articles?filters[documentId][$eq]=${documentId}&locale=${locale}&${POPULATE}`,
             { next: { revalidate: 60 } }
