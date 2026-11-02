@@ -57,12 +57,12 @@ const toArticle = (item: any, locale: string = "fr"): Article => ({
 
 const POPULATE = "populate[cover]=true"
 
-// Récupère tous les articles pour une locale donnée
+// Tous les articles pour une locale
 export async function getArticles(locale: string = "fr"): Promise<Article[]> {
     try {
         const res = await fetch(
             `${STRAPI_URL}/api/articles?${POPULATE}&locale=${locale}&sort=publishedAt:desc`,
-            { next: { revalidate: 0 } } // Désactive le cache temporairement pour tester
+            { next: { revalidate: 60 } }
         )
         if (!res.ok) return []
         const json = await res.json()
@@ -74,32 +74,53 @@ export async function getArticles(locale: string = "fr"): Promise<Article[]> {
     }
 }
 
-// Récupère un article par son slug et sa locale
+// Récupère un article par son slug et sa locale, avec gestion robuste du changement de slug i18n
 export async function getArticleBySlug(slug: string, locale: string = "fr"): Promise<Article | null> {
     try {
-        // 1. On essaie de récupérer l'article avec la locale exacte et le slug
-        const res = await fetch(
+        // 1. On cherche d'abord normalement avec le slug et la locale demandés
+        let res = await fetch(
             `${STRAPI_URL}/api/articles?filters[slug][$eq]=${encodeURIComponent(slug)}&locale=${locale}&${POPULATE}`,
-            { next: { revalidate: 0 } }
+            { next: { revalidate: 60 } }
         )
-        if (!res.ok) return null
-        const json = await res.json()
-        
-        if (json.data?.[0]) {
-            return toArticle(json.data[0], locale)
+        if (res.ok) {
+            const json = await res.json()
+            if (json.data?.[0]) {
+                return toArticle(json.data[0], locale)
+            }
         }
 
-        // 2. Fallback de sécurité : si le slug anglais est différent du français, 
-        // on cherche sans filtrer la locale pour trouver l'item correspondant via son équivalent i18n
+        // 2. Si non trouvé (ex: l'utilisateur a changé de langue mais le slug a changé),
+        // on cherche l'article sans filtrer la locale pour récupérer son équivalent i18n (localizations)
         const fallbackRes = await fetch(
-            `${STRAPI_URL}/api/articles?filters[slug][$eq]=${encodeURIComponent(slug)}&locale=all&${POPULATE}`,
-            { next: { revalidate: 0 } }
+            `${STRAPI_URL}/api/articles?filters[slug][$eq]=${encodeURIComponent(slug)}&locale=all&populate[cover]=true&populate[localizations]=true`,
+            { next: { revalidate: 60 } }
         )
         if (!fallbackRes.ok) return null
         const fallbackJson = await fallbackRes.json()
-        const found = fallbackJson.data?.[0]
+        const foundItem = fallbackJson.data?.[0]
 
-        return found ? toArticle(found, locale) : null
+        if (!foundItem) return null
+
+        // 3. On extrait la version traduite correspondant à la `locale` demandée
+        const localizations = foundItem.localizations ?? []
+        const translatedItem = localizations.find((loc: any) => loc.locale === locale)
+
+        if (translatedItem) {
+            // On refetch l'article traduit complet avec ses images et son contenu
+            const finalRes = await fetch(
+                `${STRAPI_URL}/api/articles/${translatedItem.documentId ?? translatedItem.id}?${POPULATE}&locale=${locale}`,
+                { next: { revalidate: 60 } }
+            )
+            if (finalRes.ok) {
+                const finalJson = await finalRes.json()
+                if (finalJson.data) {
+                    return toArticle(finalJson.data, locale)
+                }
+            }
+            return toArticle(translatedItem, locale)
+        }
+
+        return null
     } catch (e) {
         console.error("Erreur getArticleBySlug:", e)
         return null
