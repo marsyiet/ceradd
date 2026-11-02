@@ -74,11 +74,11 @@ export async function getArticles(locale: string = "fr"): Promise<Article[]> {
     }
 }
 
-// Récupère un article par son slug et sa locale, avec gestion robuste du changement de slug i18n
+// Récupère un article par son slug et sa locale (compatible Strapi v5 et changement de slug i18n)
 export async function getArticleBySlug(slug: string, locale: string = "fr"): Promise<Article | null> {
     try {
-        // 1. On cherche d'abord normalement avec le slug et la locale demandés
-        let res = await fetch(
+        // 1. Essai direct avec le slug et la locale demandés
+        const res = await fetch(
             `${STRAPI_URL}/api/articles?filters[slug][$eq]=${encodeURIComponent(slug)}&locale=${locale}&${POPULATE}`,
             { next: { revalidate: 60 } }
         )
@@ -89,35 +89,32 @@ export async function getArticleBySlug(slug: string, locale: string = "fr"): Pro
             }
         }
 
-        // 2. Si non trouvé (ex: l'utilisateur a changé de langue mais le slug a changé),
-        // on cherche l'article sans filtrer la locale pour récupérer son équivalent i18n (localizations)
-        const fallbackRes = await fetch(
-            `${STRAPI_URL}/api/articles?filters[slug][$eq]=${encodeURIComponent(slug)}&locale=all&populate[cover]=true&populate[localizations]=true`,
+        // 2. Si non trouvé (changement de langue avec slug différent), 
+        // on cherche l'article par son slug peu importe la langue pour récupérer son documentId
+        const searchRes = await fetch(
+            `${STRAPI_URL}/api/articles?filters[slug][$eq]=${encodeURIComponent(slug)}`,
             { next: { revalidate: 60 } }
         )
-        if (!fallbackRes.ok) return null
-        const fallbackJson = await fallbackRes.json()
-        const foundItem = fallbackJson.data?.[0]
+        if (!searchRes.ok) return null
+        const searchJson = await searchRes.json()
+        const baseItem = searchJson.data?.[0]
 
-        if (!foundItem) return null
+        if (!baseItem) return null
 
-        // 3. On extrait la version traduite correspondant à la `locale` demandée
-        const localizations = foundItem.localizations ?? []
-        const translatedItem = localizations.find((loc: any) => loc.locale === locale)
+        // Récupération du documentId (spécifique à Strapi v5)
+        const documentId = baseItem.documentId ?? baseItem.id
 
-        if (translatedItem) {
-            // On refetch l'article traduit complet avec ses images et son contenu
-            const finalRes = await fetch(
-                `${STRAPI_URL}/api/articles/${translatedItem.documentId ?? translatedItem.id}?${POPULATE}&locale=${locale}`,
-                { next: { revalidate: 60 } }
-            )
-            if (finalRes.ok) {
-                const finalJson = await finalRes.json()
-                if (finalJson.data) {
-                    return toArticle(finalJson.data, locale)
-                }
-            }
-            return toArticle(translatedItem, locale)
+        // 3. On interroge Strapi pour obtenir la version de cet article dans la bonne locale
+        const targetRes = await fetch(
+            `${STRAPI_URL}/api/articles?filters[documentId][$eq]=${documentId}&locale=${locale}&${POPULATE}`,
+            { next: { revalidate: 60 } }
+        )
+        if (!targetRes.ok) return null
+        const targetJson = await targetRes.json()
+        const targetItem = targetJson.data?.[0]
+
+        if (targetItem) {
+            return toArticle(targetItem, locale)
         }
 
         return null
