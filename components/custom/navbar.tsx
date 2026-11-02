@@ -7,7 +7,7 @@ import MaxWidthWrapper from './max-width-wrapper'
 import { cn } from '@/lib/utils'
 import { Menu, X } from 'lucide-react'
 import LanguageSwitcher from './Language-swither'
-import { useTranslations } from 'next-intl'
+import { useLocale, useTranslations } from 'next-intl'
 
 type NavbarProps = {
     className: string
@@ -20,6 +20,7 @@ const Navbar = ({ className, effect = false }: NavbarProps) => {
     const t = useTranslations('Navbar')
     const [scrolled, setScrolled] = useState(false)
     const [mobileOpen, setMobileOpen] = useState(false)
+    const locale = useLocale()
 
     useEffect(() => {
         const handleScroll = () => {
@@ -53,7 +54,7 @@ const Navbar = ({ className, effect = false }: NavbarProps) => {
                     >
                         <ul className='flex items-center gap-8'>
                             <li>
-                                <Link href="/articles">{t('news')}</Link>
+                                <Link href={`/${locale}/articles`}>{t('news')}</Link>
                             </li>
                         </ul>
                     </div>
