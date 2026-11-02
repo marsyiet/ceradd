@@ -18,13 +18,14 @@ export default async function ArticlesListPage({
 
     return (
         <div className="bg-white">
-            <div className="relative flex h-[42vh] min-h-[22rem] max-h-[30rem] items-end overflow-hidden">
+            <div className="relative flex h-[30vh]  items-end overflow-hidden">
                 <img
-                    src="/images/hero1.jpg"
+                    src="/images/tree-cream.svg"
                     alt=""
-                    className="absolute inset-0 h-full w-full object-cover object-center"
-                />
-                <div className="absolute inset-0 bg-black/30" />
+                    aria-hidden
+                    className="m-tree pointer-events-none absolute z-10 -bottom-60 right-10 w-1/2 max-w-xl select-none opacity-10"
+                /> 
+                <div className="absolute inset-0 bg-rust" />
                 <div
                     className="pointer-events-none absolute inset-x-0 bottom-0 h-3/4 backdrop-blur-lg"
                     style={{ maskImage: fadeMask, WebkitMaskImage: fadeMask }}
@@ -32,7 +33,7 @@ export default async function ArticlesListPage({
                 <div className="pointer-events-none absolute inset-x-0 bottom-0 h-3/4 bg-gradient-to-t from-black/70 via-black/30 to-transparent" />
 
                 <MaxWidthWrapper className="relative px-6 pb-10 pt-32 md:pb-14">
-                    <h1 className="text-5xl font-semibold text-white md:text-7xl">{t('title')}</h1>
+                    <h1 className="text-white">{t('title')}</h1>
                 </MaxWidthWrapper>
             </div>
 
@@ -43,7 +44,7 @@ export default async function ArticlesListPage({
                             {t('noArticles')}
                         </p>
                     ) : (
-                        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
                             {articles.map((article) => (
                                 <Link
                                     key={article.slug}
