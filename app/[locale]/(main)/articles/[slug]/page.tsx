@@ -47,9 +47,7 @@ export default async function ArticleDetailPage({
                     alt=""
                     className="absolute inset-0 h-full w-full object-cover object-center"
                 />
-
                 <div className="pointer-events-none absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-black/35 to-transparent" />
-
                 <div
                     className="pointer-events-none absolute inset-x-0 bottom-0 h-2/5 backdrop-blur-md"
                     style={{ maskImage: heroMask, WebkitMaskImage: heroMask }}
@@ -101,7 +99,6 @@ export default async function ArticleDetailPage({
                                                     className="absolute inset-0 h-full w-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
                                                 />
                                             )}
-
                                             <div
                                                 className="pointer-events-none absolute inset-x-0 bottom-0 h-3/5 backdrop-blur-lg"
                                                 style={{ maskImage: cardMask, WebkitMaskImage: cardMask }}
@@ -117,8 +114,7 @@ export default async function ArticleDetailPage({
                                                         {article.title}
                                                     </h3>
                                                 </div>
-
-                                                <span className="flex size-11 shrink-0 translate-y-2 items-center justify-center rounded-full border border-white/70 text-white opacity-0 transition-all duration-300 ease-out group-hover:translate-y-0 group-hover:bg-white group-hover:text-primary group-hover:opacity-100 [@media(hover:none)]:translate-y-0 [@media(hover:none)]:opacity-100">
+                                                <span className="flex size-11 shrink-0 translate-y-2 items-center justify-center rounded-full border border-white/70 text-white opacity-0 transition-all duration-300 ease-out group-hover:translate-y-0 group-hover:bg-white group-hover:text-primary group-hover:opacity-100">
                                                     <ArrowUpRight className="size-5" />
                                                 </span>
                                             </div>

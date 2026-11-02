@@ -12,12 +12,12 @@ export default async function ArticlesListPage({
     params: Promise<{ locale: string }>
 }) {
     const { locale } = await params
+    // Utilisation classique et stable de getTranslations avec la locale
     const t = await getTranslations({ locale, namespace: 'ArticlesList' })
-    const articles = await getArticles(locale) // <-- On passe bien la locale ici
+    const articles = await getArticles(locale)
 
     return (
         <div className="bg-white">
-            {/* hero */}
             <div className="relative flex h-[42vh] min-h-[22rem] max-h-[30rem] items-end overflow-hidden">
                 <img
                     src="/images/hero1.jpg"
@@ -25,7 +25,6 @@ export default async function ArticlesListPage({
                     className="absolute inset-0 h-full w-full object-cover object-center"
                 />
                 <div className="absolute inset-0 bg-black/30" />
-
                 <div
                     className="pointer-events-none absolute inset-x-0 bottom-0 h-3/4 backdrop-blur-lg"
                     style={{ maskImage: fadeMask, WebkitMaskImage: fadeMask }}
@@ -37,7 +36,6 @@ export default async function ArticlesListPage({
                 </MaxWidthWrapper>
             </div>
 
-            {/* liste */}
             <div className="">
                 <MaxWidthWrapper className="px-6 py-16">
                     {articles.length === 0 ? (
@@ -59,7 +57,6 @@ export default async function ArticlesListPage({
                                             className="absolute inset-0 h-full w-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
                                         />
                                     )}
-
                                     <div
                                         className="pointer-events-none absolute inset-x-0 bottom-0 h-3/5 backdrop-blur-lg transition-[height] duration-500 ease-out group-hover:h-4/5"
                                         style={{ maskImage: fadeMask, WebkitMaskImage: fadeMask }}
@@ -71,11 +68,9 @@ export default async function ArticlesListPage({
                                             <p className="mb-2 font-brown-rosemary text-base text-goldd">
                                                 {article.date}
                                             </p>
-
                                             <h2 className="line-clamp-3 text-xl font-semibold leading-snug text-white">
                                                 {article.title}
                                             </h2>
-
                                             {article.content[0] && (
                                                 <div className="grid grid-rows-[0fr] opacity-0 transition-all duration-500 ease-out group-hover:grid-rows-[1fr] group-hover:opacity-100">
                                                     <div className="overflow-hidden">
@@ -86,8 +81,7 @@ export default async function ArticlesListPage({
                                                 </div>
                                             )}
                                         </div>
-
-                                        <span className="flex size-12 shrink-0 translate-y-2 items-center justify-center rounded-full border border-white/70 text-white opacity-0 transition-all duration-300 ease-out group-hover:translate-y-0 group-hover:bg-white group-hover:text-primary group-hover:opacity-100 [@media(hover:none)]:translate-y-0 [@media(hover:none)]:opacity-100">
+                                        <span className="flex size-12 shrink-0 translate-y-2 items-center justify-center rounded-full border border-white/70 text-white opacity-0 transition-all duration-300 ease-out group-hover:translate-y-0 group-hover:bg-white group-hover:text-primary group-hover:opacity-100">
                                             <ArrowUpRight className="size-5" />
                                         </span>
                                     </div>
