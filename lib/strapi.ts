@@ -71,7 +71,6 @@ const toArticle = (item: any, locale: string = "fr"): Article => {
     // Support universel Strapi v4 / v5 (avec ou sans .attributes)
     const data = item.attributes ?? item
 
-    // Extraction sécurisée des auteurs
     const rawAuthors = data.authors?.data ?? data.authors ?? []
     const authors: Author[] = Array.isArray(rawAuthors)
         ? rawAuthors.map((author: any) => {
@@ -85,7 +84,6 @@ const toArticle = (item: any, locale: string = "fr"): Article => {
           })
         : []
 
-    // Extraction sécurisée de l'image de couverture
     const coverObj = data.cover?.data ?? data.cover
     const imageUrl = coverObj?.attributes?.url ?? coverObj?.url ?? ""
 
@@ -99,8 +97,22 @@ const toArticle = (item: any, locale: string = "fr"): Article => {
     }
 }
 
-//const POPULATE = "populate[cover]=true&populate[authors][populate][avatar]=true"
-const POPULATE = "populate[cover]=true"
+const POPULATE_FULL = "populate[cover]=true&populate[authors][populate][avatar]=true"
+const POPULATE_BASE = "populate[cover]=true"
+
+// Essaie avec les auteurs, retombe sur la version simple si Strapi refuse
+async function fetchArticles(query: string): Promise<Response> {
+    const full = await fetch(`${STRAPI_URL}/api/articles?${query}&${POPULATE_FULL}`, {
+        next: { revalidate: 0 },
+    })
+    if (full.ok) return full
+
+    console.error("Populate auteurs refusé par Strapi:", full.status, await full.text())
+
+    return fetch(`${STRAPI_URL}/api/articles?${query}&${POPULATE_BASE}`, {
+        next: { revalidate: 0 },
+    })
+}
 
 // Récupère une page d'articles
 export async function getArticlesPage(
@@ -114,9 +126,8 @@ export async function getArticlesPage(
     }
 
     try {
-        const res = await fetch(
-            `${STRAPI_URL}/api/articles?${POPULATE}&locale=${locale}&sort=publishedAt:desc&pagination[page]=${page}&pagination[pageSize]=${pageSize}`,
-            { next: { revalidate: 0 } }
+        const res = await fetchArticles(
+            `locale=${locale}&sort=publishedAt:desc&pagination[page]=${page}&pagination[pageSize]=${pageSize}`
         )
         if (!res.ok) {
             console.error("Erreur HTTP getArticlesPage:", res.status)
@@ -151,9 +162,8 @@ export async function getRecentArticles(locale: string = "fr", limit: number = 4
 export async function getArticleBySlug(slug: string, locale: string = "fr"): Promise<Article | null> {
     try {
         // 1. Essai direct
-        const res = await fetch(
-            `${STRAPI_URL}/api/articles?filters[slug][$eq]=${encodeURIComponent(slug)}&locale=${locale}&${POPULATE}`,
-            { next: { revalidate: 0 } }
+        const res = await fetchArticles(
+            `filters[slug][$eq]=${encodeURIComponent(slug)}&locale=${locale}`
         )
         if (res.ok) {
             const json = await res.json()
@@ -175,9 +185,8 @@ export async function getArticleBySlug(slug: string, locale: string = "fr"): Pro
 
         const documentId = baseItem.documentId ?? baseItem.id
 
-        const targetRes = await fetch(
-            `${STRAPI_URL}/api/articles?filters[documentId][$eq]=${documentId}&locale=${locale}&${POPULATE}`,
-            { next: { revalidate: 0 } }
+        const targetRes = await fetchArticles(
+            `filters[documentId][$eq]=${documentId}&locale=${locale}`
         )
         if (!targetRes.ok) return null
         const targetJson = await targetRes.json()
