@@ -105,7 +105,9 @@
   },
   "ArticlesList": {
     "title": "News",
-    "noArticles": "No news at the moment."
+    "noArticles": "No news at the moment.",
+    "previous": "Previous page",
+    "next": "Next page"
   },
   "ArticleDetail": {
     "backToArticles": "All news",

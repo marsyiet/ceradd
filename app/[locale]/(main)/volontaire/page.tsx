@@ -64,7 +64,7 @@ const ApplyForm = () => {
         <div className='relative min-h-dvh w-full overflow-hidden'>
             <div
                 className='absolute inset-0 bg-cover bg-center'
-                style={{ backgroundImage: "url('/images/communaute.jpg')" }}
+                style={{ backgroundImage: "url('/images/communaute.webp')" }}
             />
             <div className='absolute inset-0 bg-primary/50' />
 

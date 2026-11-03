@@ -1,22 +1,185 @@
+import { Suspense } from 'react'
 import MaxWidthWrapper from '@/components/custom/max-width-wrapper'
 import Link from 'next/link'
-import { ArrowUpRight } from 'lucide-react'
-import { getArticles } from '@/lib/strapi'
+import { redirect } from 'next/navigation'
+import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react'
+import { getArticlesPage } from '@/lib/strapi'
 import { getTranslations } from 'next-intl/server'
 
+const PAGE_SIZE = 9
 const fadeMask = 'linear-gradient(to top, black 40%, transparent 100%)'
+
+const getPageList = (current: number, total: number): (number | 'dots')[] => {
+    if (total <= 7) return Array.from({ length: total }, (_, i) => i + 1)
+
+    const sorted = Array.from(new Set([1, total, current - 1, current, current + 1]))
+        .filter((p) => p >= 1 && p <= total)
+        .sort((a, b) => a - b)
+
+    const result: (number | 'dots')[] = []
+    sorted.forEach((p, i) => {
+        if (i > 0 && p - sorted[i - 1] > 1) result.push('dots')
+        result.push(p)
+    })
+    return result
+}
+
+const ArticlesGridSkeleton = () => (
+    <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {Array.from({ length: 6 }).map((_, i) => (
+            <div
+                key={i}
+                className="relative aspect-[4/5] animate-pulse overflow-hidden rounded-xl bg-primary/10"
+            >
+                <div className="absolute inset-x-0 bottom-0 flex flex-col gap-3 p-6">
+                    <div className="h-4 w-1/3 rounded bg-primary/15" />
+                    <div className="h-5 w-full rounded bg-primary/15" />
+                    <div className="h-5 w-2/3 rounded bg-primary/15" />
+                </div>
+            </div>
+        ))}
+    </div>
+)
+
+async function ArticlesGrid({ locale, page }: { locale: string; page: number }) {
+    const t = await getTranslations({ locale, namespace: 'ArticlesList' })
+    const { articles, pagination } = await getArticlesPage(locale, page, PAGE_SIZE)
+
+    if (pagination.pageCount > 0 && page > pagination.pageCount) {
+        redirect(`/${locale}/articles?page=${pagination.pageCount}`)
+    }
+
+    if (articles.length === 0) {
+        return (
+            <p className="rounded-xl bg-primary/5 p-10 text-center text-primary/60">
+                {t('noArticles')}
+            </p>
+        )
+    }
+
+    const pages = getPageList(pagination.page, pagination.pageCount)
+    const hrefFor = (n: number) => `/${locale}/articles?page=${n}`
+    const hasPrev = pagination.page > 1
+    const hasNext = pagination.page < pagination.pageCount
+
+    const arrowClass =
+        'flex size-10 items-center justify-center rounded-full border border-primary/20 text-primary transition-colors'
+
+    return (
+        <>
+            <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                {articles.map((article) => (
+                    <Link
+                        key={article.slug}
+                        href={`/${locale}/articles/${article.slug}`}
+                        className="group relative block aspect-[4/5] overflow-hidden rounded-xl bg-primary/10"
+                    >
+                        {article.image && (
+                            <img
+                                src={article.image}
+                                alt={article.title}
+                                className="absolute inset-0 h-full w-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
+                            />
+                        )}
+                        <div
+                            className="pointer-events-none absolute inset-x-0 bottom-0 h-3/5 backdrop-blur-lg transition-[height] duration-500 ease-out group-hover:h-4/5"
+                            style={{ maskImage: fadeMask, WebkitMaskImage: fadeMask }}
+                        />
+                        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-3/5 bg-gradient-to-t from-black/80 via-black/40 to-transparent transition-[height] duration-500 ease-out group-hover:h-4/5" />
+
+                        <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-6">
+                            <div className="min-w-0">
+                                <p className="mb-2 font-brown-rosemary text-base text-goldd">
+                                    {article.date}
+                                </p>
+                                <h2 className="line-clamp-3 text-xl font-semibold leading-snug text-white">
+                                    {article.title}
+                                </h2>
+                                {article.content[0] && (
+                                    <div className="grid grid-rows-[0fr] opacity-0 transition-all duration-500 ease-out group-hover:grid-rows-[1fr] group-hover:opacity-100">
+                                        <div className="overflow-hidden">
+                                            <p className="line-clamp-3 pt-3 text-base leading-relaxed text-white/85">
+                                                {article.content[0]}
+                                            </p>
+                                        </div>
+                                    </div>
+                                )}
+                            </div>
+                            <span className="flex size-12 shrink-0 translate-y-2 items-center justify-center rounded-full border border-white/70 text-white opacity-0 transition-all duration-300 ease-out group-hover:translate-y-0 group-hover:bg-white group-hover:text-primary group-hover:opacity-100">
+                                <ArrowUpRight className="size-5" />
+                            </span>
+                        </div>
+                    </Link>
+                ))}
+            </div>
+
+            {pagination.pageCount > 1 && (
+                <nav className="mt-12 flex items-center justify-center gap-2" aria-label="Pagination">
+                    {hasPrev ? (
+                        <Link
+                            href={hrefFor(pagination.page - 1)}
+                            aria-label={t('previous')}
+                            className={`${arrowClass} hover:bg-primary/10`}
+                        >
+                            <ArrowLeft className="size-4" />
+                        </Link>
+                    ) : (
+                        <span aria-disabled className={`${arrowClass} opacity-40`}>
+                            <ArrowLeft className="size-4" />
+                        </span>
+                    )}
+
+                    {pages.map((p, i) =>
+                        p === 'dots' ? (
+                            <span key={`dots-${i}`} className="px-1 text-primary/50">
+                                …
+                            </span>
+                        ) : (
+                            <Link
+                                key={p}
+                                href={hrefFor(p)}
+                                aria-current={p === pagination.page ? 'page' : undefined}
+                                className={`flex size-10 items-center justify-center rounded-full text-sm font-medium transition-colors ${
+                                    p === pagination.page
+                                        ? 'bg-primary text-white'
+                                        : 'border border-primary/20 text-primary hover:bg-primary/10'
+                                }`}
+                            >
+                                {p}
+                            </Link>
+                        )
+                    )}
+
+                    {hasNext ? (
+                        <Link
+                            href={hrefFor(pagination.page + 1)}
+                            aria-label={t('next')}
+                            className={`${arrowClass} hover:bg-primary/10`}
+                        >
+                            <ArrowRight className="size-4" />
+                        </Link>
+                    ) : (
+                        <span aria-disabled className={`${arrowClass} opacity-40`}>
+                            <ArrowRight className="size-4" />
+                        </span>
+                    )}
+                </nav>
+            )}
+        </>
+    )
+}
 
 export default async function ArticlesListPage({
     params,
+    searchParams,
 }: {
     params: Promise<{ locale: string }>
+    searchParams: Promise<{ page?: string }>
 }) {
     const { locale } = await params
-    // Utilisation classique et stable de getTranslations avec la locale
+    const { page } = await searchParams
+    const currentPage = Math.max(1, parseInt(page ?? '1', 10) || 1)
     const t = await getTranslations({ locale, namespace: 'ArticlesList' })
-    const articles = await getArticles(locale)
-
-    console.log(articles)
 
     return (
         <div className="bg-white">
@@ -26,7 +189,7 @@ export default async function ArticlesListPage({
                     alt=""
                     aria-hidden
                     className="m-tree pointer-events-none absolute z-10 -bottom-60 right-10 w-1/2 max-w-xl select-none opacity-10"
-                /> 
+                />
                 <div className="absolute inset-0 bg-rust" />
                 <div
                     className="pointer-events-none absolute inset-x-0 bottom-0 h-3/4 backdrop-blur-lg"
@@ -39,61 +202,11 @@ export default async function ArticlesListPage({
                 </MaxWidthWrapper>
             </div>
 
-            <div className="">
-                <MaxWidthWrapper className="px-6 py-16">
-                    {articles.length === 0 ? (
-                        <p className="rounded-xl bg-primary/5 p-10 text-center text-primary/60">
-                            {t('noArticles')}
-                        </p>
-                    ) : (
-                        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-                            {articles.map((article) => (
-                                <Link
-                                    key={article.slug}
-                                    href={`/${locale}/articles/${article.slug}`}
-                                    className="group relative block aspect-[4/5] overflow-hidden rounded-xl bg-primary/10"
-                                >
-                                    {article.image && (
-                                        <img
-                                            src={article.image}
-                                            alt={article.title}
-                                            className="absolute inset-0 h-full w-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
-                                        />
-                                    )}
-                                    <div
-                                        className="pointer-events-none absolute inset-x-0 bottom-0 h-3/5 backdrop-blur-lg transition-[height] duration-500 ease-out group-hover:h-4/5"
-                                        style={{ maskImage: fadeMask, WebkitMaskImage: fadeMask }}
-                                    />
-                                    <div className="pointer-events-none absolute inset-x-0 bottom-0 h-3/5 bg-gradient-to-t from-black/80 via-black/40 to-transparent transition-[height] duration-500 ease-out group-hover:h-4/5" />
-
-                                    <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-6">
-                                        <div className="min-w-0">
-                                            <p className="mb-2 font-brown-rosemary text-base text-goldd">
-                                                {article.date}
-                                            </p>
-                                            <h2 className="line-clamp-3 text-xl font-semibold leading-snug text-white">
-                                                {article.title}
-                                            </h2>
-                                            {article.content[0] && (
-                                                <div className="grid grid-rows-[0fr] opacity-0 transition-all duration-500 ease-out group-hover:grid-rows-[1fr] group-hover:opacity-100">
-                                                    <div className="overflow-hidden">
-                                                        <p className="line-clamp-3 pt-3 text-base leading-relaxed text-white/85">
-                                                            {article.content[0]}
-                                                        </p>
-                                                    </div>
-                                                </div>
-                                            )}
-                                        </div>
-                                        <span className="flex size-12 shrink-0 translate-y-2 items-center justify-center rounded-full border border-white/70 text-white opacity-0 transition-all duration-300 ease-out group-hover:translate-y-0 group-hover:bg-white group-hover:text-primary group-hover:opacity-100">
-                                            <ArrowUpRight className="size-5" />
-                                        </span>
-                                    </div>
-                                </Link>
-                            ))}
-                        </div>
-                    )}
-                </MaxWidthWrapper>
-            </div>
+            <MaxWidthWrapper className="px-6 py-16">
+                <Suspense key={currentPage} fallback={<ArticlesGridSkeleton />}>
+                    <ArticlesGrid locale={locale} page={currentPage} />
+                </Suspense>
+            </MaxWidthWrapper>
         </div>
     )
 }

@@ -21,7 +21,7 @@ const Timeline = () => {
         { icon: Sprout, key: "creation", image: "/logos/ceradd.jpg" },
         { icon: Scale, key: "legal", image: "/images/droit.jpg" },
         { icon: Rocket, key: "plan", image: "/images/plan-action.jpg" },
-        { icon: Users, key: "community", image: "/images/communaute.jpg" },
+        { icon: Users, key: "community", image: "/images/communaute.webp" },
     ]
 
     useEffect(() => {

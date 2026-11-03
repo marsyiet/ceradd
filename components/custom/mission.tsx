@@ -134,7 +134,7 @@ const Mission = () => {
                         <div className="relative">
                             <div className="m-image relative aspect-[4/5] w-full overflow-hidden rounded-xl md:aspect-[5/6]">
                                 <img
-                                    src="/images/4.jpg"
+                                    src="/images/4.webp"
                                     alt=""
                                     className="m-img absolute inset-0 h-full w-full object-cover object-center"
                                 />

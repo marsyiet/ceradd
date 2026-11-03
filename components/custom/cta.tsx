@@ -31,9 +31,9 @@ const CtaVolunteer = () => {
                     {/* image nette */}
                     <div className="relative order-1 min-h-64 md:order-2 md:col-span-2">
                         <img
-                            src="/images/3.jpg"
+                            src="/images/3.webp"
                             alt=""
-                            className="absolute inset-0 h-full w-full object-cover object-center"
+                            className="absolute h-full w-full object-cover object-center"
                         />
                     </div>
                 </div>

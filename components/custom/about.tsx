@@ -34,7 +34,7 @@ const About = () => {
                     <div className="group relative md:col-span-2 md:row-span-2 min-h-[26rem] overflow-hidden rounded-xl text-cream">
                         <div
                             className="absolute inset-0 bg-cover bg-center transition-transform duration-700 ease-out group-hover:scale-105"
-                            style={{ backgroundImage: "url('/images/volunteer.jpg')" }}
+                            style={{ backgroundImage: "url('/images/volunteer.webp')" }}
                         />
                         <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/25 to-transparent" />
                         <div className="relative flex h-full flex-col justify-between p-8">

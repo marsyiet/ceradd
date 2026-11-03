@@ -2,12 +2,21 @@ import MaxWidthWrapper from '@/components/custom/max-width-wrapper'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { ArrowLeft, ArrowUpRight } from 'lucide-react'
-import { getArticleBySlug, getArticles, strapiMedia } from '@/lib/strapi'
+import { getArticleBySlug, getRecentArticles } from '@/lib/strapi'
 import { getTranslations } from 'next-intl/server'
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
 
 const heroMask = 'linear-gradient(to top, black 30%, transparent 100%)'
 const cardMask = 'linear-gradient(to top, black 40%, transparent 100%)'
+
+const getInitials = (name: string) =>
+    name
+        .split(' ')
+        .filter(Boolean)
+        .map((n) => n[0])
+        .join('')
+        .toUpperCase()
+        .slice(0, 2)
 
 export async function generateMetadata({
     params,
@@ -33,7 +42,7 @@ export default async function ArticleDetailPage({
 
     const [current, all] = await Promise.all([
         getArticleBySlug(slug, locale),
-        getArticles(locale),
+        getRecentArticles(locale),
     ])
 
     if (!current) notFound()
@@ -57,37 +66,31 @@ export default async function ArticleDetailPage({
 
                 <MaxWidthWrapper className="relative px-6 pb-8 pt-36 md:pb-12">
                     <p className="mb-2 font-brown-rosemary text-base text-cream md:text-lg">{current.date}</p>
-                    <h1 className="max-w-3xl text-2xl font-semibold leading-snug text-white md:text-4xl mb-4">
+                    <h1 className="max-w-3xl text-2xl font-semibold leading-snug text-white md:text-4xl">
                         {current.title}
                     </h1>
-
-                    {/* Section Auteurs (Avatar Shadcn + Nom) */}
-                    {current.authors && current.authors.length > 0 && (
-                        <div className="flex flex-wrap items-center gap-4 mt-4">
-                            {current.authors.map((author: any, idx: number) => {
-                                const authorName = author.name ?? author.attributes?.name ?? "CERADD"
-                                const authorAvatar = strapiMedia(author.avatar?.url ?? author.attributes?.avatar?.data?.attributes?.url)
-                                const initials = authorName
-                                    .split(' ')
-                                    .map((n: string) => n[0])
-                                    .join('')
-                                    .toUpperCase()
-                                    .slice(0, 2)
-
-                                return (
-                                    <div key={idx} className="flex items-center gap-3 bg-black/30 backdrop-blur-md px-3 py-1.5 rounded-full border border-white/15">
-                                        <Avatar className="size-8 border border-white/20">
-                                            <AvatarImage src={authorAvatar} alt={authorName} />
-                                            <AvatarFallback className="bg-primary text-white text-xs">{initials}</AvatarFallback>
-                                        </Avatar>
-                                        <span className="text-sm font-medium text-white">{authorName}</span>
-                                    </div>
-                                )
-                            })}
-                        </div>
-                    )}
                 </MaxWidthWrapper>
             </div>
+
+            {current.authors.length > 0 && (
+                <div className="border-b border-neutral-200">
+                    <MaxWidthWrapper className="px-6">
+                        <div className="flex flex-wrap items-center gap-x-8 gap-y-4 py-5">
+                            {current.authors.map((author, idx) => (
+                                <div key={idx} className="flex items-center gap-3">
+                                    <Avatar className="size-10">
+                                        <AvatarImage src={author.avatar || undefined} alt={author.name} />
+                                        <AvatarFallback className="bg-primary text-xs text-white">
+                                            {getInitials(author.name)}
+                                        </AvatarFallback>
+                                    </Avatar>
+                                    <span className="text-sm font-medium text-neutral-700">{author.name}</span>
+                                </div>
+                            ))}
+                        </div>
+                    </MaxWidthWrapper>
+                </div>
+            )}
 
             <div className="pb-24 pt-10 md:pt-12">
                 <MaxWidthWrapper className="px-6">

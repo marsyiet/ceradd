@@ -105,7 +105,9 @@
   },
   "ArticlesList": {
     "title": "Actualités",
-    "noArticles": "Aucune actualité pour le moment."
+    "noArticles": "Aucune actualité pour le moment.",
+    "previous": "Page précédente",
+    "next": "Page suivante"
   },
   "ArticleDetail": {
     "backToArticles": "Toutes les actualités",

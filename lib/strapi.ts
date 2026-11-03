@@ -14,6 +14,18 @@ export type Article = {
     authors: Author[]
 }
 
+export type Pagination = {
+    page: number
+    pageSize: number
+    pageCount: number
+    total: number
+}
+
+export type ArticlesPage = {
+    articles: Article[]
+    pagination: Pagination
+}
+
 export function strapiMedia(url?: string) {
     if (!url) return ""
     return url.startsWith("http") ? url : `${STRAPI_URL}${url}`
@@ -65,16 +77,17 @@ const toArticle = (item: any, locale: string = "fr"): Article => {
         ? rawAuthors.map((author: any) => {
               const attr = author.attributes ?? author
               const avatarObj = attr.avatar?.data ?? attr.avatar
+              const avatarAttr = avatarObj?.attributes ?? avatarObj
               return {
                   name: attr.name ?? "",
-                  avatar: strapiMedia(avatarObj?.url),
+                  avatar: strapiMedia(avatarAttr?.url),
               }
           })
         : []
 
     // Extraction sécurisée de l'image de couverture
     const coverObj = data.cover?.data ?? data.cover
-    const imageUrl = coverObj?.url ?? ""
+    const imageUrl = coverObj?.attributes?.url ?? coverObj?.url ?? ""
 
     return {
         slug: data.slug ?? "",
@@ -86,27 +99,51 @@ const toArticle = (item: any, locale: string = "fr"): Article => {
     }
 }
 
-// On retire temporairement le populate des auteurs pour que les articles s'affichent à nouveau sans erreur 400
-const POPULATE = "populate[cover]=true"
+const POPULATE = "populate[cover]=true&populate[authors][populate][avatar]=true"
 
-// Récupère tous les articles
-export async function getArticles(locale: string = "fr"): Promise<Article[]> {
+// Récupère une page d'articles
+export async function getArticlesPage(
+    locale: string = "fr",
+    page: number = 1,
+    pageSize: number = 9
+): Promise<ArticlesPage> {
+    const empty: ArticlesPage = {
+        articles: [],
+        pagination: { page, pageSize, pageCount: 0, total: 0 },
+    }
+
     try {
         const res = await fetch(
-            `${STRAPI_URL}/api/articles?${POPULATE}&locale=${locale}&sort=publishedAt:desc`,
-            { next: { revalidate: 0 } } // 0 pour forcer le rafraîchissement immédiat pendant les tests
+            `${STRAPI_URL}/api/articles?${POPULATE}&locale=${locale}&sort=publishedAt:desc&pagination[page]=${page}&pagination[pageSize]=${pageSize}`,
+            { next: { revalidate: 0 } }
         )
         if (!res.ok) {
-            console.error("Erreur HTTP getArticles:", res.status)
-            return []
+            console.error("Erreur HTTP getArticlesPage:", res.status)
+            return empty
         }
         const json = await res.json()
         const items = json.data ?? []
-        return items.map((item: any) => toArticle(item, locale))
+        const meta = json.meta?.pagination
+
+        return {
+            articles: items.map((item: any) => toArticle(item, locale)),
+            pagination: {
+                page: meta?.page ?? page,
+                pageSize: meta?.pageSize ?? pageSize,
+                pageCount: meta?.pageCount ?? 1,
+                total: meta?.total ?? items.length,
+            },
+        }
     } catch (e) {
-        console.error("Erreur getArticles:", e)
-        return []
+        console.error("Erreur getArticlesPage:", e)
+        return empty
     }
+}
+
+// Récupère les derniers articles
+export async function getRecentArticles(locale: string = "fr", limit: number = 4): Promise<Article[]> {
+    const { articles } = await getArticlesPage(locale, 1, limit)
+    return articles
 }
 
 // Récupère un article par son slug et sa locale
