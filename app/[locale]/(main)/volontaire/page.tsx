@@ -1,21 +1,63 @@
 "use client"
 
 import React, { useRef, useState } from 'react'
-import { ArrowRight, Upload } from 'lucide-react'
+import { ArrowRight, Loader2, Upload } from 'lucide-react'
 import MaxWidthWrapper from '@/components/custom/max-width-wrapper'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { useTranslations } from 'next-intl'
 
+const MAX_SIZE = 5 * 1024 * 1024
+
+type Status = 'idle' | 'loading' | 'success' | 'error' | 'rate_limited' | 'invalid_file'
+
 const ApplyForm = () => {
     const t = useTranslations('ApplyForm')
     const fileInputRef = useRef<HTMLInputElement>(null)
+    const startedAt = useRef(Date.now())
     const [fileName, setFileName] = useState<string | null>(null)
+    const [status, setStatus] = useState<Status>('idle')
 
-    const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+    const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault()
-        const formData = new FormData(e.currentTarget)
-        // TODO: envoyer formData à l'API
+        if (status === 'loading') return
+
+        const form = e.currentTarget
+        const formData = new FormData(form)
+
+        const file = formData.get('cv')
+        if (!(file instanceof File) || file.size > MAX_SIZE) {
+            setStatus('invalid_file')
+            return
+        }
+
+        formData.set('ts', String(startedAt.current))
+        setStatus('loading')
+
+        try {
+            const res = await fetch('/api/apply', { method: 'POST', body: formData })
+            if (res.ok) {
+                form.reset()
+                setFileName(null)
+                startedAt.current = Date.now()
+                setStatus('success')
+            } else if (res.status === 429) {
+                setStatus('rate_limited')
+            } else if (res.status === 400) {
+                setStatus('invalid_file')
+            } else {
+                setStatus('error')
+            }
+        } catch {
+            setStatus('error')
+        }
+    }
+
+    const messages: Record<Exclude<Status, 'idle' | 'loading'>, string> = {
+        success: t('successMessage'),
+        error: t('errorMessage'),
+        rate_limited: t('rateLimitMessage'),
+        invalid_file: t('invalidFileMessage'),
     }
 
     return (
@@ -41,6 +83,7 @@ const ApplyForm = () => {
                             <Input
                                 name='nom'
                                 type='text'
+                                maxLength={100}
                                 placeholder={t('namePlaceholder')}
                                 required
                                 className='h-11 rounded-md border-border bg-white text-sm shadow-none focus-visible:ring-1 focus-visible:ring-primary'
@@ -48,6 +91,7 @@ const ApplyForm = () => {
                             <Input
                                 name='prenom'
                                 type='text'
+                                maxLength={100}
                                 placeholder={t('firstNamePlaceholder')}
                                 required
                                 className='h-11 rounded-md border-border bg-white text-sm shadow-none focus-visible:ring-1 focus-visible:ring-primary'
@@ -57,10 +101,16 @@ const ApplyForm = () => {
                         <Input
                             name='email'
                             type='email'
+                            maxLength={200}
                             placeholder={t('emailPlaceholder')}
                             required
                             className='h-11 rounded-md border-border bg-white text-sm shadow-none focus-visible:ring-1 focus-visible:ring-primary'
                         />
+
+                        {/* Honeypot : invisible pour les humains */}
+                        <div aria-hidden='true' className='absolute -left-[9999px] h-0 w-0 overflow-hidden'>
+                            <input name='website' type='text' tabIndex={-1} autoComplete='off' />
+                        </div>
 
                         <div>
                             <input
@@ -83,9 +133,29 @@ const ApplyForm = () => {
                             </Button>
                         </div>
 
-                        <Button type='submit' variant='fill' className='h-11 w-full rounded-md'>
-                            {t('submitButton')}
-                            <ArrowRight className='ml-2 h-4 w-4' />
+                        {status !== 'idle' && status !== 'loading' && (
+                            <p
+                                role='status'
+                                className={`text-sm ${status === 'success' ? 'text-green-700' : 'text-red-600'}`}
+                            >
+                                {messages[status]}
+                            </p>
+                        )}
+
+                        <Button
+                            type='submit'
+                            variant='fill'
+                            disabled={status === 'loading'}
+                            className='h-11 w-full rounded-md'
+                        >
+                            {status === 'loading' ? (
+                                <Loader2 className='h-4 w-4 animate-spin' />
+                            ) : (
+                                <>
+                                    {t('submitButton')}
+                                    <ArrowRight className='ml-2 h-4 w-4' />
+                                </>
+                            )}
                         </Button>
                     </form>
                 </div>

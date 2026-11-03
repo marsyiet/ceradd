@@ -35,7 +35,7 @@ export default async function ArticlesListPage({
                 <div className="pointer-events-none absolute inset-x-0 bottom-0 h-3/4 bg-gradient-to-t from-black/70 via-black/30 to-transparent" />
 
                 <MaxWidthWrapper className="relative px-6 pb-10 pt-32 md:pb-14">
-                    <h1 className="text-white">{t('title')}</h1>
+                    <h3 className="text-white">{t('title')}</h3>
                 </MaxWidthWrapper>
             </div>
 

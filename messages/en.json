@@ -97,7 +97,11 @@
     "firstNamePlaceholder": "First name",
     "emailPlaceholder": "Email address",
     "uploadButton": "Upload my CV",
-    "submitButton": "Apply"
+    "submitButton": "Apply",
+    "successMessage": "Your application has been sent. Thank you!",
+    "errorMessage": "Something went wrong. Please try again later.",
+    "rateLimitMessage": "Too many attempts. Please try again in an hour.",
+    "invalidFileMessage": "Invalid file or information. Use a PDF, DOC or DOCX file of 5 MB maximum."
   },
   "ArticlesList": {
     "title": "News",

@@ -32,13 +32,13 @@ export const team: TeamMember[] = [
         fr: {
             name: "Valentin Yoahn Ngandongo Ayissi",
             role: "Coordonnateur adjoint",
-            bio: "Il assiste la Coordonnatrice générale dans la planification, la mise en œuvre et la supervision des activités scientifiques, techniques et administratives. Chercheur en sociologie urbaine, il travaille notamment sur les villes intelligentes, la gouvernance urbaine, la mobilité et l’aménagement des territoires. Il dispose également d’une formation en développement et management des projets.",
+            bio: "Valentin Yoahn NGANDONGO AYISSI est le Coordonnateur adjoint du CERADD, où il assiste la Coordonnatrice générale dans la planification, la mise en œuvre et la supervision des activités scientifiques, techniques et administratives.\n\nSes travaux de recherche s'inscrivent principalement dans le domaine de la sociologie urbaine, avec un intérêt particulier pour les villes intelligentes, la gouvernance urbaine, la mobilité, l'aménagement et le développement des territoires. À cette expertise sociologique s'ajoutent une formation et des travaux de recherche en développement et management de projets.\n\nCe double profil, à la fois scientifique et opérationnel, lui permet de mettre la recherche et l'expertise au service de l'action. Il accorde une importance particulière à la valorisation des données territoriales, à l'innovation, à la participation des acteurs locaux et à la production de solutions adaptées aux réalités des territoires africains, dans une perspective de développement durable."
         },
         en: {
             name: "Valentin Yoahn Ngandongo Ayissi",
             role: "Deputy Coordinator",
-            bio: "He assists the General Coordinator in planning, implementing, and monitoring scientific, technical, and administrative activities. A researcher in urban sociology, his focus includes smart cities, urban governance, mobility, and spatial planning. He also holds specialized training in project development and management.",
-        },
+            bio: "Valentin Yoahn NGANDONGO AYISSI is the Deputy Coordinator of CERADD, where he assists the General Coordinator in planning, implementing, and overseeing scientific, technical, and administrative activities.\n\nHis research primarily focuses on urban sociology, with particular interest in smart cities, urban governance, mobility, spatial planning, and territorial development. His sociological expertise is complemented by academic training and research in project development and management.\n\nHis combined scientific and operational background enables him to effectively translate research and expertise into action. He places particular emphasis on the use of real territorial data, innovation, local stakeholder participation, and the development of solutions tailored to the realities of African territories, with a focus on sustainable development."
+        }
     },
     {
         slug: "carine-laure-alima-oloua",

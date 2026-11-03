@@ -97,7 +97,11 @@
     "firstNamePlaceholder": "Prénom",
     "emailPlaceholder": "Adresse email",
     "uploadButton": "Importer mon CV",
-    "submitButton": "Postuler"
+    "submitButton": "Postuler",
+    "successMessage": "Votre candidature a bien été envoyée. Merci !",
+    "errorMessage": "Une erreur est survenue. Veuillez réessayer plus tard.",
+    "rateLimitMessage": "Trop de tentatives. Veuillez réessayer dans une heure.",
+    "invalidFileMessage": "Fichier ou informations invalides. Utilisez un PDF, DOC ou DOCX de 5 Mo maximum."
   },
   "ArticlesList": {
     "title": "Actualités",

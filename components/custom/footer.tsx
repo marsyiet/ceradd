@@ -1,6 +1,6 @@
 import React from "react"
 import Link from "next/link"
-import { FaInstagram, FaLinkedinIn, FaFacebookF } from "react-icons/fa"
+import { FaInstagram, FaLinkedinIn, FaFacebookF, FaWhatsapp } from "react-icons/fa"
 import { ArrowUpRight, Mail, Phone } from "lucide-react"
 import MaxWidthWrapper from "./max-width-wrapper"
 import { useTranslations } from "next-intl"
@@ -19,10 +19,11 @@ const Footer = () => {
     const socialLinks = [
         { label: "Instagram", href: "https://www.instagram.com/centre_detude_et_de_recherche?mdxt=MTM2aW8zYThuYWI2aA==", icon: FaInstagram },
         { label: "Facebook", href: "https://www.facebook.com/share/1E1cfMN1UN/?mibextid=wwXIfr", icon: FaFacebookF },
+        { label: "WhatsApp", href: "https://whatsapp.com/channel/0029VbALeBxFMqrb2qIJvT1P", icon: FaWhatsapp },
     ]
 
     const contactLinks = [
-        { label: "contact@ceradd.org", href: "mailto:contact@ceradd.org", icon: Mail },
+        { label: "ceraddcmr@gmail.com", href: "mailto:ceraddcmr@gmail.com", icon: Mail },
         { label: "+237 6 96 38 64 08", href: "tel:+237696386408", icon: Phone },
         { label: "+237 695 26 90 76", href: "tel:+237695269076", icon: Phone },
     ]
