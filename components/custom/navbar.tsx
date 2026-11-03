@@ -92,7 +92,7 @@ const Navbar = ({ className, effect = false }: NavbarProps) => {
                             />
                         )}
 
-                        <a href="/volontaire">
+                        <a href={`/${locale}/volontaire`}>
                             <Button
                                 size={"sm"}
                                 variant={showWhite ? "default" : "outline"}
@@ -126,7 +126,7 @@ const Navbar = ({ className, effect = false }: NavbarProps) => {
                         <div className='border-t border-primary/10 text-primary'>
                             <MaxWidthWrapper className='py-6 flex flex-col gap-6'>
                                 <Link href="/articles" className='font-medium'>{t('news')}</Link>
-                                <a href="/volontaire">
+                                <a href={`/${locale}/volontaire`}>
                                     <Button size={"sm"} variant={"default"} className='bg-primary text-primary-foreground w-full'>
                                         {t('becomeVolunteer')}
                                     </Button>
