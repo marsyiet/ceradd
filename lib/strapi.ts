@@ -67,22 +67,24 @@ const toParagraphs = (content: any): string[] => {
     return []
 }
 
+const toAuthor = (author: any): Author => {
+    const attr = author.attributes ?? author
+    const avatarObj = attr.avatar?.data ?? attr.avatar
+    const avatarAttr = avatarObj?.attributes ?? avatarObj
+    return {
+        name: attr.name ?? "",
+        avatar: strapiMedia(avatarAttr?.url),
+    }
+}
+
 const toArticle = (item: any, locale: string = "fr"): Article => {
     // Support universel Strapi v4 / v5 (avec ou sans .attributes)
     const data = item.attributes ?? item
 
-    const rawAuthors = data.authors?.data ?? data.authors ?? []
-    const authors: Author[] = Array.isArray(rawAuthors)
-        ? rawAuthors.map((author: any) => {
-              const attr = author.attributes ?? author
-              const avatarObj = attr.avatar?.data ?? attr.avatar
-              const avatarAttr = avatarObj?.attributes ?? avatarObj
-              return {
-                  name: attr.name ?? "",
-                  avatar: strapiMedia(avatarAttr?.url),
-              }
-          })
-        : []
+    // Le champ s'appelle "author" : une relation unique (objet) ou multiple (tableau)
+    const rawAuthor = data.author?.data ?? data.author
+    const authorList = Array.isArray(rawAuthor) ? rawAuthor : rawAuthor ? [rawAuthor] : []
+    const authors: Author[] = authorList.map(toAuthor).filter((a: Author) => a.name)
 
     const coverObj = data.cover?.data ?? data.cover
     const imageUrl = coverObj?.attributes?.url ?? coverObj?.url ?? ""
@@ -97,21 +99,24 @@ const toArticle = (item: any, locale: string = "fr"): Article => {
     }
 }
 
-const POPULATE_FULL = "populate[cover]=true&populate[authors][populate][avatar]=true"
-const POPULATE_BASE = "populate[cover]=true"
+// Du plus complet au plus simple : on prend le premier que Strapi accepte
+const POPULATES = [
+    "populate[cover]=true&populate[author][populate][avatar]=true",
+    "populate[cover]=true&populate[author]=true",
+    "populate[cover]=true",
+]
 
-// Essaie avec les auteurs, retombe sur la version simple si Strapi refuse
 async function fetchArticles(query: string): Promise<Response> {
-    const full = await fetch(`${STRAPI_URL}/api/articles?${query}&${POPULATE_FULL}`, {
-        next: { revalidate: 0 },
-    })
-    if (full.ok) return full
-
-    console.error("Populate auteurs refusé par Strapi:", full.status, await full.text())
-
-    return fetch(`${STRAPI_URL}/api/articles?${query}&${POPULATE_BASE}`, {
-        next: { revalidate: 0 },
-    })
+    let last: Response | null = null
+    for (const populate of POPULATES) {
+        const res = await fetch(`${STRAPI_URL}/api/articles?${query}&${populate}`, {
+            next: { revalidate: 0 },
+        })
+        if (res.ok) return res
+        console.error("Populate refusé par Strapi:", populate, res.status, await res.text())
+        last = res
+    }
+    return last as Response
 }
 
 // Récupère une page d'articles
