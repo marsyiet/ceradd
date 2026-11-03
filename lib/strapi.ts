@@ -99,7 +99,8 @@ const toArticle = (item: any, locale: string = "fr"): Article => {
     }
 }
 
-const POPULATE = "populate[cover]=true&populate[authors][populate][avatar]=true"
+//const POPULATE = "populate[cover]=true&populate[authors][populate][avatar]=true"
+const POPULATE = "populate[cover]=true"
 
 // Récupère une page d'articles
 export async function getArticlesPage(
