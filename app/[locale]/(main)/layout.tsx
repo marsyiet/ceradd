@@ -3,6 +3,8 @@ import Navbar from '@/components/custom/navbar'
 import React from 'react'
 
 const layout = ({ children }: { children: React.ReactNode }) => {
+
+    //layout
     return (
         <div className='relative'>
             <Navbar className="fixed z-50 top-0" />
