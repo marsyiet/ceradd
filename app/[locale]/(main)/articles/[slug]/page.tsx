@@ -72,7 +72,7 @@ export default async function ArticleDetailPage({
                 </MaxWidthWrapper>
             </div>
 
-            <div>
+            <div className="pb-12">
                 <MaxWidthWrapper className="px-6">
                     <Link
                         href={`/${locale}/articles`}
@@ -93,7 +93,7 @@ export default async function ArticleDetailPage({
                                             {getInitials(author.name)}
                                         </AvatarFallback>
                                     </Avatar>
-                                    <span className="font-medium text-neutral-700">{author.name}</span>
+                                    <span className="font-medium text-muted-foreground">{author.name}</span>
                                 </div>
                             ))}
                         </div>
