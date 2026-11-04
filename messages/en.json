@@ -111,6 +111,7 @@
   },
   "ArticleDetail": {
     "backToArticles": "All news",
-    "recentTitle": "Most recent"
+    "recentTitle": "Most recent",
+    "by": "By :"
   }
 }

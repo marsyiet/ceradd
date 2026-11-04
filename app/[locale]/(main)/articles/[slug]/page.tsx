@@ -72,27 +72,7 @@ export default async function ArticleDetailPage({
                 </MaxWidthWrapper>
             </div>
 
-            {current.authors.length > 0 && (
-                <div className="border-b border-neutral-200">
-                    <MaxWidthWrapper className="px-6">
-                        <div className="flex flex-wrap items-center gap-x-8 gap-y-4 py-5">
-                            {current.authors.map((author, idx) => (
-                                <div key={idx} className="flex items-center gap-3">
-                                    <Avatar className="size-10">
-                                        <AvatarImage src={author.avatar || undefined} alt={author.name} />
-                                        <AvatarFallback className="bg-primary text-xs text-white">
-                                            {getInitials(author.name)}
-                                        </AvatarFallback>
-                                    </Avatar>
-                                    <span className="text-sm font-medium text-neutral-700">{author.name}</span>
-                                </div>
-                            ))}
-                        </div>
-                    </MaxWidthWrapper>
-                </div>
-            )}
-
-            <div className="pb-24 pt-10 md:pt-12">
+            <div className="pb-24 pt-5">
                 <MaxWidthWrapper className="px-6">
                     <Link
                         href={`/${locale}/articles`}
@@ -102,7 +82,24 @@ export default async function ArticleDetailPage({
                         {t('backToArticles')}
                     </Link>
 
-                    <div className="mt-10 grid gap-14 lg:grid-cols-[1fr_22rem] lg:gap-20">
+                    {current.authors.length > 0 && (
+                        <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-2">
+                            <span className="text-sm font-semibold text-neutral-500">{t('by')}</span>
+                            {current.authors.map((author, idx) => (
+                                <div key={idx} className="flex items-center gap-2">
+                                    <Avatar className="size-8">
+                                        <AvatarImage src={author.avatar || undefined} alt={author.name} />
+                                        <AvatarFallback className="bg-primary text-xs text-white">
+                                            {getInitials(author.name)}
+                                        </AvatarFallback>
+                                    </Avatar>
+                                    <span className="text-sm font-medium text-neutral-700">{author.name}</span>
+                                </div>
+                            ))}
+                        </div>
+                    )}
+
+                    <div className="mt-8 grid gap-14 lg:grid-cols-[1fr_22rem] lg:gap-20">
                         <article className="flex max-w-3xl flex-col gap-6 text-lg leading-relaxed text-neutral-700 text-justify md:leading-relaxed">
                             {current.content.map((paragraph, i) => (
                                 <p key={i}>{paragraph}</p>
