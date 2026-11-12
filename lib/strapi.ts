@@ -1,4 +1,8 @@
-const STRAPI_URL = process.env.NEXT_PUBLIC_STRAPI_URL ?? process.env.STRAPI_URL ?? "http://localhost:1337"
+
+const STRAPI_URL =
+    process.env.NEXT_PUBLIC_STRAPI_URL ??
+    process.env.STRAPI_URL ??
+    "http://localhost:1337"
 
 export type Author = {
     name: string
@@ -14,6 +18,24 @@ export type Article = {
     authors: Author[]
 }
 
+export type TimelineItem = {
+    event: string
+    date: string
+}
+
+export type Project = {
+    slug: string
+    date: string
+    title: string
+    image: string
+    description: string
+    context: string
+    objectives: string
+    approach: string
+    timeline: TimelineItem[]
+    results: string
+}
+
 export type Pagination = {
     page: number
     pageSize: number
@@ -26,6 +48,11 @@ export type ArticlesPage = {
     pagination: Pagination
 }
 
+export type ProjectsPage = {
+    projects: Project[]
+    pagination: Pagination
+}
+
 export function strapiMedia(url?: string) {
     if (!url) return ""
     return url.startsWith("http") ? url : `${STRAPI_URL}${url}`
@@ -33,11 +60,15 @@ export function strapiMedia(url?: string) {
 
 const formatDate = (iso: string, locale: string = "fr") => {
     if (!iso) return ""
-    return new Date(iso).toLocaleDateString(locale === "en" ? "en-US" : "fr-FR", {
-        day: "numeric",
-        month: "long",
-        year: "numeric",
-    })
+
+    return new Date(iso).toLocaleDateString(
+        locale === "en" ? "en-US" : "fr-FR",
+        {
+            day: "numeric",
+            month: "long",
+            year: "numeric",
+        }
+    )
 }
 
 const nodeText = (node: any): string => {
@@ -71,6 +102,7 @@ const toAuthor = (author: any): Author => {
     const attr = author.attributes ?? author
     const avatarObj = attr.avatar?.data ?? attr.avatar
     const avatarAttr = avatarObj?.attributes ?? avatarObj
+
     return {
         name: attr.name ?? "",
         avatar: strapiMedia(avatarAttr?.url),
@@ -78,16 +110,22 @@ const toAuthor = (author: any): Author => {
 }
 
 const toArticle = (item: any, locale: string = "fr"): Article => {
-    // Support universel Strapi v4 / v5 (avec ou sans .attributes)
     const data = item.attributes ?? item
 
-    // Le champ s'appelle "author" : une relation unique (objet) ou multiple (tableau)
     const rawAuthor = data.author?.data ?? data.author
-    const authorList = Array.isArray(rawAuthor) ? rawAuthor : rawAuthor ? [rawAuthor] : []
-    const authors: Author[] = authorList.map(toAuthor).filter((a: Author) => a.name)
+    const authorList = Array.isArray(rawAuthor)
+        ? rawAuthor
+        : rawAuthor
+          ? [rawAuthor]
+          : []
+
+    const authors: Author[] = authorList
+        .map(toAuthor)
+        .filter((a: Author) => a.name)
 
     const coverObj = data.cover?.data ?? data.cover
-    const imageUrl = coverObj?.attributes?.url ?? coverObj?.url ?? ""
+    const coverAttr = coverObj?.attributes ?? coverObj
+    const imageUrl = coverAttr?.url ?? ""
 
     return {
         slug: data.slug ?? "",
@@ -99,8 +137,47 @@ const toArticle = (item: any, locale: string = "fr"): Article => {
     }
 }
 
-// Du plus complet au plus simple : on prend le premier que Strapi accepte
-const POPULATES = [
+const toProject = (item: any, locale: string = "fr"): Project => {
+    const data = item.attributes ?? item
+
+    const coverObj = data.cover?.data ?? data.cover
+    const coverAttr = coverObj?.attributes ?? coverObj
+
+    const rawTimeline = data.timeline?.data ?? data.timeline ?? []
+
+    return {
+        slug: data.slug ?? "",
+        date: formatDate(data.publishedAt, locale),
+        title: data.title ?? "",
+        image: strapiMedia(coverAttr?.url ?? ""),
+        description: data.description ?? "",
+        context: data.context ?? "",
+        objectives: data.objectives ?? "",
+        approach: data.approach ?? "",
+        timeline: rawTimeline.map((entry: any) => {
+            const item = entry.attributes ?? entry
+
+            return {
+                event: item.event ?? "",
+                date: item.date
+                    ? new Date(`${item.date}T00:00:00`).toLocaleDateString(
+                          locale === "en" ? "en-US" : "fr-FR",
+                          {
+                              day: "numeric",
+                              month: "long",
+                              year: "numeric",
+                          }
+                      )
+                    : "",
+            }
+        }),
+        results: data.results ?? "",
+    }
+}
+
+// Articles
+
+const ARTICLE_POPULATES = [
     "populate[cover]=true&populate[author][populate][avatar]=true",
     "populate[cover]=true&populate[author]=true",
     "populate[cover]=true",
@@ -108,18 +185,30 @@ const POPULATES = [
 
 async function fetchArticles(query: string): Promise<Response> {
     let last: Response | null = null
-    for (const populate of POPULATES) {
-        const res = await fetch(`${STRAPI_URL}/api/articles?${query}&${populate}`, {
-            next: { revalidate: 0 },
-        })
+
+    for (const populate of ARTICLE_POPULATES) {
+        const res = await fetch(
+            `${STRAPI_URL}/api/articles?${query}&${populate}`,
+            {
+                next: { revalidate: 0 },
+            }
+        )
+
         if (res.ok) return res
-        console.error("Populate refusé par Strapi:", populate, res.status, await res.text())
+
+        console.error(
+            "Populate refusé par Strapi:",
+            populate,
+            res.status,
+            await res.text()
+        )
+
         last = res
     }
+
     return last as Response
 }
 
-// Récupère une page d'articles
 export async function getArticlesPage(
     locale: string = "fr",
     page: number = 1,
@@ -134,10 +223,12 @@ export async function getArticlesPage(
         const res = await fetchArticles(
             `locale=${locale}&sort=publishedAt:desc&pagination[page]=${page}&pagination[pageSize]=${pageSize}`
         )
+
         if (!res.ok) {
             console.error("Erreur HTTP getArticlesPage:", res.status)
             return empty
         }
+
         const json = await res.json()
         const items = json.data ?? []
         const meta = json.meta?.pagination
@@ -157,32 +248,38 @@ export async function getArticlesPage(
     }
 }
 
-// Récupère les derniers articles
-export async function getRecentArticles(locale: string = "fr", limit: number = 4): Promise<Article[]> {
+export async function getRecentArticles(
+    locale: string = "fr",
+    limit: number = 4
+): Promise<Article[]> {
     const { articles } = await getArticlesPage(locale, 1, limit)
     return articles
 }
 
-// Récupère un article par son slug et sa locale
-export async function getArticleBySlug(slug: string, locale: string = "fr"): Promise<Article | null> {
+export async function getArticleBySlug(
+    slug: string,
+    locale: string = "fr"
+): Promise<Article | null> {
     try {
-        // 1. Essai direct
         const res = await fetchArticles(
             `filters[slug][$eq]=${encodeURIComponent(slug)}&locale=${locale}`
         )
+
         if (res.ok) {
             const json = await res.json()
+
             if (json.data?.[0]) {
                 return toArticle(json.data[0], locale)
             }
         }
 
-        // 2. Fallback documentId
         const searchRes = await fetch(
             `${STRAPI_URL}/api/articles?filters[slug][$eq]=${encodeURIComponent(slug)}`,
             { next: { revalidate: 0 } }
         )
+
         if (!searchRes.ok) return null
+
         const searchJson = await searchRes.json()
         const baseItem = searchJson.data?.[0]
 
@@ -193,17 +290,104 @@ export async function getArticleBySlug(slug: string, locale: string = "fr"): Pro
         const targetRes = await fetchArticles(
             `filters[documentId][$eq]=${documentId}&locale=${locale}`
         )
+
         if (!targetRes.ok) return null
+
         const targetJson = await targetRes.json()
         const targetItem = targetJson.data?.[0]
 
-        if (targetItem) {
-            return toArticle(targetItem, locale)
-        }
-
-        return null
+        return targetItem ? toArticle(targetItem, locale) : null
     } catch (e) {
         console.error("Erreur getArticleBySlug:", e)
+        return null
+    }
+}
+
+// Projects
+
+export async function getProjectsPage(
+    locale: string = "fr",
+    page: number = 1,
+    pageSize: number = 9
+): Promise<ProjectsPage> {
+    const empty: ProjectsPage = {
+        projects: [],
+        pagination: { page, pageSize, pageCount: 0, total: 0 },
+    }
+
+    try {
+        const query = new URLSearchParams({
+            locale,
+            sort: "publishedAt:desc",
+            "pagination[page]": String(page),
+            "pagination[pageSize]": String(pageSize),
+            "populate[cover]": "true",
+            "populate[timeline]": "*",
+        })
+
+        const res = await fetch(
+            `${STRAPI_URL}/api/projects?${query.toString()}`,
+            {
+                next: { revalidate: 0 },
+            }
+        )
+
+        if (!res.ok) {
+            console.error(
+                "Erreur HTTP getProjectsPage:",
+                res.status,
+                await res.text()
+            )
+            return empty
+        }
+
+        const json = await res.json()
+        const items = json.data ?? []
+        const meta = json.meta?.pagination
+
+        return {
+            projects: items.map((item: any) => toProject(item, locale)),
+            pagination: {
+                page: meta?.page ?? page,
+                pageSize: meta?.pageSize ?? pageSize,
+                pageCount: meta?.pageCount ?? 1,
+                total: meta?.total ?? items.length,
+            },
+        }
+    } catch (e) {
+        console.error("Erreur getProjectsPage:", e)
+        return empty
+    }
+}
+
+export async function getProjectBySlug(
+    slug: string,
+    locale: string = "fr"
+): Promise<Project | null> {
+    try {
+        const query = new URLSearchParams({
+            "filters[slug][$eq]": slug,
+            locale,
+            "populate[cover]": "true",
+            "populate[timeline]": "*",
+        })
+
+        const res = await fetch(
+            `${STRAPI_URL}/api/projects?${query.toString()}`,
+            { next: { revalidate: 0 } }
+        )
+
+        if (!res.ok) {
+            console.error("Erreur HTTP getProjectBySlug:", res.status)
+            return null
+        }
+
+        const json = await res.json()
+        const item = json.data?.[0]
+
+        return item ? toProject(item, locale) : null
+    } catch (e) {
+        console.error("Erreur getProjectBySlug:", e)
         return null
     }
 }

@@ -117,5 +117,11 @@
     "backToArticles": "All news",
     "recentTitle": "Most recent",
     "by": "By :"
+  },
+  "ProjectsList": {
+    "title": "Our projects",
+    "noProjects": "No projects available at the moment.",
+    "previous": "Previous page",
+    "next": "Next page"
   }
 }
