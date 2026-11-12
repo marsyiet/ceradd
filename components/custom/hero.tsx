@@ -6,12 +6,12 @@ import MaxWidthWrapper from './max-width-wrapper'
 import { Button } from '../ui/button'
 import AnimatedText from './animated-text'
 import { ArrowUpRight } from 'lucide-react'
-import { useTranslations } from 'next-intl'
+import { useLocale, useTranslations } from 'next-intl'
 
 const Hero = () => {
     const t = useTranslations('Hero')
     const containerRef = useRef<HTMLDivElement>(null)
-
+    const locale = useLocale()
     const GREEN = "#00000000"
 
     const { scrollYProgress } = useScroll({
@@ -55,7 +55,7 @@ const Hero = () => {
                     </AnimatedText>
 
                     <div className='flex flex-col md:flex-row items-start gap-4'>
-                        <a href="#">
+                        <a href={`/${locale}/projets`}>
                             <Button className={"w-full md:w-fit"}>
                                 {t('discoverProjects')}
                             </Button>

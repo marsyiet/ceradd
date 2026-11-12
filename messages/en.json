@@ -1,6 +1,10 @@
 {
   "Navbar": {
     "news": "News",
+    "publications": "Publications",
+    "reports": "Activity reports",
+    "notes": "Notes de réflexion",
+    "multimedia": "Multimedia",
     "becomeVolunteer": "Become a volunteer",
     "noNews": "No news to display at the moment.",
     "viewMore": "View more",
