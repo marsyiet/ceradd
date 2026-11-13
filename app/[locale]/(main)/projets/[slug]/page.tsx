@@ -47,7 +47,7 @@ export default async function ProjectDetailPage({
 
     return (
         <div className="bg-white">
-            <MaxWidthWrapper className="px-6 pb-16 pt-36">
+            <MaxWidthWrapper className="px-6 pb-16 pt-24">
                 <Link
                     href={`/${locale}/projets`}
                     className="inline-flex items-center gap-2 text-primary transition-colors hover:text-goldd"
