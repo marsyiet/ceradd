@@ -25,7 +25,7 @@ const getPageList = (current: number, total: number): (number | 'dots')[] => {
 }
 
 const ArticlesGridSkeleton = () => (
-    <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+    <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
         {Array.from({ length: 6 }).map((_, i) => (
             <div
                 key={i}
@@ -67,7 +67,7 @@ async function ArticlesGrid({ locale, page }: { locale: string; page: number }) 
 
     return (
         <>
-            <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
                 {articles.map((article) => (
                     <Link
                         key={article.slug}
@@ -92,9 +92,9 @@ async function ArticlesGrid({ locale, page }: { locale: string; page: number }) 
                                 <p className="mb-2 font-brown-rosemary text-base text-goldd">
                                     {article.date}
                                 </p>
-                                <h2 className="line-clamp-3 text-xl font-semibold leading-snug text-white">
+                                <p className="line-clamp-5 w-full font-semibold leading-snug text-white">
                                     {article.title}
-                                </h2>
+                                </p>
                                 {article.content[0] && (
                                     <div className="grid grid-rows-[0fr] opacity-0 transition-all duration-500 ease-out group-hover:grid-rows-[1fr] group-hover:opacity-100">
                                         <div className="overflow-hidden">

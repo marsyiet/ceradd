@@ -1,4 +1,3 @@
-
 const STRAPI_URL =
     process.env.NEXT_PUBLIC_STRAPI_URL ??
     process.env.STRAPI_URL ??
@@ -28,6 +27,7 @@ export type Project = {
     date: string
     title: string
     image: string
+    images: string[]
     description: string
     context: string
     objectives: string
@@ -98,6 +98,16 @@ const toParagraphs = (content: any): string[] => {
     return []
 }
 
+const imageUrls = (media: any): string[] => {
+    const raw = media?.data ?? media
+    const list = Array.isArray(raw) ? raw : raw ? [raw] : []
+
+    return list
+        .map((m: any) => m.attributes ?? m)
+        .filter((m: any) => m?.url && (!m.mime || m.mime.startsWith("image/")))
+        .map((m: any) => strapiMedia(m.url))
+}
+
 const toAuthor = (author: any): Author => {
     const attr = author.attributes ?? author
     const avatarObj = attr.avatar?.data ?? attr.avatar
@@ -140,16 +150,15 @@ const toArticle = (item: any, locale: string = "fr"): Article => {
 const toProject = (item: any, locale: string = "fr"): Project => {
     const data = item.attributes ?? item
 
-    const coverObj = data.cover?.data ?? data.cover
-    const coverAttr = coverObj?.attributes ?? coverObj
-
+    const images = imageUrls(data.cover)
     const rawTimeline = data.timeline?.data ?? data.timeline ?? []
 
     return {
         slug: data.slug ?? "",
         date: formatDate(data.publishedAt, locale),
         title: data.title ?? "",
-        image: strapiMedia(coverAttr?.url ?? ""),
+        image: images[0] ?? "",
+        images,
         description: data.description ?? "",
         context: data.context ?? "",
         objectives: data.objectives ?? "",

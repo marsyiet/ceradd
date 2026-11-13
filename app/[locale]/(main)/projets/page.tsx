@@ -1,8 +1,8 @@
-
 import { Suspense } from 'react'
+import Link from 'next/link'
 import MaxWidthWrapper from '@/components/custom/max-width-wrapper'
 import { redirect } from 'next/navigation'
-import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react'
+import { ArrowLeft, ArrowRight, FolderOpen } from 'lucide-react'
 import { getProjectsPage } from '@/lib/strapi'
 import { getTranslations } from 'next-intl/server'
 
@@ -31,12 +31,13 @@ const ProjectsGridSkeleton = () => (
         {Array.from({ length: 6 }).map((_, i) => (
             <div
                 key={i}
-                className="relative aspect-[4/5] animate-pulse overflow-hidden rounded-xl bg-primary/10"
+                className="flex animate-pulse flex-col gap-5 rounded-xl border border-primary/15 p-6"
             >
-                <div className="absolute inset-x-0 bottom-0 flex flex-col gap-3 p-6">
-                    <div className="h-4 w-1/3 rounded bg-primary/15" />
-                    <div className="h-5 w-full rounded bg-primary/15" />
-                    <div className="h-5 w-2/3 rounded bg-primary/15" />
+                <div className="size-12 rounded-lg bg-primary/10" />
+                <div className="flex flex-col gap-3">
+                    <div className="h-4 w-1/3 rounded bg-primary/10" />
+                    <div className="h-5 w-full rounded bg-primary/10" />
+                    <div className="h-5 w-2/3 rounded bg-primary/10" />
                 </div>
             </div>
         ))}
@@ -77,54 +78,25 @@ async function ProjectsGrid({
         <>
             <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
                 {projects.map((project) => (
-                    <article
+                    <Link
                         key={project.slug}
-                        className="group relative block aspect-[4/5] overflow-hidden rounded-xl bg-primary/10"
+                        href={`/${locale}/projets/${project.slug}`}
+                        className="group flex flex-col gap-5 rounded-xl border border-primary/15 bg-white p-6"
                     >
-                        {project.image && (
-                            <img
-                                src={project.image}
-                                alt={project.title}
-                                className="absolute inset-0 h-full w-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
-                            />
-                        )}
+                        <span className="flex size-12 items-center justify-center rounded-lg bg-primary/5 text-primary transition-colors duration-300 group-hover:bg-primary group-hover:text-white">
+                            <FolderOpen className="size-6" />
+                        </span>
 
-                        <div
-                            className="pointer-events-none absolute inset-x-0 bottom-0 h-3/5 backdrop-blur-lg transition-[height] duration-500 ease-out group-hover:h-4/5"
-                            style={{
-                                maskImage: fadeMask,
-                                WebkitMaskImage: fadeMask,
-                            }}
-                        />
+                        <div className="min-w-0">
+                            <p className="mb-2 font-brown-rosemary text-base text-goldd">
+                                {project.date}
+                            </p>
 
-                        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-3/5 bg-gradient-to-t from-black/80 via-black/40 to-transparent transition-[height] duration-500 ease-out group-hover:h-4/5" />
-
-                        <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-6">
-                            <div className="min-w-0">
-                                <p className="mb-2 font-brown-rosemary text-base text-goldd">
-                                    {project.date}
-                                </p>
-
-                                <h2 className="line-clamp-3 text-xl font-semibold leading-snug text-white">
-                                    {project.title}
-                                </h2>
-
-                                {project.description && (
-                                    <div className="grid grid-rows-[0fr] opacity-0 transition-all duration-500 ease-out group-hover:grid-rows-[1fr] group-hover:opacity-100">
-                                        <div className="overflow-hidden">
-                                            <p className="line-clamp-3 pt-3 text-base leading-relaxed text-white/85">
-                                                {project.description}
-                                            </p>
-                                        </div>
-                                    </div>
-                                )}
-                            </div>
-
-                            <span className="flex size-12 shrink-0 translate-y-2 items-center justify-center rounded-full border border-white/70 text-white opacity-0 transition-all duration-300 ease-out group-hover:translate-y-0 group-hover:bg-white group-hover:text-primary group-hover:opacity-100">
-                                <ArrowUpRight className="size-5" />
-                            </span>
+                            <h2 className="line-clamp-3 text-xl font-semibold leading-snug text-primary">
+                                {project.title}
+                            </h2>
                         </div>
-                    </article>
+                    </Link>
                 ))}
             </div>
 

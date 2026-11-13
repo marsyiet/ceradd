@@ -123,5 +123,15 @@
     "noProjects": "No projects available at the moment.",
     "previous": "Previous page",
     "next": "Next page"
+  },
+  "ProjectDetail": {
+    "back": "Back to projects",
+    "context": "Context",
+    "objectives": "Objectives",
+    "approach": "Approach",
+    "timeline": "Timeline",
+    "results": "Results",
+    "previous": "Previous image",
+    "next": "Next image"
   }
 }
